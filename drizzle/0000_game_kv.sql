@@ -1,0 +1,4 @@
+CREATE TABLE game_kv (
+  key TEXT PRIMARY KEY NOT NULL,
+  value TEXT NOT NULL
+);

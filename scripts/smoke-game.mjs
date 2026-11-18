@@ -1,0 +1,16 @@
+import assert from 'node:assert/strict';
+globalThis.__HEADLESS__ = true;
+const {createGame,quickStart,assets,SCENE_LIST}=await import('../dist/src/main.js');
+const {createProfile,activeProfile}=await import('../dist/src/game/profile.js');
+assets.loaded=true;assets.allLoaded=true;assets.mainLoaded=true;assets.rest=Promise.resolve();
+const game=await createGame(null,{lang:'en'});
+assert.equal(Object.keys(game.sceneErrors).length,0,'all scene modules load');
+createProfile(game,'Standalone','bram');
+assert.equal(activeProfile(game).name,'Standalone','adventurer created');
+await quickStart(game,{scene:'room',heroes:'bram,mira',bots:'1',node:'battle',biome:'forest',seed:'73'});
+assert.equal(game.sceneName,'room');
+assert.ok(game.scene.world,'battle world created');
+for(let tick=0;tick<600;tick++)game.update(1/60);
+assert.equal(game.errors.length,0,'simulation has no engine errors');
+console.log(JSON.stringify({ok:true,scenes:SCENE_LIST.length,scene:game.sceneName,ticks:600,players:game.run.players.length,profile:activeProfile(game).name}));
+process.exit(0);

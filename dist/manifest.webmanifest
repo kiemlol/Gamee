@@ -1,0 +1,16 @@
+{
+  "name": "Samkok Monster",
+  "short_name": "Samkok",
+  "description": "สามก๊กล่าอสูร",
+  "start_url": "/?app=1",
+  "scope": "/",
+  "display": "fullscreen",
+  "display_override": ["fullscreen", "standalone"],
+  "orientation": "landscape",
+  "background_color": "#000000",
+  "theme_color": "#140e08",
+  "icons": [
+    { "src": "assets/img/app/icon_192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/img/app/icon_512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}

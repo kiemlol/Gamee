@@ -1,0 +1,87 @@
+// Thai for the mission modes (src/game/modes/): hero speech during mode rooms + the Heat Gauntlet risk cards.
+// UI text (mode names, HUD plates, banners, map panel) stays English like the rest of the UI (docs/ARCH.md §11).
+// Hero / monster names stay in Latin script. Remove this file + its line in src/i18n/index.js to drop the strings.
+const DICT = {
+  // ---------------------------------------------------------------- every mode (mission failed -> retreat)
+  'Fall back! Hold them off!': 'ถอยก่อน! ต้านพวกมันไว้!',
+  'We lost it... just survive!': 'เสียไปแล้ว... เอาตัวรอดก่อน!',
+  'Retreat! Stay together!': 'ถอย! อยู่รวมกันไว้!',
+  // ---------------------------------------------------------------- Lantern Escort
+  'Push the cart! Stay beside it!': 'ดันรถไป! อยู่ข้างรถไว้!',
+  "Light on wheels, let's roll!": 'แสงสว่างติดล้อ ไปกันเลย!',
+  'Everyone to the lantern!': 'ทุกคนไปที่ตะเกียง!',
+  'They are blocking the cart!': 'พวกมันขวางรถอยู่!',
+  'Clear the cart!': 'เคลียร์รอบรถเร็ว!',
+  'The cart stopped! Someone push!': 'รถหยุดแล้ว! ใครก็ได้ช่วยดันที!',
+  'Back to the lantern!': 'กลับไปที่ตะเกียง!',
+  'The lantern is dying!': 'ตะเกียงจะดับแล้ว!',
+  'Protect the oil!': 'ปกป้องน้ำมันไว้!',
+  'Checkpoint! Keep it rolling!': 'ถึงจุดเช็กพอยต์! ดันต่อไป!',
+  'Halfway there... ish!': 'มาได้ครึ่งทางแล้ว... มั้งนะ!',
+  'Oil topped up!': 'เติมน้ำมันเต็มแล้ว!',
+  // ---------------------------------------------------------------- Gem Grab
+  'Shiny! Grab them all!': 'วิบวับ! เก็บให้หมดเลย!',
+  'Gems! Mine! Er, ours!': 'อัญมณี! ของข้า! เอ้ย ของพวกเรา!',
+  'Collect the gems, team!': 'ทีม เก็บอัญมณีกัน!',
+  'It got away with our gems!': 'มันขโมยอัญมณีของเราหนีไปแล้ว!',
+  'Stop the thieves!': 'หยุดพวกขโมยไว้!',
+  'They dropped the gems!': 'อัญมณีหล่นกระจายแล้ว!',
+  'Grab the spilled gems!': 'เก็บอัญมณีที่หล่นเร็ว!',
+  'Got enough! Now hold on!': 'ครบแล้ว! ทีนี้ถือไว้ให้แน่น!',
+  "Don't lose them now!": 'อย่าทำหล่นตอนนี้นะ!',
+  'Snatcher! Get it before it runs!': 'ตัวขโมย! จับมันก่อนมันหนี!',
+  'Thief! Over there!': 'ขโมย! ตรงนั้น!',
+  // ---------------------------------------------------------------- Closing Dark
+  'Stay inside the light!': 'อยู่ในวงแสงไว้!',
+  'The dark is moving... watch the ring!': 'ความมืดกำลังเคลื่อน... ดูวงแหวนไว้!',
+  'Into the circle, everyone!': 'ทุกคนเข้าวงแสง!',
+  'The dark burns! Get back in!': 'ความมืดแผดเผา! กลับเข้าวงเร็ว!',
+  'Move to the next circle!': 'ไปวงต่อไปเร็ว!',
+  'The ring is moving, follow the light!': 'วงแหวนกำลังขยับ ตามแสงไป!',
+  // ---------------------------------------------------------------- Hold the Hearth
+  'Build a totem on the stone pads!': 'สร้างโทเท็มบนแท่นหินสิ!',
+  'Keep the fire burning, everyone!': 'ทุกคน รักษากองไฟไว้!',
+  'They want our fire? Over my body!': 'อยากได้กองไฟเรางั้นรึ? ข้ามศพข้าไปก่อน!',
+  'Wave down! Build while you can!': 'จบระลอกแล้ว! รีบสร้างตอนนี้!',
+  'Quick, more totems!': 'เร็ว สร้างโทเท็มเพิ่ม!',
+  'Breathe... they will be back.': 'หายใจก่อน... เดี๋ยวพวกมันก็มาอีก',
+  'The hearth is fading!': 'กองไฟใกล้มอดแล้ว!',
+  'Protect the fire!': 'ปกป้องกองไฟ!',
+  // ---------------------------------------------------------------- Treasure Dig
+  'Ping around to find the dig sites!': 'ส่งสัญญาณหาจุดขุดสิ!',
+  'X marks the spot... somewhere.': 'กากบาทคือจุดสมบัติ... อยู่ซักที่แหละ',
+  'Careful, some chests bite!': 'ระวังนะ หีบบางใบกัดได้!',
+  'A relic! Shiny!': 'โบราณวัตถุ! วิบวับเลย!',
+  'Got one!': 'ได้มาหนึ่งชิ้น!',
+  'Treasure! Keep digging!': 'สมบัติ! ขุดต่อเลย!',
+  'That chest has TEETH!': 'หีบนั่นมีฟัน!',
+  'Mimic! Get back!': 'มิมิก! ถอยออกมา!',
+  'Nope, nope, nope!': 'ไม่เอา ไม่เอา ไม่เอา!',
+  'Ping again, there must be more!': 'ส่งสัญญาณอีกที ต้องมีอีกแน่!',
+  'Where is that treasure...': 'สมบัติอยู่ไหนนะ...',
+  // ---------------------------------------------------------------- Heat Gauntlet (speech)
+  'More heat, more loot... feeling brave?': 'ยิ่งร้อน ยิ่งได้ของ... กล้าไหมล่ะ?',
+  'Light a shrine if you dare!': 'จุดศาลถ้ากล้าพอ!',
+  'Hmm, which one hurts least?': 'อืม อันไหนเจ็บน้อยสุดนะ?',
+  'Here it comes, hotter than ever!': 'มาแล้ว ร้อนกว่าที่เคย!',
+  'One down!': 'ล้มไปหนึ่ง!',
+  'Next! Bring it on!': 'ตัวต่อไป! เข้ามาเลย!',
+  'Catch your breath!': 'พักหายใจก่อน!',
+  // ---------------------------------------------------------------- Heat Gauntlet risk cards (card text)
+  'Iron Hide': 'หนังเหล็ก',
+  'Monsters have +40% HP.': 'มอนสเตอร์มี HP +40%',
+  'Frenzy': 'คลุ้มคลั่ง',
+  'Monsters move and attack 20% faster.': 'มอนสเตอร์เคลื่อนที่และโจมตีเร็วขึ้น 20%',
+  'Twin Terror': 'สยองคู่',
+  'The final round brings two mighty monsters.': 'รอบสุดท้ายจะมีมอนสเตอร์ยักษ์สองตัว',
+  'Glass Lanterns': 'ตะเกียงแก้ว',
+  'Heroes take 25% more damage.': 'ฮีโร่ได้รับความเสียหายเพิ่ม 25%',
+  'Blood Moon': 'จันทร์สีเลือด',
+  'The Blood Moon rises for the whole fight.': 'จันทร์สีเลือดลอยขึ้นตลอดการต่อสู้',
+  'Swarm': 'ฝูงมหึมา',
+  'Every round brings 50% more escorts.': 'ทุกรอบมีลูกสมุนเพิ่ม 50%',
+};
+export const rules = [
+  [/^Heat (\d+)! No turning back!$/, 'ฮีต $1! ไม่มีทางถอยแล้ว!'],
+];
+export default DICT;

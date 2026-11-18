@@ -1,0 +1,14 @@
+node_modules/
+.data/
+data/
+dist/client/
+dist/server/
+.sites-runtime/
+.wrangler/
+outputs/
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+.env*
+.dev.vars*
+dist/.openai/

@@ -1,0 +1,544 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MYTEAM · จัดทัพ</title>
+  <!-- In-game ARMY page, design 3 "Strategist's Sand Table" (user 2026-10-24: "แบบ 3 สวยดี ลองปรับใช้ดู แล้วให้ผมเทสก่อน"; concept =
+       docs/army_ui/army_opt3_table.png). Background = assets/img/ui/army_table_bg.jpg (the concept's war-council tent + ink-wash war map,
+       painted clean with no UI). On top: the wooden MYTEAM sign, the dark hero list (round gold-rim portraits), three cloth army banners,
+       5 brass seats per army (seats 4-5 locked behind wax seals until Summon 20 / 40 - a test slider stands in for the main character's
+       items), parchment buff scrolls, a red brush arrow to the enemy fortress, the gold Auto coin. Same rules / storage as army_book.html
+       (localStorage 'mtw_army_v1', 'mtw_summon_test'). A fixed 1920x1080 stage scaled to the window like the game canvas. -->
+  <link href="/assets/fonts/fonts.css" rel="stylesheet">   <!-- self-hosted (2026-11-07: Google Fonts was slow on phones -> fallback font, crooked text) -->
+  <link rel="preload" href="/assets/fonts/LilitaOne-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/Kanit-600-thai.woff2" as="font" type="font/woff2" crossorigin>
+  <style>
+    :root { --gold: #ffd84a; --cream: #fff3d6; --ink: #2a1a10; --front: #c83a28; --mid: #d89a1e; --back: #2f62a8; }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; height: 100%; overflow: hidden; background: #0e0a07; user-select: none; }
+    #stage { position: absolute; left: 50%; top: 50%; width: 1920px; height: 1080px; overflow: hidden; font: 600 22px/1.3 "Kanit", serif; color: var(--cream);
+      background: #1a120c url(assets/img/ui/army_table_bg.jpg) center / cover no-repeat; }
+    .shade { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse at 60% 55%, transparent 55%, rgba(0,0,0,.35)); }
+    .ol { text-shadow: -3px -3px 0 #3a1c08, 3px -3px 0 #3a1c08, -3px 3px 0 #3a1c08, 3px 3px 0 #3a1c08, 0 5px 0 #3a1c08; }
+    .ol2 { text-shadow: -2px -2px 0 #2a1408, 2px -2px 0 #2a1408, -2px 2px 0 #2a1408, 2px 2px 0 #2a1408, 0 3px 0 #2a1408; }
+    /* title sign */
+    .sign { position: absolute; left: 1040px; top: 14px; transform: translateX(-50%); width: 520px; height: 104px; z-index: 20; display: grid; place-items: center;
+      background: url(assets/img/ui/wood_bar.png) center / 100% 100% no-repeat; filter: drop-shadow(0 6px 4px rgba(0,0,0,.5)); }
+    .sign::before, .sign::after { content: ''; position: absolute; top: 18px; width: 40px; height: 68px; border-radius: 20px; background: radial-gradient(circle at 50% 35%, #ffe08a, #b8781a 60%, #6a3a0c); border: 3px solid #3a1c08; }
+    .sign::before { left: -26px; } .sign::after { right: -26px; }
+    .sign span { font: 400 70px/1 "Lilita One"; color: var(--gold); letter-spacing: 2px; margin-top: 4px; }
+    /* STATION mode (scenes/army.js, a war map tower / village guard army): a fortress-wall frame, the sign shows "จัดทัพเฝ้า <place>", the
+       point's icon stands where the enemy fortress was */
+    .stframe { display: none; position: absolute; inset: 0; z-index: 19; pointer-events: none;   /* above the map + list, under the sign / back button */
+      box-shadow: inset 0 0 0 20px #7a7262, inset 0 0 0 27px #2e2820, inset 0 0 0 31px #b8a888, inset 0 0 260px rgba(120,24,12,.6);
+      background: linear-gradient(rgba(70,58,44,.12), rgba(70,58,44,.12)); }
+    .stframe::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 34px;   /* stone blocks along the bottom wall */
+      background: repeating-linear-gradient(90deg, #7a7262 0 96px, #5e5648 96px 100px); border-top: 5px solid #2e2820; }
+    body.station .stframe { display: block; }
+    body.station .sign { width: 760px; }
+    body.station .sign span { font: 800 44px/1 "Kanit"; letter-spacing: 0; }
+    body.station .enemy { display: none; }
+    .sticon { display: none; position: absolute; left: 1650px; top: 380px; width: 190px; height: 190px; z-index: 4; pointer-events: none; filter: drop-shadow(0 8px 6px rgba(0,0,0,.6)); }
+    .sticon img { width: 100%; height: 100%; object-fit: contain; }
+    .sticon b { position: absolute; left: 50%; bottom: -30px; transform: translateX(-50%); white-space: nowrap; font: 800 22px/1 "Kanit"; color: #fff3d6; background: rgba(40,20,10,.85); border: 2px solid #c8902a; border-radius: 14px; padding: 6px 12px; }
+    body.station .sticon { display: block; }
+    .backbtn { position: absolute; right: 26px; top: 18px; width: 100px; height: 96px; z-index: 20; cursor: pointer; background: url(assets/img/ui/army/back.png) center / contain no-repeat; filter: drop-shadow(0 5px 3px rgba(0,0,0,.5)); }
+    .backbtn:hover, .coin:hover, .clearbtn:hover { filter: brightness(1.12) drop-shadow(0 5px 3px rgba(0,0,0,.5)); }
+    .backbtn:active, .coin:active, .clearbtn:active { transform: translateY(3px); }
+    /* left hero list */
+    .list { position: absolute; left: 14px; top: 84px; width: 446px; height: 790px; z-index: 10;
+      border: 46px solid transparent; background: url(assets/img/ui/army/panel_tall.png) center / 100% 100% no-repeat border-box;   /* panel art redrawn to the list's shape (user 2026-10-30: no stretch) */ padding: 0 2px 0 4px; filter: drop-shadow(0 12px 16px rgba(0,0,0,.6)); }
+    .list h3 { margin: 0 0 10px 4px; display: flex; align-items: baseline; gap: 10px; font: 400 30px/1 "Lilita One", "Kanit"; color: var(--gold); }
+    .list h3 small { font: 600 16px/1 "Kanit"; color: #c8b490; }
+    .grid { display: grid; grid-template-columns: 1fr; gap: 8px; height: 640px; overflow-y: auto; align-content: start; padding-right: 8px; }
+    .grid::-webkit-scrollbar { width: 8px; } .grid::-webkit-scrollbar-thumb { background: #c8902a; border-radius: 4px; } .grid::-webkit-scrollbar-track { background: #120c08; border-radius: 4px; }
+    .hc { display: flex; align-items: center; gap: 8px; height: 84px; padding: 0 8px 0 4px; border-radius: 14px; cursor: grab; border: 2px solid transparent; background: rgba(255,255,255,.03); touch-action: pan-y; }
+    /* phones (2026-11-06): a finger drags seated generals without the page panning; roster cards still scroll up / down, a sideways drag picks one up */
+    .hero { touch-action: none; }
+    .slot { touch-action: none; }
+    .hc:hover { border-color: rgba(255,216,74,.55); background: rgba(255,216,74,.08); }
+    .hc .pf { width: 72px; height: 72px; flex: none; position: relative; padding: 6px; }
+    .hc .pf div { width: 60px; height: 60px; border-radius: 50%; overflow: hidden; background: radial-gradient(circle at 50% 35%, color-mix(in srgb, var(--jc) 60%, #fff), var(--jc)); }
+    .hc .pf::after { content: ''; position: absolute; inset: 0; background: url(assets/img/ui/army/ring.png) center / contain no-repeat; filter: drop-shadow(0 2px 1px rgba(0,0,0,.5)); }
+    .hc .pf div { position: relative; } .hc .pf img { pointer-events: none; max-width: none; }
+    .hc .nm { flex: 1; min-width: 0; font: 800 21px/1.1 "Kanit"; color: var(--cream); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .hc .nm small { display: inline-block; margin-top: 4px; font: 700 13px/1 "Kanit"; color: #2a1a10; background: var(--jc); border-radius: 8px; padding: 3px 7px; }
+    .hc .nm b { display: block; font: 400 15px/1.2 "Lilita One"; color: var(--gold); margin-top: 3px; }
+    .hc.used { opacity: .32; cursor: default; }
+    .list.over { filter: drop-shadow(0 0 14px #ffd84a); }
+    /* army banners (cloth with emblem) */
+    .banner { position: absolute; transform: translateX(-50%); z-index: 6; pointer-events: none; width: 330px; height: 134px; background: center / 100% 100% no-repeat; filter: drop-shadow(0 6px 4px rgba(30,15,5,.5)); }
+    .banner .em { position: absolute; left: 41px; top: 29px; width: 54px; height: 54px; display: grid; place-items: center; }
+    .banner .em svg { width: 36px; height: 36px; }
+    .banner .tx { position: absolute; left: 118px; right: 40px; top: 30px; height: 56px; display: flex; align-items: center; gap: 10px; }
+    .banner .t { font: 800 30px/1 "Kanit"; color: #fff3d6; text-shadow: 0 2px 0 rgba(0,0,0,.5), 0 0 6px rgba(0,0,0,.3); }
+    .banner .c { font: 400 26px/1 "Lilita One"; color: var(--gold); }
+    .pole { position: absolute; transform: translateX(-50%); width: 10px; z-index: 5; border-radius: 4px; background: linear-gradient(90deg, #6a3a14, #c8902a, #6a3a14); pointer-events: none; }
+    /* brass seats */
+    .slot { position: absolute; transform: translate(-50%, -50%); z-index: 3; }
+    .slot .base { position: absolute; left: -6%; right: -6%; top: -18%; bottom: -46%; background: url(assets/img/ui/army/base.png) center / 100% 100% no-repeat; filter: drop-shadow(0 8px 6px rgba(0,0,0,.45)); }
+    .slot .num { position: absolute; left: 50%; top: 40%; transform: translate(-50%, -50%); font: 400 28px/1 "Lilita One"; color: rgba(90,50,10,.6); z-index: 2; text-shadow: 0 1px 0 rgba(255,240,190,.6); }
+    .slot.over .base { filter: brightness(1.35) drop-shadow(0 0 10px #ffd84a); }
+    .slot.locked .base { filter: saturate(.6) brightness(.85); }
+    .slot.locked .seal { position: absolute; left: 50%; top: 20%; width: 76px; transform: translate(-50%, -50%); z-index: 2; filter: drop-shadow(0 4px 2px rgba(0,0,0,.4)); }
+    .slot.locked .need { position: absolute; left: 50%; top: 100%; transform: translateX(-50%); margin-top: 10px; white-space: nowrap; font: 700 16px/1 "Kanit"; color: #fff3d6;
+      background: rgba(40,20,8,.82); padding: 4px 10px; border-radius: 8px; z-index: 2; }
+    .slot .flag { position: absolute; left: -26px; top: -40px; width: 26px; height: 52px; z-index: 1; pointer-events: none; }
+    .slot.locked.flash .seal { animation: shake .4s; }
+    .slot.locked { cursor: not-allowed; }
+    .slot.locked.unl { cursor: pointer; }
+    .slot.locked.unl .seal { animation: unlpulse 1.2s ease-in-out infinite; }
+    .slot.locked.unl .need { background: #3a7a2a; border-color: #b8f07a; }
+    @keyframes unlpulse { 0%, 100% { filter: drop-shadow(0 0 2px #ffd84a); } 50% { filter: drop-shadow(0 0 14px #ffd84a) brightness(1.2); } }
+    .cls { position: absolute; transform: translate(-50%, -50%); z-index: 40; cursor: pointer; font: 800 20px/1 "Kanit"; color: #fff3d6; background: #7a2a14; border: 2px solid #ffd84a; border-radius: 12px; padding: 6px 14px; box-shadow: 0 2px 3px rgba(0,0,0,.5); }
+    .cls:hover { background: #a3201a; }
+    @keyframes shake { 25% { transform: translate(-58%, -50%) rotate(-10deg); } 75% { transform: translate(-42%, -50%) rotate(10deg); } }
+    .hero { position: absolute; transform: translate(0, -100%); z-index: 8; cursor: grab; }
+    .hero img { display: block; pointer-events: auto; -webkit-user-drag: none; filter: drop-shadow(0 5px 3px rgba(30,15,5,.55)); }
+    .hero .lab { position: absolute; left: 0; top: -4px; white-space: nowrap; font: 800 19px/1 "Kanit"; color: var(--gold); }
+    .hero .pw { position: absolute; left: 0; transform: translateX(-50%); white-space: nowrap; font: 700 15px/1 "Kanit"; color: #fff3d6; background: rgba(40,20,8,.85); padding: 3px 9px; border-radius: 8px; border: 1px solid #c8902a; }
+    .hero.dragging { opacity: .3; }
+    /* the general YOU steer in battle (bug 2026-10-31): crown badge on the map + the roster; the job hero shows "บอท" when someone else is steered */
+    .hero .ctl { position: absolute; left: 0; transform: translateX(-50%); white-space: nowrap; display: flex; align-items: center; gap: 5px; font: 800 17px/1 "Kanit"; color: #2a1a10; background: linear-gradient(#ffe680, #f0b020); border: 2px solid #7a4a08; border-radius: 12px; padding: 3px 10px 3px 6px; box-shadow: 0 2px 4px rgba(0,0,0,.5); z-index: 3; }
+    .hero .ctl svg, .hc .ctl svg { width: 22px; height: 18px; }
+    .hero .bot { position: absolute; left: 0; transform: translateX(-50%); white-space: nowrap; font: 700 13px/1 "Kanit"; color: #cfe6ff; background: rgba(20,40,70,.9); border: 1px solid #5a8ac8; border-radius: 8px; padding: 2px 7px; }
+    .hc .ctl { display: inline-flex; align-items: center; gap: 3px; margin-left: 6px; font: 800 13px/1 "Kanit"; color: #2a1a10; background: linear-gradient(#ffe680, #f0b020); border: 1px solid #7a4a08; border-radius: 8px; padding: 2px 6px; vertical-align: middle; }
+    .hc.ctrl { border-color: rgba(255,216,74,.8); background: rgba(255,216,74,.12); }
+    /* parchment buff scrolls */
+    .scroll { position: absolute; transform: translateX(-50%); width: 352px; z-index: 6; padding: 12px 16px 12px; border-radius: 16px; text-align: center;
+      background: linear-gradient(rgba(30,18,10,.92), rgba(16,10,6,.94)); border: 3px solid var(--rc); box-shadow: 0 8px 14px rgba(0,0,0,.55), inset 0 0 0 2px rgba(255,216,74,.18); }
+    .scroll .hd { font: 800 20px/1 "Kanit"; color: var(--cream); margin-bottom: 8px; }
+    .scroll .bf { display: flex; justify-content: center; gap: 6px; flex-wrap: wrap; }
+    .scroll .bf span.tr { background: #2f6a2a; border-color: #9dff8a; color: #eaffd8; }
+    .scroll .bf span { white-space: nowrap; font: 800 16px/1 "Kanit"; color: #fff; padding: 6px 9px; border-radius: 12px; background: color-mix(in srgb, var(--rc) 75%, #000); border: 1px solid color-mix(in srgb, var(--rc) 60%, #fff); }
+    /* summon scroll (top right) */
+    .summon { position: absolute; right: 122px; top: 8px; width: 486px; height: 132px; z-index: 12; padding: 28px 78px 0 80px; color: var(--ink);
+      background: url(assets/img/ui/army/scroll_s.png) center / 100% 100% no-repeat; filter: drop-shadow(0 8px 8px rgba(0,0,0,.5)); }
+    .summon .r1 { display: flex; align-items: center; gap: 10px; font: 800 20px/1 "Kanit"; }
+    .summon .r1 b { font: 400 34px/1 "Lilita One"; color: #a3201a; }
+    .summon .need { margin-left: auto; display: flex; gap: 6px; }
+    .summon .need span { font: 700 14px/1 "Kanit"; padding: 5px 9px; border-radius: 9px; background: #5a3a20; color: #f4e2b8; }
+    .summon .need span.ok { background: #3a7a2a; color: #fff; }
+    .summon .need #unlpts { font-size: 17px; padding: 6px 10px; }
+    .summon .r2 { display: flex; align-items: center; gap: 8px; margin-top: 7px; font: 600 13px/1 "Kanit"; color: #6a4a2a; }
+    .summon .r2 input { flex: 1; accent-color: #a3201a; }
+    /* counts pill + buttons */
+    .pill { position: absolute; left: 14px; top: 8px; z-index: 12; display: flex; gap: 10px; align-items: center; justify-content: center; width: 450px; height: 76px; padding: 0 60px;
+      background: url(assets/img/ui/army/btn_wood.png) center / 100% 100% no-repeat; font: 700 20px/1 "Kanit"; filter: drop-shadow(0 5px 3px rgba(0,0,0,.5)); }
+    .pill b { font: 400 28px/1 "Lilita One"; color: var(--gold); }
+    .coin { position: absolute; left: 30px; bottom: 22px; width: 168px; height: 162px; z-index: 20; cursor: pointer; display: grid; place-items: center;
+      background: url(assets/img/ui/army/coin.png) center / contain no-repeat; filter: drop-shadow(0 6px 4px rgba(0,0,0,.55)); }
+    .coin svg { width: 70px; height: 70px; filter: drop-shadow(0 2px 0 rgba(255,240,180,.7)); }
+    .coin span { position: absolute; left: 50%; bottom: -6px; transform: translateX(-50%); font: 800 20px/1 "Kanit"; white-space: nowrap; }
+    .clearbtn { position: absolute; left: 204px; bottom: 40px; z-index: 20; width: 118px; height: 76px; cursor: pointer; display: grid; place-items: center; font: 800 26px/1 "Kanit"; color: #5a2a08;
+      background: url(assets/img/ui/army/btn_gold.png) center / 100% 100% no-repeat; filter: drop-shadow(0 5px 3px rgba(0,0,0,.5)); text-shadow: 0 1px 0 rgba(255,240,190,.8); }
+    .savebtn { left: 328px; width: 136px; filter: drop-shadow(0 5px 3px rgba(0,0,0,.5)) hue-rotate(70deg) saturate(1.1); }
+    .savebtn span { filter: hue-rotate(-70deg); }
+    .savebtn:hover { filter: drop-shadow(0 5px 3px rgba(0,0,0,.5)) hue-rotate(70deg) saturate(1.1) brightness(1.12); }
+    .enemy { position: absolute; z-index: 5; pointer-events: none; }
+    /* GO (embed mode 'battle'): the big red war button under the enemy fortress */
+    .gobtn { position: absolute; right: 18px; bottom: 26px; z-index: 20; width: 250px; height: 86px; cursor: pointer; display: grid; place-items: center;
+      background: url(assets/img/ui/army/btn_gold.png) center / 100% 100% no-repeat; filter: drop-shadow(0 7px 4px rgba(0,0,0,.55)) hue-rotate(-38deg) saturate(1.6); }
+    .gobtn span { font: 800 38px/1 "Kanit"; color: #fff3d6; filter: hue-rotate(38deg); text-shadow: -3px -3px 0 #5a0c04, 3px -3px 0 #5a0c04, -3px 3px 0 #5a0c04, 3px 3px 0 #5a0c04, 0 5px 0 #5a0c04; }
+    .gobtn:hover { filter: drop-shadow(0 7px 4px rgba(0,0,0,.55)) hue-rotate(-38deg) saturate(1.6) brightness(1.12); }
+    .gobtn:active { transform: translateY(3px); }
+    .gobtn.off { filter: grayscale(1) brightness(.7); cursor: default; }
+    #ghost { position: absolute; z-index: 100; pointer-events: none; transform: translate(-50%, -88%); display: none; }
+    #ghost img { filter: drop-shadow(0 0 14px rgba(255,216,74,.95)); }
+    .toast { position: absolute; left: 1080px; top: 46%; transform: translate(-50%, -50%); z-index: 60; display: none; padding: 14px 26px; border-radius: 14px;
+      background: rgba(28,19,12,.95); border: 3px solid #a3201a; font: 700 24px/1 "Kanit"; color: var(--gold); }
+  .hc.hurt{position:relative;cursor:not-allowed}.hc.hurt .pf,.hc.hurt .nm{filter:grayscale(.85) brightness(.7)}
+.hurtTag{position:absolute;left:6px;right:6px;bottom:6px;background:rgba(150,20,20,.92);color:#fff;font:700 13px Kanit,sans-serif;text-align:center;border-radius:8px;padding:2px 4px;filter:none}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="shade"></div>
+  <div class="stframe"></div>
+  <div class="sticon" id="sticon"><img alt=""><b>จุดที่เฝ้า</b></div>
+  <div class="sign"><span class="ol">MYTEAM</span></div>
+  <div class="backbtn" id="backbtn" title="กลับ"></div>
+  <div class="pill">ขุนพล <b id="cnt">0</b>/<span id="cap">9</span> · พลังกองทัพ <b id="pow">0</b></div>
+  <div class="summon">
+    <div class="r1">Summon <b id="sv">0</b><span class="need" id="need"></span></div>
+    <div class="r2">ทดลอง <input type="range" id="st" min="0" max="6" step="1"></div>
+  </div>
+  <div class="list" id="list"><h3>ขุนพล<small>ลากไปวางบนแผนที่</small></h3><div class="grid" id="grid"></div></div>
+  <svg class="enemy" style="left:1640px;top:440px" width="200" height="90" viewBox="0 0 200 90">
+    <defs><filter id="brush"><feTurbulence type="fractalNoise" baseFrequency=".04" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="7"/></filter></defs>
+    <g filter="url(#brush)" stroke="#c8201a" stroke-linecap="round" stroke-linejoin="round" fill="none">
+      <path d="M8 70 C 60 30, 110 34, 168 40" stroke-width="18" opacity=".9"/><path d="M146 14 L184 40 L146 66" stroke-width="16" opacity=".9"/>
+    </g>
+  </svg>
+  <div id="field"></div>
+  <div class="coin" id="auto" title="จัดอัตโนมัติ"><svg viewBox="0 0 24 24"><path d="M19 8 A8 8 0 0 0 5 9 M5 16 A8 8 0 0 0 19 15" fill="none" stroke="#5a3008" stroke-width="2.6" stroke-linecap="round"/><path d="M19 3 V8 H14 M5 21 V16 H10" fill="none" stroke="#5a3008" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="ol2">จัดอัตโนมัติ</span></div>
+  <div class="clearbtn" id="clear">ล้าง</div>
+  <div class="clearbtn savebtn" id="savearmy" title="บันทึกทัพ"><span>บันทึก</span></div>
+  <div class="gobtn" id="go" style="display:none"><span>ไปรบ!</span></div>
+  <div id="ghost"></div>
+  <div class="toast" id="toast"></div>
+</div>
+<script type="module">
+import { HEROES } from './src/data/heroes_db.js';
+import { computeStats } from './src/mtw/stats.js';
+import { DB_ROW } from './src/mtw/db_battle.js';
+import { EYE_PX } from './src/data/eyes.js';
+import { placeForced, seatGrid, openSeats, unlockedSeats } from './src/game/army_seats.js';
+import { lineTraitSum, lineTraitText } from './src/data/trait_line.js';   // "เมื่อลงในกองทัพ" traits -> the buff of the line they stand in (user 2026-11-01)
+let TRAITS_OF = {};   // heroId -> trait ids (scenes/army.js 'init')   // the battle's seat rules (game/march.js armyParty)
+
+const STAGE = document.getElementById('stage');
+let SCALE = 1;
+function fit() { SCALE = Math.min(innerWidth / 1920, innerHeight / 1080); STAGE.style.transform = `translate(-50%, -50%) scale(${SCALE})`; }
+fit(); addEventListener('resize', fit);
+const toStage = (e) => { const r = STAGE.getBoundingClientRect(); return { x: (e.clientX - r.left) / SCALE, y: (e.clientY - r.top) / SCALE }; };
+
+const JOBS = { SW: ['ดาบ', '#ff9a6a'], SH: ['ดาบโล่', '#b8a0ff'], SP: ['หอก', '#6ad8a0'], AC: ['ธนู', '#a8e070'], AS: ['โจร', '#f0ece4'],
+  AD: ['นักเวท', '#ff9ac8'], MC: ['พ่อค้า', '#f0d070'], BM: ['ระเบิด', '#ffb850'], GU: ['มือปืน', '#80c8ff'] };
+const power = (s) => Math.round(s.MaxHP / 10 + s.Damage + s['M.Dmg'] + s.Armor * 2 + s['M.Def'] + s.Critical * 5);
+// game Thai names that differ from the generated DB sheet name (data/heroes_db.js is generated - edit the sheet, not the file)
+const TH_NAME_FIX = { guanyinping: 'กวนอิ๋นผิง' };   // C041 sheet: กวนอี้ผิง (user 2026-10-31: the name stays กวนอิ๋นผิง)
+const ROSTER = Object.entries(DB_ROW).filter(([id]) => !id.startsWith('cap_')).map(([id, no]) => {   // cap_*: captive generals come with 'init' once recruited
+  const h = HEROES[no], s = computeStats({ no, background: null, personality: [], noSkills: true });
+  return { no, id, th: TH_NAME_FIX[id] || h.Name, job: h.Job, s, power: power(s), lv: 1, art: `assets/img/heroes/${id}_0.png`, eye: EYE_PX[`heroes/${id}`] || null };
+});
+const BY = Object.fromEntries(ROSTER.map((h) => [h.no, h]));
+// Same size for everyone (user 2026-10-24: "ให้เช็กที่ดวงตา ให้อยู่ที่กึ่งกลางของภาพวงกลม ... ขนาดตัวละครที่นำไปวางในทัพ ให้ขนาดพอๆกัน"):
+// every figure is scaled by its eye->feet distance (EYE_PX, the game's eye line), portraits put the eye point at the circle centre.
+const EYE_FEET = 74;   // px from the eyes to the feet of a standing figure on the map
+function portrait(h, D) {
+  const e = h.eye; if (!e) return `<img src="${h.art}" style="width:100%;height:100%;object-fit:cover">`;
+  const k = (D * 1.15) / (e[2] - e[1]);   // eyes->feet = 1.15 circle diameters: the head fills the circle
+  return `<img src="${h.art}" style="position:absolute;left:${D / 2 - e[0] * k}px;top:${D / 2 - e[1] * k}px;width:auto;height:auto;transform:scale(${k});transform-origin:0 0">`;
+}
+function figure(h, sc) {   // {html, h}: the idle art scaled so eyes->feet = EYE_FEET * sc, feet at the bottom of the box
+  const e = h.eye, k = e ? (EYE_FEET * sc) / (e[2] - e[1]) : 0.4 * sc;
+  return { k, top: e ? e[1] * k : 0 };
+}
+
+const ICON = {
+  atk: '<svg viewBox="0 0 24 24"><path d="M4 20 L14 10 M12 6 L18 4 L20 6 L18 12 M10 14 L6 18" stroke="#7a2a14" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg>',
+  def: '<svg viewBox="0 0 24 24"><path d="M12 3 L20 6 V12 C20 17 16 20 12 21 C8 20 4 17 4 12 V6Z" fill="#3a6aa8" stroke="#1a2a48" stroke-width="1.6"/></svg>',
+  hp: '<svg viewBox="0 0 24 24"><path d="M12 20 C4 14 3 9 6 6.5 C8.5 4.5 11 6 12 8 C13 6 15.5 4.5 18 6.5 C21 9 20 14 12 20Z" fill="#c8302a" stroke="#5a1008" stroke-width="1.4"/></svg>',
+  mag: '<svg viewBox="0 0 24 24"><path d="M12 3 L14 10 L21 12 L14 14 L12 21 L10 14 L3 12 L10 10Z" fill="#a050d0" stroke="#3a1050" stroke-width="1.2"/></svg>',
+  spd: '<svg viewBox="0 0 24 24"><path d="M13 3 L5 14 H11 L10 21 L19 9 H13Z" fill="#e8a020" stroke="#5a3008" stroke-width="1.3"/></svg>',
+  crit: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="none" stroke="#c8302a" stroke-width="2.4"/><circle cx="12" cy="12" r="3" fill="#c8302a"/></svg>',
+  mdef: '<svg viewBox="0 0 24 24"><path d="M12 3 L20 6 V12 C20 17 16 20 12 21 C8 20 4 17 4 12 V6Z" fill="#8a5ad0" stroke="#2a1848" stroke-width="1.6"/></svg>',
+};
+const STATS = { MaxHP: ['เลือด', 'hp'], Armor: ['กันกายภาพ', 'def'], 'M.Def': ['กันเวท', 'mdef'], Damage: ['โจมตี', 'atk'], 'M.Dmg': ['โจมตีเวท', 'mag'], Critical: ['คริติคอล', 'crit'], ASPD: ['ความเร็วตี', 'spd'] };
+const EMBLEM = {
+  back: '<svg viewBox="0 0 24 24"><path d="M5 19 C 10 15, 14 10, 19 5 M14 5 H19 V10 M5 14 L10 19" stroke="#fff3d6" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  mid: '<svg viewBox="0 0 24 24"><path d="M5 5 L19 19 M19 5 L5 19 M4 8 L8 4 M16 4 L20 8" stroke="#fff3d6" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>',
+  front: '<svg viewBox="0 0 24 24"><path d="M12 3 L20 6 V12 C20 17 16 20 12 21 C8 20 4 17 4 12 V6Z" fill="none" stroke="#fff3d6" stroke-width="2.4" stroke-linejoin="round"/><path d="M12 8 V16 M8 12 H16" stroke="#fff3d6" stroke-width="2.2" stroke-linecap="round"/></svg>',
+};
+const ROW_RULES = {
+  back:  { name: 'ทัพหลัง', color: 'var(--back)', fit: ['AD', 'AC', 'GU', 'BM', 'MC'], per: { 'M.Dmg': 3, Damage: 1 }, fitAdd: { 'M.Dmg': 3, Damage: 3, ASPD: 1 }, full: { 'M.Def': 10 }, max: { 'M.Dmg': 40, Damage: 25, ASPD: 10, 'M.Def': 10 } },
+  mid:   { name: 'ทัพกลาง', color: 'var(--mid)', fit: ['SW', 'SP', 'AS', 'BM'], per: { Damage: 3 }, fitAdd: { Damage: 3, Critical: 2 }, full: { ASPD: 10 }, max: { Damage: 35, Critical: 12, ASPD: 10 } },
+  front: { name: 'ทัพหน้า', color: 'var(--front)', fit: ['SH', 'SW', 'SP'], per: { Armor: 4, MaxHP: 2 }, fitAdd: { Armor: 4, MaxHP: 3 }, full: { 'M.Def': 10, Armor: 5 }, max: { Armor: 50, MaxHP: 30, 'M.Def': 10 } },
+};
+const ORDER = ['back', 'mid', 'front'];
+const LINE_TEXT = { front: ['กันกายภาพ +10%', 'กันเวท +10%'], mid: ['โจมตีกายภาพ +10%', 'โจมตีเวท +10%'], back: ['Critical +10'] };
+// MYTEAM seats (user 2026-10-24: "ลงได้ 9 หรือมากสุด 15 ตัว"): seats 1-3 of every army are open (9); each "+1 Summon" of the
+// main hero's items opens ONE more seat in this order: seat 4 front, mid, back, then seat 5 front, mid, back (max 15).
+const RANK = { front: [0, 0, 0, 1, 4], mid: [0, 0, 0, 2, 5], back: [0, 0, 0, 3, 6] };
+function rowBuffs(key, nos) {
+  const R = ROW_RULES[key], b = {}, add = (o) => { for (const [k, v] of Object.entries(o)) b[k] = (b[k] || 0) + v; };
+  for (const no of nos) { add(R.per); if (R.fit.includes(BY[no].job)) add(R.fitAdd); }
+  if (nos.length === 5) add(R.full);
+  return b;
+}
+function buffedPower(no, b) { const s = { ...BY[no].s }; for (const [k, v] of Object.entries(b)) if (k === 'Critical') s.Critical += v; else if (k in s) s[k] *= 1 + v / 100; return power(s); }
+
+const Q = new URLSearchParams(location.search), EMBED = Q.get('embed') === '1', MODE = Q.get('mode') || 'edit';
+const KEY = 'mtw_army_v1', SKEY = 'mtw_summon_test';
+let summon = 0; try { summon = +localStorage.getItem(SKEY) || 0; } catch (e) { /* ignore */ }
+let army = { back: [], mid: [], front: [] };
+if (!EMBED) try { const o = JSON.parse(localStorage.getItem(KEY) || 'null'); if (o) for (const k of ORDER) army[k] = (o[k] || []).map((no) => (BY[no] ? no : null)); } catch (e) { /* ignore */ }
+for (const k of ORDER) { while (army[k].length < 5) army[k].push(null); army[k] = army[k].slice(0, 5); }
+// SUMMON SEATS (user 2026-10-31: "ถ้ามี +1 Summon ให้ผู้เล่นเลือกเองว่าจะปลดช่องไหน"): each Summon point unlocks ONE locked seat the player
+// taps; tapping "ปิด" on it closes it again and gives the point back. UNL = the picked seats ['front:3', ...] oldest first (saved as
+// profile.armyUnlocked); null = never chosen -> the old fixed order (src/game/army_seats.js, the battle reads the same seats)
+let UNL = null;
+const unl = () => unlockedSeats(summon, UNL), pointsLeft = () => Math.max(0, Math.min(6, summon) - unl().length);
+const OPEN = () => openSeats(summon, UNL);
+const open = (i, k) => i < 3 || OPEN().has(`${k || 'front'}:${i}`);
+function unlockSeat(k, i) {
+  if (open(i, k)) return;
+  if (!pointsLeft()) { toast(summon ? 'แต้ม Summon หมดแล้ว · กด "ปิด" ที่ช่องอื่นเพื่อคืนแต้ม' : 'ต้องมี +1 Summon (สัตว์เลี้ยง / ไอเทมของตัวหลัก) ถึงจะปลดช่องได้'); return; }
+  UNL = unl().concat(`${k}:${i}`); toast(`ปลดช่องแล้ว · เหลือ ${pointsLeft()} แต้ม`); save(); draw();
+}
+function closeSeat(k, i) {
+  const key = `${k}:${i}`, cur = unl(); if (!cur.includes(key)) return;
+  UNL = cur.filter((x) => x !== key);
+  const no = army[k][i]; army[k][i] = null;   // the general on it goes back to the roster (the steered / job hero take another free seat)
+  ensureLead(false); toast(`ปิดช่อง · คืน 1 แต้ม${no && BY[no] ? ` · ${BY[no].th} กลับไปรายชื่อ` : ''}`); save(); draw();
+}
+let gotInit = !EMBED;   // in the game nothing is saved before the profile's army arrived ('init')
+const save = () => {
+  if (!EMBED) try { localStorage.setItem(KEY, JSON.stringify(army)); localStorage.setItem(SKEY, String(summon)); } catch (e) { /* ignore */ }
+  if (gotInit && typeof syncGame === 'function') syncGame();   // in the game: profile.army (scenes/army.js)
+};
+const where = (no) => { for (const k of ORDER) { const i = army[k].indexOf(no); if (i >= 0) return [k, i]; } return null; };
+// THE LEADER (fix 2026-10-25, user: "หน้า myteam ต้องลงตัวหลักผู้เล่นด้วยเสมอ"): the adventurer's own hero is always in the army -
+// dragged out / cleared / auto-filled away it comes straight back into the first open seat (middle, front, back).
+let LEAD = null;
+// THE STEERED GENERAL (bug 2026-10-31, user: "เลือกขุนพลตัวอื่นเป็นตัวหลัก แต่เข้าสู้กลับบังคับตัวหลัก"): CTRL = the hero picked as "your hero"
+// (scenes/army.js 'init' ctrl = profile.controlHeroOf) - the one the player controls in battle (game/march.js armyParty); always in the army
+// with a crown badge. The job hero (LEAD, ★) stays in the army too and fights as a CPU general when he is not CTRL.
+let CTRL = null;
+const CROWN = '<svg viewBox="0 0 24 20"><path d="M2 17 L4 5 L9 10 L12 2 L15 10 L20 5 L22 17Z" fill="#c8302a" stroke="#5a1008" stroke-width="1.6" stroke-linejoin="round"/><rect x="2" y="16" width="20" height="3" fill="#7a4a08"/></svg>';
+// bug 2026-10-31 ("ทัพหลังมีแค่ตัวเดียว"): a hero who must stand in the army takes a FREE seat in the line with the most room and
+// nobody moves (src/game/army_seats.js placeForced - the battle, game/march.js armyParty, places him the same way)
+function seatOne(no, msg, text) {
+  const r = placeForced(army, no, OPEN(), [CTRL, LEAD]);
+  if (r && msg) toast(r.bumped && BY[r.bumped] ? `${text} · ${BY[r.bumped].th} กลับไปรายชื่อ (ช่องเต็ม)` : text);
+}
+function ensureLead(msg = true) {
+  seatOne(CTRL, msg, 'ขุนพลที่คุณบังคับต้องอยู่ในทัพเสมอ');
+  seatOne(LEAD, msg, 'ตัวหลักต้องอยู่ในทัพเสมอ');
+}
+function evictLocked() { for (const k of ORDER) for (let i = 0; i < 5; i++) if (!open(i, k)) army[k][i] = null; }
+
+// ---------------------------------------------------------------- map layout (stage px): the three plains of the war map
+const F = document.getElementById('field');
+const CX = [690, 1060, 1440], ROWY = [345, 465, 585, 695, 795];
+const seat = (c, i) => ({ x: CX[c] + (i % 2 ? 46 : -46), y: ROWY[i], sc: 0.88 + 0.12 * (i / 4) });
+const flagSvg = (col) => `<svg class="flag" viewBox="0 0 26 52"><rect x="2" y="2" width="3" height="50" fill="#5a3410"/><path d="M5 4 H24 L18 13 L24 22 H5Z" fill="${col}" stroke="#2a1408" stroke-width="1.2"/></svg>`;
+
+function draw() {
+  evictLocked();
+  F.innerHTML = '';
+  let total = 0, cnt = 0;
+  const openOf = (k) => [0, 1, 2, 3, 4].filter((i) => open(i, k)).length, totalOpen = ORDER.reduce((a, k) => a + openOf(k), 0);
+  ORDER.forEach((k, c) => {
+    const R = ROW_RULES[k], nos = army[k].filter(Boolean), b = rowBuffs(k, nos);
+    const bn = document.createElement('div'); bn.className = 'banner'; bn.style.cssText = `--rc:${R.color};left:${CX[c] + 20}px;top:112px;background-image:url(assets/img/ui/army/banner_${{ back: 'blue', mid: 'gold', front: 'red' }[k]}.png)`;
+    bn.innerHTML = `<div class="em">${EMBLEM[k].replaceAll('#fff3d6', '#6a3a10')}</div><div class="tx"><span class="t">${R.name}</span><span class="c">${nos.length}/${openOf(k)}</span></div>`; F.append(bn);
+    army[k].forEach((no, i) => {
+      const p = seat(c, i), w = 128 * p.sc, ok = open(i, k);
+      const sl = document.createElement('div'); sl.className = 'slot' + (ok ? '' : ' locked'); sl.style.cssText = `--rc:${R.color};left:${p.x}px;top:${p.y}px;width:${w}px;height:${w * 0.42}px`;
+      const can = !ok && pointsLeft() > 0;   // a locked seat the player can unlock now (1 Summon point)
+      if (can) sl.classList.add('unl');
+      sl.innerHTML = '<div class="base"></div>' + (ok ? (no ? '' : `<div class="num">${i + 1}</div>`) : `${flagSvg(getComputedStyle(document.documentElement).getPropertyValue(k === 'back' ? '--back' : k === 'mid' ? '--mid' : '--front'))}<img class="seal" src="assets/img/ui/map_seal.png" alt=""><div class="need">${can ? 'แตะเพื่อปลด (1 แต้ม)' : 'ล็อก · ใช้ +1 Summon'}</div>`);
+      sl.dataset.k = k; sl.dataset.i = i; F.append(sl);
+      if (!ok) sl.addEventListener('click', () => unlockSeat(k, i));
+      if (ok && i >= 3) {   // an unlocked Summon seat: "ปิด" closes it and gives the point back
+        const cb = document.createElement('div'); cb.className = 'cls'; cb.textContent = 'ปิดช่อง'; cb.title = 'ปิดช่องนี้ · คืน 1 แต้ม Summon';
+        cb.style.cssText = `left:${p.x + w * 0.5}px;top:${p.y + w * 0.12}px`;
+        cb.addEventListener('pointerdown', (e) => e.stopPropagation()); cb.addEventListener('click', () => closeSeat(k, i));
+        F.append(cb);
+      }
+      if (!no) return;
+      const h = BY[no], fg = figure(h, p.sc), feet = h.eye ? h.eye[2] * fg.k : 126 * p.sc, ex = h.eye ? h.eye[0] * fg.k : 0;
+      const he = document.createElement('div'); he.className = 'hero'; he.style.cssText = `left:${p.x}px;top:${p.y + w * 0.06}px;z-index:${8 + i}`;
+      // the box is feet-tall; the image is placed so its eye x sits on the seat centre and its feet on the box bottom
+      he.style.width = '0px'; he.style.height = `${feet}px`;
+      const tag = no === CTRL ? `<div class="ctl" style="top:${fg.top - 66 * p.sc - 40}px">${CROWN}ผู้เล่น</div>`
+        : (no === LEAD && CTRL && CTRL !== LEAD) ? `<div class="bot" style="top:${fg.top - 66 * p.sc - 24}px">บอท</div>` : '';   // who you steer / the job hero as a CPU
+      he.innerHTML = tag + `<img src="${h.art}" style="position:absolute;left:${-ex}px;top:0;transform:scale(${fg.k});transform-origin:0 0;max-width:none">` +
+        `<div class="lab ol2" style="top:${fg.top - 66 * p.sc}px;transform:translateX(-50%)">Lv.${h.lv} ${h.th}</div><div class="pw" style="top:${feet + 8}px">${(JOBS[h.job] || [h.job])[0]} · ${BY[no].power}</div>`;
+      he.addEventListener('pointerdown', (e) => startDrag(e, no, he));
+      he.addEventListener('dblclick', () => { const w2 = where(no); if (w2) { army[w2[0]][w2[1]] = null; save(); draw(); } });
+      F.append(he);
+    });
+    // the line buff, as it really works in battle (data/config.js LINE_BUFF; user 2026-10-30)
+    const rp = nos.reduce((a, no) => a + BY[no].power, 0);
+    const sc = document.createElement('div'); sc.className = 'scroll'; sc.style.cssText = `--rc:${R.color};left:${CX[c]}px;top:928px`;
+    const tx = lineTraitText(lineTraitSum(nos.map((no) => TRAITS_OF[ID_OF[no]] || [])));   // + the line traits of its generals
+    sc.innerHTML = `<div class="hd">บัฟ${R.name}</div><div class="bf">${LINE_TEXT[k].map((s) => `<span>${s}</span>`).join('')}${tx.map((s) => `<span class="tr">${s}</span>`).join('')}</div>`;
+    F.append(sc);
+    total += rp; cnt += nos.length;
+  });
+  document.getElementById('cnt').textContent = cnt; document.getElementById('cap').textContent = totalOpen;
+  document.getElementById('pow').textContent = total; document.getElementById('sv').textContent = summon; document.getElementById('st').value = summon;
+  document.getElementById('need').innerHTML = `<span class="${totalOpen > 9 ? 'ok' : ''}">ช่อง ${totalOpen}/15</span><span class="${pointsLeft() ? 'ok' : ''}" id="unlpts">ปลดช่องได้อีก ${pointsLeft()}/${Math.min(6, summon)}</span>`;
+  drawList();
+}
+let HURT = {};
+setInterval(() => { if (Object.keys(HURT).length && !drag) drawList(); }, 30000);   // the minutes left count down; healed = can be placed
+const hurtLeft = (no) => { const t = HURT[no] - Date.now(); return t > 0 ? t : 0; };
+function drawList() {
+  const G = document.getElementById('grid'); G.innerHTML = '';
+  for (const h of [...ROSTER].sort((a, b) => (!!where(a.no) - !!where(b.no)) || b.power - a.power)) {
+    const used = !!where(h.no), j = JOBS[h.job] || [h.job, '#888'];
+    const c = document.createElement('div'); c.className = 'hc' + (used ? ' used' : '') + (h.no === CTRL ? ' ctrl' : ''); c.style.setProperty('--jc', j[1]);
+    c.innerHTML = `<div class="pf"><div>${portrait(h, 60)}</div></div><div class="nm">${h.th}<b>Lv${h.lv} · ${h.power}</b><small>${j[0]}</small>${h.no === CTRL ? `<span class="ctl">${CROWN}ผู้เล่น</span>` : ''}</div>`;
+    const hl = hurtLeft(h.no);
+    if (hl) { c.classList.add('hurt'); const m = Math.ceil(hl / 60000), b = document.createElement('div'); b.className = 'hurtTag'; b.textContent = 'บาดเจ็บ · ' + (m >= 60 ? Math.floor(m / 60) + ' ชม. ' + (m % 60) + ' นาที' : m + ' นาที'); c.append(b); c.addEventListener('pointerdown', (e) => { e.preventDefault(); toast('ขุนพลบาดเจ็บจากการสำรวจ ลงทัพไม่ได้จนกว่าจะหาย'); }); }
+    else if (!used) c.addEventListener('pointerdown', (e) => startDrag(e, h.no, null));
+    G.append(c);
+  }
+}
+function toast(msg) { const t = document.getElementById('toast'); t.textContent = msg; t.style.display = 'block'; clearTimeout(toast.t); toast.t = setTimeout(() => { t.style.display = 'none'; }, 1500); }
+
+const ghost = document.getElementById('ghost'), LIST = document.getElementById('list');
+let drag = null;
+function startDrag(e, no, el) {
+  if (drag) return;   // a second finger
+  e.preventDefault(); drag = { no, el };
+  try { if (e.target && e.target.releasePointerCapture) e.target.releasePointerCapture(e.pointerId); } catch (err) { /* */ }   // touch: hit-test under the finger, not the card
+  ghost.innerHTML = `<img src="${BY[no].art}" style="height:140px">`; ghost.style.display = 'block';
+  if (el) el.classList.add('dragging');
+  move(e); addEventListener('pointermove', move); addEventListener('pointerup', drop, { once: true }); addEventListener('pointercancel', cancelDrag, { once: true });
+}
+/** The browser took the finger for a scroll (phones): drop nothing, put everything back. */
+function cancelDrag() {
+  if (!drag) return;
+  removeEventListener('pointermove', move); removeEventListener('pointerup', drop);
+  ghost.style.display = 'none'; LIST.classList.remove('over');
+  document.querySelectorAll('.slot.over').forEach((s) => s.classList.remove('over'));
+  if (drag.el) drag.el.classList.remove('dragging');
+  drag = null;
+}
+function hit(e) {
+  for (const s of document.querySelectorAll('.slot')) { const r = s.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2; if (Math.hypot((e.clientX - cx) / (r.width * 0.75), (e.clientY - cy) / (r.width * 0.55)) < 1) return s; }
+  return null;
+}
+const overList = (e) => { const r = LIST.getBoundingClientRect(); return e.clientX < r.right && e.clientX > r.left && e.clientY > r.top && e.clientY < r.bottom; };
+function move(e) {
+  const p = toStage(e); ghost.style.left = p.x + 'px'; ghost.style.top = p.y + 'px';
+  document.querySelectorAll('.slot.over').forEach((s) => s.classList.remove('over'));
+  const s = hit(e); if (s && !s.classList.contains('locked')) s.classList.add('over');
+  LIST.classList.toggle('over', !!drag.el && overList(e));
+}
+/** Base hero of a roster key (copies 'C040~2' -> the original's id). */
+const baseOfNo = (no) => { const h = BY[no]; return h ? (h.base || h.id) : no; };
+/** Would putting `no` on seat (k, i) make two copies of one hero stand in this army? (the seat's own general leaves when swapped) */
+function twinIn(no, k, i) {
+  const b = baseOfNo(no), from = where(no);
+  for (const r of ORDER) for (let j = 0; j < 5; j++) { const x = army[r][j]; if (!x || x === no || (r === k && j === i)) continue; if (from && army[k][i] && r === from[0] && j === from[1]) continue; if (baseOfNo(x) === b) return true; }
+  return false;
+}
+function drop(e) {
+  removeEventListener('pointermove', move); removeEventListener('pointercancel', cancelDrag);
+  ghost.style.display = 'none'; LIST.classList.remove('over');
+  const s = hit(e), from = where(drag.no);
+  if (s && s.classList.contains('locked')) { s.classList.add('flash'); toast(pointsLeft() ? 'ช่องนี้ยังปิดอยู่ · แตะช่องเพื่อปลด (ใช้ 1 แต้ม Summon)' : 'ช่องนี้ยังปิดอยู่ · ไม่มีแต้ม Summon เหลือ'); }
+  else if (s && twinIn(drag.no, s.dataset.k, +s.dataset.i)) { s.classList.add('flash'); toast('ตัวซ้ำลงทัพเดียวกันไม่ได้ · ส่งไปสำรวจหรือเฝ้าป้อมได้'); }   // hero copies: one per army (user 2026-11-01)
+  else if (s) { const k = s.dataset.k, i = +s.dataset.i, other = army[k][i]; if (from) army[from[0]][from[1]] = other; army[k][i] = drag.no; }
+  else if (from && overList(e)) army[from[0]][from[1]] = null;
+  drag = null; ensureLead(); save(); draw();
+}
+
+document.getElementById('auto').onclick = () => {
+  for (const k of ORDER) army[k] = [null, null, null, null, null];
+  const used = new Set(), byPow = [...ROSTER].sort((a, b) => b.power - a.power);
+  for (const k of ['front', 'mid', 'back']) { let i = 0; for (const h of byPow) { while (i < 5 && !open(i, k)) i++; if (i >= 5) break; if (!used.has(baseOfNo(h.no)) && ROW_RULES[k].fit.includes(h.job)) { army[k][i++] = h.no; used.add(baseOfNo(h.no)); } } }   // one per hero (copies)
+  for (const k of ['front', 'mid', 'back']) for (let i = 0; i < 5; i++) if (open(i, k) && !army[k][i]) { const h = byPow.find((h) => !used.has(baseOfNo(h.no))); if (h) { army[k][i] = h.no; used.add(baseOfNo(h.no)); } }
+  ensureLead(); save(); draw();
+};
+document.getElementById('savearmy').onclick = () => { save(); syncGame(); if (MODE === 'station') { send({ action: 'commit' }); return; } toast(EMBED ? 'บันทึกทัพแล้ว ✓' : 'บันทึกแล้ว (เครื่องนี้)'); };   // station: the game saves it to the point and toasts back   // the army also saves on every change; this is the sure one
+document.getElementById('clear').onclick = () => { for (const k of ORDER) army[k] = [null, null, null, null, null]; ensureLead(); save(); draw(); };
+document.getElementById('st').addEventListener('input', (e) => { summon = +e.target.value; evictLocked(); save(); draw(); });
+// ---------------------------------------------------------------- in the game (scenes/army.js hosts this page in an iframe)
+// (Q / EMBED / MODE are set near the top: the army store needs EMBED)
+const ID_OF = Object.fromEntries(ROSTER.map((h) => [h.no, h.id]));
+const send = (o) => { if (EMBED && parent !== window) parent.postMessage(Object.assign({ type: 'mtw-army' }, o), '*'); };
+function goBack() { if (EMBED) send({ action: 'back' }); else history.back(); }
+document.getElementById('backbtn').onclick = goBack;
+addEventListener('keydown', (e) => { if (e.key === 'Escape') goBack(); if (e.key === 'Enter' && EMBED && MODE === 'battle') goBattle(); });
+/** row buffs as the game's line buff: atk (physical damage), def (damage taken cut), crit (chance) */
+const LINE_BUFF = { front: { def: 0.1 }, mid: { atk: 0.1 }, back: { crit: 0.1 } };   // fixed per line (= data/config.js LINE_BUFF)
+const lineBuff = (k) => LINE_BUFF[k];
+function goBattle() {
+  const rows = {};
+  for (const k of ORDER) { const nos = army[k].filter(Boolean); rows[k] = { ids: nos.map((no) => ID_OF[no]), buff: lineBuff(k) }; }
+  if (!ORDER.some((k) => rows[k].ids.length)) { toast('ยังไม่มีขุนพลในทัพ · ลากขุนพลลงแผนที่ก่อน'); return; }
+  send({ action: 'go', rows });
+}
+if (EMBED && MODE === 'battle') { const g = document.getElementById('go'); g.style.display = 'grid'; g.onclick = goBattle; }
+if (EMBED) { document.querySelector('.summon .r2').style.display = 'none'; summon = 0; }   // in the game: Summon = the main hero's items
+// the game's profile owns the army: on load the page asks for it ('ready' -> 'init'), every change is sent back ('save')
+function syncGame() { if (!EMBED) return; const out = {}, buffs = {}; for (const k of ORDER) { const nos = army[k].filter(Boolean); out[k] = nos.map((no) => ID_OF[no]); buffs[k] = lineBuff(k); } send({ action: 'save', army: out, buffs, unlocked: UNL ? unl() : undefined, seats: Object.fromEntries(ORDER.map((k) => [k, army[k].map((no) => (no ? ID_OF[no] : null))])) }); }   // seats: each general's own seat (bug 2026-10-29: the plain lists slid everyone to the first seats on reload)   // buffs: the war map starts fights without this page
+const NO_OF = Object.fromEntries(ROSTER.map((h) => [h.id, h.no]));
+addEventListener('message', (e) => {
+  const d = e.data; if (!d || d.type !== 'mtw-army' || d.action !== 'init' || !d.army) return;
+  if (d.station) {   // a war map guard army (scenes/army.js station mode)
+    document.body.classList.add('station');
+    document.querySelector('.sign span').textContent = d.title || 'จัดทัพเฝ้า';
+    const si = document.getElementById('sticon'); si.querySelector('img').src = d.icon || ''; si.querySelector('b').textContent = (d.title || '').replace('จัดทัพเฝ้า', '') || 'จุดที่เฝ้า';
+  }
+  // recruited captive generals (game/captives.js): own roster entries keyed by a pseudo row no ('C013-cap_dianwei5'), stats of their DB row
+  for (const c of d.captives || []) {
+    if (BY[c.key] || !HEROES[c.no]) continue;
+    const s = computeStats({ no: c.no, background: null, personality: [], noSkills: true });
+    const h = { no: c.key, id: c.id, th: c.th, job: HEROES[c.no].Job, s, power: power(s), lv: 1, art: `assets/img/heroes/${c.id}_0.png`, eye: EYE_PX[`heroes/${c.id}`] || null };
+    ROSTER.push(h); BY[c.key] = h; ID_OF[c.key] = c.id; NO_OF[c.id] = c.key;
+  }
+  // HERO COPIES (game/hero_copies.js): each copy id~N is its own row ('C040~2'), the base hero's art, DB row and NAME (no number,
+  // user 2026-11-01: "จะตัวซ้ำกี่ตัวก็ต้องชื่อเดิม"); one per army
+  for (const c of d.copies || []) {
+    if (BY[c.key] || !HEROES[c.no]) continue;
+    const s = computeStats({ no: c.no, background: null, personality: [], noSkills: true }), bh = BY[NO_OF[c.base]] || null;
+    const bth = bh ? String(bh.th).replace(/^★\s*/, '') : '';
+    const h = { no: c.key, id: c.id, base: c.base, th: bth || c.th, job: HEROES[c.no].Job, s, power: power(s), lv: 1, art: (bh && bh.art) || `assets/img/heroes/${c.base}_0.png`, eye: (bh && bh.eye) || EYE_PX[`heroes/${c.base}`] || null };
+    ROSTER.push(h); BY[c.key] = h; ID_OF[c.key] = c.id; NO_OF[c.id] = c.key;
+  }
+  // the adventurer's own main hero (scenes/army.js leadInfo): always on the roster, marked as the leader
+  const L = d.leadInfo;
+  if (L && !BY[L.key] && !NO_OF[L.id] && HEROES[L.no]) {   // a database general as the main hero is already on the roster
+    const s = computeStats({ no: L.no, background: null, personality: [], noSkills: false });
+    const h = { no: L.key, id: L.id, th: '★ ' + L.th, job: HEROES[L.no].Job, s, power: power(s), lv: 1, art: `assets/img/${L.art}.png`, eye: EYE_PX[L.eye] || EYE_PX[`heroes/${L.id}`] || null, lead: true };
+    ROSTER.unshift(h); BY[L.key] = h; ID_OF[L.key] = L.id; NO_OF[L.id] = L.key; drawList();
+  }
+  if (L) { LEAD = NO_OF[L.id] || null; const lh = BY[LEAD]; if (lh && !lh.lead) { lh.lead = true; lh.th = '★ ' + lh.th; drawList(); } }
+  CTRL = (d.ctrl && NO_OF[d.ctrl]) || LEAD;   // the general the player steers (bug 2026-10-31); old pages / no pick: the leader
+  // only the generals this adventurer OWNS (d.owned, scenes/army.js; bug 2026-10-29: a new adventurer saw ~100 generals of other saves)
+  if (Array.isArray(d.owned)) {
+    const own = new Set(d.owned);
+    for (let i = ROSTER.length - 1; i >= 0; i--) { const h = ROSTER[i]; if (!h.lead && !own.has(h.id) && !String(h.no).includes('-cap_')) ROSTER.splice(i, 1); }
+    drawList();
+  }
+  // generals on prison guard duty (game/captives.js) stay off the roster and out of the army; dismissed generals too (fix 2026-10-25)
+  const away = new Set();
+  // HURT on an Explore trip (user 2026-11-07 "ให้โชว์ว่าบาดเจ็บ"): they stay on the list, greyed with the minutes left, and cannot be placed
+  HURT = {};
+  const tShift = Date.now() - (+d.now || Date.now());
+  for (const id in d.injured || {}) { const no = NO_OF[id]; if (no && no !== CTRL) HURT[no] = +d.injured[id] + tShift; }
+  for (const id of [...(d.guards || []), ...(d.dismissed || []), ...(d.exploring || [])]) {   // + generals out exploring (back when the trip ends)
+    const no = NO_OF[id]; if (!no || no === CTRL) continue;
+    if (HURT[no]) { if (no === LEAD) LEAD = null; away.add(no); continue; }   // hurt: off the army, kept on the list   // the steered general never leaves; the job hero may be out exploring (then he is not in the army: armyParty)
+    if (no === LEAD) LEAD = null;
+    away.add(no);
+    const i = ROSTER.findIndex((h) => h.no === no); if (i >= 0) ROSTER.splice(i, 1);
+  }
+  if (d.traits && typeof d.traits === 'object') TRAITS_OF = d.traits;
+  if (d.levels) for (const h of ROSTER) if (d.levels[h.id]) h.lv = d.levels[h.id];   // the real levels of the adventurer's generals
+  if ((d.captives && d.captives.length) || away.size || d.levels) drawList();
+  if (Number.isFinite(+d.summons)) summon = Math.max(0, Math.min(6, +d.summons));
+  gotInit = true;   // fix 2026-10-25 (user: "หน้า myteam ... ไปดึงทัพจากไอดีเก่ามา"): an empty profile army stays empty - never the browser copy of another adventurer
+  if (Number.isFinite(+d.summons)) summon = Math.max(0, Math.min(6, +d.summons));   // real "+1 Summon" seats of the main hero
+  // the Summon seats the player picked (profile.armyUnlocked); fewer points now (a pet taken off): the NEWEST picks close first
+  let dropped = 0;
+  if (Array.isArray(d.unlocked)) { const all = [...new Set(d.unlocked)]; UNL = unlockedSeats(summon, all); dropped = unlockedSeats(6, all).length - UNL.length; }
+  // fix 2026-10-25: guards / dismissed never come back in with the saved army, and each hero sits in ONE seat (no doubles); the same
+  // seat rules as the battle (src/game/army_seats.js seatGrid): a general whose seat closed goes back to the roster
+  const toNo = (L) => (Array.isArray(L) ? L : []).map((id) => (id && NO_OF[id]) || null);
+  const g0 = seatGrid(Object.fromEntries(ORDER.map((k) => [k, toNo(d.army[k])])), d.seats ? Object.fromEntries(ORDER.map((k) => [k, toNo(d.seats[k])])) : null,
+    OPEN(), (no) => !!(no && BY[no] && ROSTER.includes(BY[no]) && !away.has(no)));
+  for (const k of ORDER) army[k] = g0[k];
+  { const seen = new Set(); for (const k of ['front', 'mid', 'back']) for (let i = 0; i < 5; i++) { const no = army[k][i]; if (!no) continue; const b = baseOfNo(no); if (seen.has(b)) army[k][i] = null; else seen.add(b); } }   // hero copies: one per army (= game/march.js armyParty)
+  if (dropped > 0) setTimeout(() => toast(`Summon ลดลง · ปิดช่องที่ปลดล่าสุด ${dropped} ช่อง ขุนพลในช่องนั้นกลับไปรายชื่อ`), 300);
+  evictLocked(); ensureLead(false); draw(); syncGame();
+  shownWhenReady();
+});
+// fix 2026-11-06 (user: "กดหน้า จัดทัพ มันจะบัคแปปนึง เห็นหน้าขาดแล้วเด้งมา"): the game keeps this frame hidden until the page is whole -
+// the profile's army drawn ('init'), fonts in and the panel art loaded (window load), then 2 frames painted -> 'shown' (scenes/army.js)
+let shownSent = false;
+function shownWhenReady() {
+  if (shownSent) return; shownSent = true;
+  // the page's own frame art (the CSS url() images), not every roster portrait - those may come in a moment later
+  const css = [...document.querySelectorAll('style')].map((s) => s.textContent).join('');
+  const art = [...new Set([...css.matchAll(/url\((assets\/img\/ui\/[^)]+)\)/g)].map((m) => m[1]))]
+    .map((src) => new Promise((r) => { const i = new Image(); i.onload = i.onerror = r; i.src = src; }));
+  Promise.race([Promise.all([...art, document.fonts.ready]), new Promise((r) => setTimeout(r, 1500))])
+    .then(() => { draw(); setTimeout(() => send({ action: 'shown' }), 60); });   // not rAF: a see-through (opacity 0) frame gets no frames in Chrome
+}
+send({ action: 'ready' });
+addEventListener('message', (e) => { const d = e.data; if (d && d.type === 'mtw-army' && d.action === 'toast') toast(d.text); });
+evictLocked(); save();
+document.fonts.ready.then(draw); draw();
+</script>
+</body>
+</html>

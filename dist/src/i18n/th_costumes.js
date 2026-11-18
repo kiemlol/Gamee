@@ -1,0 +1,82 @@
+// Thai for COSTUMES (data/costumes.js, game/costumes.js, scenes/fashion.js, scenes/hub_fashion.js): Pip the Stylist's
+// speech (camp bubbles, Fashion Shop, Town Friendship chat) and the Fashion Shop messages. Pip's Thai name is พิป.
+// UI labels (tabs, buttons, badges) stay English on purpose (user rule); costume names use SKINS[hero][i].th in Thai mode.
+const DICT = {
+  // ---------------------------------------------------------------- greetings (camp + shop)
+  'Welcome to the boutique! Let us find your look.': 'ยินดีต้อนรับสู่บูติกนะ! มาหาลุคที่ใช่สำหรับเธอกัน',
+  'Oh, hello! That outfit is cute, but I have something cuter.': 'อ้าว สวัสดี! ชุดนั้นก็น่ารักนะ แต่พิปมีชุดที่น่ารักกว่าอีก',
+  'Step right up! Mirror is polished, capes are pressed.': 'เชิญเลย! กระจกขัดเงาแล้ว ผ้าคลุมก็รีดเรียบร้อย',
+  'Hi hi! Want to try something on? Trying is free!': 'หวัดดีๆ! อยากลองชุดไหมล่ะ? ลองฟรีนะ!',
+  // ---------------------------------------------------------------- idle chatter
+  'This one is SO you. Trust me.': 'ชุดนี้ใช่เธอสุดๆ เชื่อพิปสิ',
+  'A good cape fixes a bad day.': 'ผ้าคลุมดีๆ สักผืน ช่วยให้วันแย่ๆ ดีขึ้นได้นะ',
+  'Fashion tip: match your boots to your courage.': 'ทิปแฟชั่น: เลือกรองเท้าให้เข้ากับความกล้าของเธอ',
+  'Every hero deserves a second outfit.': 'ฮีโร่ทุกคนควรมีชุดที่สองนะ',
+  'Mirror, mirror... yes, still fabulous.': 'กระจกเอ๋ยกระจก... ใช่ ยังดูดีเหมือนเดิม',
+  'I steam every cape twice. Wrinkles are the real monsters.': 'พิปรีดผ้าคลุมทุกผืนสองรอบ รอยยับนี่แหละมอนสเตอร์ตัวจริง',
+  // ---------------------------------------------------------------- Town Friendship chat
+  'I once styled a goblin. He looked great, but he ate the hat.': 'พิปเคยแต่งตัวให้ก็อบลินด้วยนะ ดูดีมากเลย แต่เขากินหมวกไปซะงั้น',
+  'Misa says books are the best outfit for the mind. I say why not both?': 'มิสะบอกว่าหนังสือคือชุดที่ดีที่สุดของจิตใจ พิปว่าก็ใส่ทั้งสองอย่างเลยสิ',
+  'The red cape on my hanger? Nobody can pull it off. Yet.': 'ผ้าคลุมสีแดงบนไม้แขวนนี่เหรอ? ยังไม่มีใครใส่แล้วรอดสักคน... ยังน่ะนะ',
+  'Pockets are the most important part of any adventure coat.': 'กระเป๋าคือส่วนที่สำคัญที่สุดของเสื้อผจญภัยเลยนะ',
+  'I measure with my eyes. Never wrong! Well, almost never.': 'พิปวัดตัวด้วยสายตา ไม่เคยพลาด! เอ่อ... แทบไม่เคยพลาดน่ะ',
+  'Friends of the boutique get the best prices. Pinky promise!': 'เพื่อนของบูติกได้ราคาดีที่สุดเสมอ สัญญาด้วยนิ้วก้อยเลย!',
+  'Sparkles are free with every purchase. Well, the feeling of sparkles.': 'ซื้อทุกชุดแถมประกายวิบวับฟรี ก็... ความรู้สึกวิบวับน่ะนะ',
+  // ---------------------------------------------------------------- Fashion Shop speech
+  'This one is SO you! Wear it with pride!': 'ชุดนี้ใช่เธอสุดๆ! ใส่ให้ภูมิใจเลยนะ!',
+  'Stunning! The camp will not stop staring.': 'สวยมาก! ทั้งค่ายต้องมองตาค้างแน่ๆ',
+  'Ooh, look at you! A brand new hero!': 'โอ้โห ดูเธอสิ! เหมือนฮีโร่คนใหม่เลย!',
+  'Perfect fit! Go show the camp!': 'พอดีตัวเป๊ะ! ไปอวดทั้งค่ายเลย!',
+  'Now THAT is a look.': 'นี่แหละ ลุคที่ใช่!',
+  'Twirl for me! ...Beautiful.': 'หมุนตัวให้ดูหน่อย! ...สวยมาก',
+  'Back to the classic. Still looking good!': 'กลับไปชุดดั้งเดิม ก็ยังดูดีอยู่นะ!',
+  'The original look. A true legend never goes out of style.': 'ลุคต้นฉบับ ตำนานตัวจริงไม่มีวันตกเทรนด์',
+  'Hmm, a few more tokens and it is yours!': 'อืม อีกนิดเดียวก็ได้ชุดนี้แล้วนะ!',
+  'Not quite enough yet. Come back after an adventure!': 'ยังไม่พอนะ ไปผจญภัยแล้วค่อยกลับมาใหม่!',
+  'You already own this one! Check your wardrobe.': 'เธอมีชุดนี้แล้ว! ลองดูในตู้เสื้อผ้าสิ',
+  'You need that hero first. Misa has the books!': 'ต้องมีฮีโร่คนนั้นก่อนนะ ไปหามิสะที่กองหนังสือสิ!',
+  'That one is for my best friends only. Bring me nice fabrics!': 'ชุดนั้นสำหรับเพื่อนสนิทของพิปเท่านั้น เอาผ้าสวยๆ มาฝากหน่อยสิ!',
+  'Ooh! Take a look in the mirror.': 'โอ้! ลองส่องกระจกดูสิ',
+  'Try it, spin it, love it!': 'ลองใส่ หมุนตัว แล้วตกหลุมรัก!',
+  'A little style tip, with a little something inside. Gold Tokens!': 'ทิปแฟชั่นเล็กๆ พร้อมของขวัญข้างใน เหรียญทอง!',
+  'Daily tip: look good, feel good. Here, for you!': 'ทิปประจำวัน: แต่งตัวดี ใจก็ดี นี่ ให้เธอ!',
+  // ---------------------------------------------------------------- Fashion Shop messages
+  'You already own this costume.': 'คุณมีชุดนี้แล้ว',
+  'This costume is not for sale right now.': 'ชุดนี้ยังไม่วางขายตอนนี้',
+  'Exclusive: reach Pip Friendship Lv 4 first.': 'ชุดพิเศษ: ต้องเป็นเพื่อนกับพิปถึง Lv 4 ก่อน',
+  'Back to the original look.': 'กลับไปใช้ลุคดั้งเดิมแล้ว',
+  'Costume on!': 'เปลี่ยนชุดแล้ว!',
+  'Saved for the girl look: switch looks in the Heroes tent.': 'เก็บไว้ใส่กับลุคผู้หญิงแล้ว: เปลี่ยนลุคได้ที่เต็นท์ฮีโร่',
+  'Saved for the boy look: switch looks in the Heroes tent.': 'เก็บไว้ใส่กับลุคผู้ชายแล้ว: เปลี่ยนลุคได้ที่เต็นท์ฮีโร่',
+  'Buy this costume first.': 'ต้องซื้อชุดนี้ก่อน',
+  'No such costume.': 'ไม่มีชุดนี้',
+  'No such hero.': 'ไม่มีฮีโร่นี้',
+  'Nothing to wear yet: buy a costume in the Shop tab!': 'ยังไม่มีชุดให้ใส่ ไปซื้อในแท็บ Shop ก่อนนะ!',
+  'Try-on ended.': 'เลิกลองชุดแล้ว',
+  'No costumes in the shop yet.': 'ร้านยังไม่มีชุดขายเลย',
+  'No costumes for your heroes yet.': 'ยังไม่มีชุดสำหรับฮีโร่ของคุณ',
+  'Tip: "Showing: all heroes" lists every costume.': 'ทิป: กด "Showing: all heroes" เพื่อดูชุดทั้งหมด',
+  'None of your heroes has costumes yet.': 'ฮีโร่ของคุณยังไม่มีชุดเลย',
+  // every costume on sale (user 2026-10-21) + CHANGE JOB
+  'Kept in your wardrobe: wear it once you have that job.': 'เก็บไว้ในตู้เสื้อผ้าแล้ว: ใส่ได้เมื่อได้อาชีพนั้น',
+  'Kept in your wardrobe until you have this job.': 'จะเก็บไว้ในตู้เสื้อผ้า จนกว่าคุณจะได้อาชีพนี้',
+  'Kept in your wardrobe until you switch to the girl look.': 'จะเก็บไว้ในตู้เสื้อผ้า จนกว่าจะเปลี่ยนเป็นลุคผู้หญิง',
+  'Kept in your wardrobe until you switch to the boy look.': 'จะเก็บไว้ในตู้เสื้อผ้า จนกว่าจะเปลี่ยนเป็นลุคผู้ชาย',
+  'Saved! Change your job to wear it.': 'เก็บแล้ว! เปลี่ยนอาชีพเพื่อใส่ชุดนี้ได้เลย',
+};
+export default DICT;
+/** Templates (names / numbers filled in). */
+export const rules = [
+  [/^(.+)! My favourite model is back!$/, '$1! นายแบบคนโปรดของพิปกลับมาแล้ว!'],
+  [/^I saved the best hanger for you, (.+)\.$/, 'พิปเก็บไม้แขวนที่ดีที่สุดไว้ให้ $1 เลยนะ'],
+  [/^There you are, (.+)! The mirror missed you\.$/, 'มาแล้วเหรอ $1! กระจกคิดถึงเธอแทบแย่'],
+  [/^(.+) is yours!$/, 'ได้ชุด $1 แล้ว!'],
+  [/^You need (.+) first\.$/, 'ต้องมี $1 ก่อนนะ'],
+  [/^Not enough Star Tokens \((\d+) needed\)\.$/, 'เหรียญดาวไม่พอ (ต้องใช้ $1)'],
+  [/^Not enough Gold Tokens \((\d+) needed\)\.$/, 'เหรียญทองไม่พอ (ต้องใช้ $1)'],
+  [/^Not enough Silver Tokens \((\d+) needed\)\.$/, 'เหรียญเงินไม่พอ (ต้องใช้ $1)'],
+  [/^Now wearing: (.+)$/, 'กำลังใส่: $1'],
+  [/^\+(\d+) Gold Tokens from Pip's style tip!$/, '+$1 เหรียญทอง จากทิปแฟชั่นของพิป!'],
+  [/^\+(\d+) Star Tokens back from Pip!$/, '+$1 เหรียญดาว คืนจากพิป!'],
+  [/^Trying on: (.+)$/, 'กำลังลองชุด: $1'],
+];

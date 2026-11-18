@@ -1,0 +1,2148 @@
+{
+  "inputs": [
+    "dist/src/data/balance_overrides.json",
+    "dist/src/data/sheet_stats.js",
+    "dist/src/data/yt_items.js",
+    "dist/src/data/qilin_items.js",
+    "dist/src/data/hunt_book_new.js",
+    "dist/src/data/hunt_book_wb.js",
+    "dist/src/data/hunt_book.js",
+    "dist/src/data/exp_items.js",
+    "dist/src/data/hunt_catalog.js",
+    "dist/src/data/enemies_panda.js",
+    "dist/src/data/enemies_tiger.js",
+    "dist/src/data/enemies_fish.js",
+    "dist/src/data/enemies_whale.js",
+    "dist/src/data/enemies_jelly.js",
+    "dist/src/data/enemies_nb.js",
+    "dist/src/data/enemies_ch1.js",
+    "dist/src/data/enemies_dragon.js",
+    "dist/src/data/enemies_qilin.js",
+    "dist/src/data/enemies_wild.js",
+    "dist/src/data/enemies_ytn.js",
+    "dist/src/data/enemies_zs2.js",
+    "dist/src/data/enemies_bandit.js",
+    "dist/src/data/enemies_exd.js",
+    "dist/src/data/enemies.js",
+    "dist/src/data/eyes.js",
+    "dist/src/data/heroes_v8/sword.js",
+    "dist/src/data/heroes_v8/mage.js",
+    "dist/src/data/heroes_v8/gunner.js",
+    "dist/src/data/heroes_v8/thief.js",
+    "dist/src/data/heroes_v8/nature.js",
+    "dist/src/data/heroes_v8/index.js",
+    "dist/src/data/heroes_ak.js",
+    "dist/src/data/heroes.js",
+    "dist/src/data/pets.js",
+    "dist/src/data/config.js",
+    "dist/src/data/boss_items.js",
+    "dist/src/data/items.js",
+    "dist/src/data/override_state.js",
+    "dist/src/data/shop.js",
+    "dist/src/data/drops.js",
+    "dist/src/data/battlepass.js",
+    "dist/src/data/hub_themes.js",
+    "dist/src/game/explore_monsters_v9.js",
+    "dist/src/data/craft_extra.js",
+    "dist/src/data/world_boss.js",
+    "dist/src/data/board_rewards.js",
+    "dist/src/data/overrides_schema.js",
+    "dist/src/data/kit_tuning/group_a.js",
+    "dist/src/data/kit_tuning/group_b.js",
+    "dist/src/data/kit_tuning/group_c.js",
+    "dist/src/data/kit_tuning/group_d.js",
+    "dist/src/data/kit_tuning/group_e.js",
+    "dist/src/data/kit_tuning/group_f.js",
+    "dist/src/data/kit_tuning/group_g.js",
+    "dist/src/data/kit_tuning/group_h.js",
+    "dist/src/data/kit_tuning/group_i.js",
+    "dist/src/data/kit_tuning/group_j.js",
+    "dist/src/data/kit_tuning/group_k.js",
+    "dist/src/data/kit_tuning/index.js",
+    "dist/src/i18n/th_ui.js",
+    "dist/src/i18n/th_ui_game.js",
+    "dist/src/i18n/th_ui_meta.js",
+    "dist/src/i18n/th_data.js",
+    "dist/src/i18n/th_story.js",
+    "dist/src/i18n/th_cards.js",
+    "dist/src/i18n/th_voice.js",
+    "dist/src/i18n/th_gameplay.js",
+    "dist/src/i18n/th_meta.js",
+    "dist/src/i18n/th_codex.js",
+    "dist/src/i18n/th_v5.js",
+    "dist/src/i18n/th_v51.js",
+    "dist/src/i18n/th_v7.js",
+    "dist/src/i18n/th_expedition.js",
+    "dist/src/i18n/th_explore_story.js",
+    "dist/src/i18n/th_modes.js",
+    "dist/src/i18n/th_market.js",
+    "dist/src/i18n/th_v8_nature.js",
+    "dist/src/i18n/th_v8_gunner.js",
+    "dist/src/i18n/th_v8_mage.js",
+    "dist/src/i18n/th_v8_sword.js",
+    "dist/src/i18n/th_v8_thief.js",
+    "dist/src/i18n/th_v8_npcs.js",
+    "dist/src/i18n/th_v8_story.js",
+    "dist/src/i18n/th_town.js",
+    "dist/src/i18n/th_intro.js",
+    "dist/src/i18n/th_atpower.js",
+    "dist/src/i18n/th_war_points.js",
+    "dist/src/i18n/th_v9_story.js",
+    "dist/src/i18n/th_v9_npcs.js",
+    "dist/src/i18n/th_v9_lines.js",
+    "dist/src/i18n/th_v9_bonds_ui.js",
+    "dist/src/i18n/th_v9_ui.js",
+    "dist/src/i18n/th_combat_words.js",
+    "dist/src/i18n/th_skills.js",
+    "dist/src/i18n/th_skills_fill_1.js",
+    "dist/src/i18n/th_skills_fill_2.js",
+    "dist/src/i18n/th_skills_fill_3.js",
+    "dist/src/i18n/th_skills_fill_4.js",
+    "dist/src/i18n/th_skills_fill_5.js",
+    "dist/src/i18n/th_titles_fill.js",
+    "dist/src/i18n/th_desc_fill_1.js",
+    "dist/src/i18n/th_desc_fill_2.js",
+    "dist/src/i18n/th_shrine.js",
+    "dist/src/i18n/th_gear_v10.js",
+    "dist/src/i18n/th_codex_pets.js",
+    "dist/src/i18n/th_arena.js",
+    "dist/src/i18n/th_forge.js",
+    "dist/src/i18n/th_mybook.js",
+    "dist/src/i18n/th_costumes.js",
+    "dist/src/i18n/th_npc_fetch.js",
+    "dist/src/i18n/th_v10_zhaoyun.js",
+    "dist/src/i18n/th_v10_zhugeliang.js",
+    "dist/src/i18n/th_v10_machao.js",
+    "dist/src/i18n/th_v10_pangtong.js",
+    "dist/src/i18n/th_v10_huangzhong.js",
+    "dist/src/i18n/th_v10_elves.js",
+    "dist/src/i18n/th_v10_invo_zen.js",
+    "dist/src/i18n/th_v10_brynn.js",
+    "dist/src/i18n/th_v10_raija.js",
+    "dist/src/i18n/th_v10_ayame.js",
+    "dist/src/i18n/th_v10_tobin.js",
+    "dist/src/i18n/th_v10_barley.js",
+    "dist/src/i18n/th_v10_nils.js",
+    "dist/src/i18n/th_v10_oren.js",
+    "dist/src/i18n/th_v10_aurel.js",
+    "dist/src/i18n/th_v10_corin.js",
+    "dist/src/i18n/th_v10_celine.js",
+    "dist/src/i18n/th_v10_swordman.js",
+    "dist/src/i18n/th_v10_thief.js",
+    "dist/src/i18n/th_v10_magefire.js",
+    "dist/src/i18n/th_v10_mageice.js",
+    "dist/src/i18n/th_v10_acograce.js",
+    "dist/src/i18n/th_v10_acoward.js",
+    "dist/src/i18n/th_v10_archer.js",
+    "dist/src/i18n/th_v10_merchant.js",
+    "dist/src/i18n/th_heroes_odo_nell.js",
+    "dist/src/i18n/th_heroes_tp_xm.js",
+    "dist/src/i18n/th_heroes_gyp.js",
+    "dist/src/i18n/th_heroes_zhurong.js",
+    "dist/src/i18n/th_heroes_zj.js",
+    "dist/src/i18n/th_heroes_hyy.js",
+    "dist/src/i18n/th_heroes_cwj.js",
+    "dist/src/i18n/th_heroes_dq.js",
+    "dist/src/i18n/th_heroes_llq.js",
+    "dist/src/i18n/th_heroes_xq.js",
+    "dist/src/i18n/th_heroes_dc.js",
+    "dist/src/i18n/th_heroes_lm.js",
+    "dist/src/i18n/th_heroes_wgt.js",
+    "dist/src/i18n/th_heroes_dfr.js",
+    "dist/src/i18n/th_heroes_zxc.js",
+    "dist/src/i18n/th_heroes_bsi.js",
+    "dist/src/i18n/th_heroes_smh.js",
+    "dist/src/i18n/th_heroes_czp.js",
+    "dist/src/i18n/th_heroes_hto.js",
+    "dist/src/i18n/th_heroes_cfr.js",
+    "dist/src/i18n/th_heroes_zsp.js",
+    "dist/src/i18n/th_heroes_ssx.js",
+    "dist/src/i18n/th_lubu.js",
+    "dist/src/i18n/th_camp_ui.js",
+    "dist/src/i18n/th_quests.js",
+    "dist/src/data/camp_talk/g1.js",
+    "dist/src/data/camp_talk/g2.js",
+    "dist/src/data/camp_talk/g3.js",
+    "dist/src/data/camp_talk/g4.js",
+    "dist/src/data/camp_talk/convos.js",
+    "dist/src/data/camp_talk/index.js",
+    "dist/src/i18n/th_camp_talk.js",
+    "dist/src/i18n/th_tutorial.js",
+    "dist/src/i18n/th_story_ch1.js",
+    "dist/src/i18n/th_story_ch2_ch3.js",
+    "dist/src/i18n/th_boss_items.js",
+    "dist/src/i18n/th_bosses_v45.js",
+    "dist/src/i18n/th_world_boss.js",
+    "dist/src/i18n/index.js",
+    "dist/src/data/mybook.js",
+    "dist/src/data/jobs.js",
+    "dist/src/data/story_ch1.js",
+    "dist/src/data/story_mirror.js",
+    "dist/src/data/story_ch2.js",
+    "dist/src/data/story_ch3.js",
+    "dist/src/data/story_mode.js",
+    "dist/src/data/skins.js",
+    "dist/src/data/costumes.js",
+    "dist/src/data/overrides.js",
+    "worker/balance.mjs",
+    "server/core.mjs",
+    "dist/src/game/pvp_input.js",
+    "server/pvp.mjs",
+    "dist/src/game/chapter1.js",
+    "dist/src/game/army_seats.js",
+    "dist/src/game/war_points.js",
+    "dist/src/data/heroes_db.js",
+    "dist/src/mtw/recruit.js",
+    "dist/src/mtw/stats.js",
+    "dist/src/mtw/jobs.js",
+    "dist/src/mtw/db_battle.js",
+    "dist/src/data/anims.js",
+    "dist/src/game/hero_copies.js",
+    "dist/src/game/premium.js",
+    "dist/src/mtw/hero_sheet.js",
+    "dist/src/game/shrine.js",
+    "dist/src/game/stats.js",
+    "dist/src/game/seen.js",
+    "dist/src/data/skills.js",
+    "dist/src/game/hunt_book.js",
+    "dist/src/game/hunt_equip.js",
+    "dist/src/data/town_npcs.js",
+    "dist/src/game/newitems.js",
+    "dist/src/data/quests.js",
+    "dist/src/game/quest_events.js",
+    "dist/src/game/atpower.js",
+    "dist/src/game/inventory.js",
+    "dist/src/game/skills.js",
+    "dist/src/game/profile.js",
+    "dist/src/game/ws.js",
+    "dist/src/data/expeditions_mtw.js",
+    "dist/src/data/expeditions.js",
+    "dist/src/data/expeditions_v9_text.js",
+    "dist/src/data/exp_story.js",
+    "dist/src/game/exp_dungeon.js",
+    "dist/src/game/exp_story.js",
+    "dist/src/core/quality.js",
+    "dist/src/core/env.js",
+    "dist/src/data/foot_x.js",
+    "dist/src/core/assets.js",
+    "dist/src/core/render.js",
+    "dist/src/game/kit_tune.js",
+    "dist/src/core/math.js",
+    "dist/src/core/audio.js",
+    "dist/src/core/input.js",
+    "dist/src/data/defense.js",
+    "dist/src/game/effects.js",
+    "dist/src/data/trait_line.js",
+    "dist/src/game/pickups.js",
+    "dist/src/game/trait_fx.js",
+    "dist/src/game/mtw_hit.js",
+    "dist/src/game/scoreboard.js",
+    "dist/src/game/combat.js",
+    "dist/src/game/entity.js",
+    "dist/src/game/trait_fx_profile.js",
+    "dist/src/lib/pixi.min.mjs",
+    "dist/src/core/pixi_layer.js",
+    "dist/src/core/gl2d.js",
+    "dist/src/core/engine.js",
+    "dist/src/core/ui.js",
+    "dist/src/data/boss_eyes.js",
+    "dist/src/game/hud_util.js",
+    "dist/src/game/hud_daynight.js",
+    "dist/src/game/hud_minimap.js",
+    "dist/src/game/qilin_hunt.js",
+    "dist/src/data/explore_heroes.js",
+    "dist/src/data/explore_npcs.js",
+    "dist/src/game/mail.js",
+    "dist/src/game/explore_bonds.js",
+    "dist/src/game/town_bonds.js",
+    "dist/src/data/explore_story.js",
+    "dist/src/game/explore_arcs.js",
+    "dist/src/game/explore_story.js",
+    "dist/src/game/expedition.js",
+    "dist/src/data/trade.js",
+    "dist/src/game/gacha_rules.js",
+    "dist/src/data/market.js",
+    "dist/src/game/market_heroes.js",
+    "dist/src/game/market_net.js",
+    "dist/src/game/forge.js",
+    "dist/src/game/looks.js",
+    "dist/src/game/costumes.js",
+    "dist/src/game/premium_act.js",
+    "dist/src/core/i18n.js",
+    "dist/src/data/biomes.js",
+    "dist/src/game/flag_zone.js",
+    "dist/src/game/arena_props.js",
+    "dist/src/game/arena.js",
+    "dist/src/game/spawner.js",
+    "dist/src/game/objectives.js",
+    "dist/src/data/blessings.js",
+    "dist/src/data/curses.js",
+    "dist/src/data/story.js",
+    "dist/src/game/run_ui.js",
+    "dist/src/data/modes.js",
+    "dist/src/game/enemy_ai.js",
+    "dist/src/game/modes/common.js",
+    "dist/src/game/modes/monsters.js",
+    "dist/src/game/modes/icons.js",
+    "dist/src/scenes/screens_ui.js",
+    "dist/src/game/modes/options_page.js",
+    "dist/src/game/modes/lantern_escort.js",
+    "dist/src/game/modes/gem_grab.js",
+    "dist/src/game/modes/closing_dark.js",
+    "dist/src/game/modes/hold_hearth.js",
+    "dist/src/game/modes/treasure_dig.js",
+    "dist/src/game/modes/heat_gauntlet.js",
+    "dist/src/game/modes/index.js",
+    "dist/src/game/mode_hook.js",
+    "dist/src/game/run.js",
+    "dist/src/game/hero_names.js",
+    "dist/src/game/mybook.js",
+    "dist/src/game/guide.js",
+    "dist/src/data/farm.js",
+    "dist/src/game/farm.js",
+    "dist/src/game/gate.js",
+    "dist/src/game/projectile.js",
+    "dist/src/game/abilities_fx.js",
+    "dist/src/game/abilities_v2.js",
+    "dist/src/game/abilities_v4.js",
+    "dist/src/game/abilities_v5.js",
+    "dist/src/game/abilities_v51.js",
+    "dist/src/game/beast_sprites.js",
+    "dist/src/game/abilities_v7.js",
+    "dist/src/game/abilities_v8/sword.js",
+    "dist/src/game/abilities_v8/mage.js",
+    "dist/src/game/abilities_v8/gunner.js",
+    "dist/src/game/abilities_v8/thief.js",
+    "dist/src/game/companion.js",
+    "dist/src/game/abilities_v8/nature.js",
+    "dist/src/game/abilities_v8/index.js",
+    "dist/src/game/weather.js",
+    "dist/src/game/abilities_v10.js",
+    "dist/src/game/abilities_elves.js",
+    "dist/src/game/abilities_invo_zen.js",
+    "dist/src/game/abilities_brynn.js",
+    "dist/src/game/abilities_raija.js",
+    "dist/src/game/abilities_ayame.js",
+    "dist/src/game/hud_hpbar.js",
+    "dist/src/game/abilities_tobin.js",
+    "dist/src/game/abilities_barley.js",
+    "dist/src/game/abilities_nils.js",
+    "dist/src/game/abilities_oren.js",
+    "dist/src/game/abilities_aurel.js",
+    "dist/src/game/abilities_corin.js",
+    "dist/src/game/abilities_celine.js",
+    "dist/src/game/abilities_swordman.js",
+    "dist/src/game/abilities_thief.js",
+    "dist/src/game/abilities_mage.js",
+    "dist/src/game/abilities_acolyte_job.js",
+    "dist/src/game/abilities_archer_job.js",
+    "dist/src/game/abilities_gunner_job.js",
+    "dist/src/game/abilities_bomber_job.js",
+    "dist/src/game/abilities_jiangwei.js",
+    "dist/src/game/abilities_dianwei.js",
+    "dist/src/game/abilities_xuzhu.js",
+    "dist/src/game/abilities_gongsunkang.js",
+    "dist/src/game/abilities_xiahouyuan.js",
+    "dist/src/game/abilities_hansui.js",
+    "dist/src/game/abilities_yuantan.js",
+    "dist/src/game/abilities_huojun.js",
+    "dist/src/game/abilities_xuhuang.js",
+    "dist/src/game/abilities_zhangliao.js",
+    "dist/src/game/abilities_jiling.js",
+    "dist/src/game/abilities_gongsundu.js",
+    "dist/src/game/abilities_guojia.js",
+    "dist/src/game/abilities_xiahoudun.js",
+    "dist/src/game/abilities_gongsungong.js",
+    "dist/src/game/abilities_chendeng.js",
+    "dist/src/game/abilities_zhangliang.js",
+    "dist/src/game/abilities_simayi.js",
+    "dist/src/game/abilities_zhugejin.js",
+    "dist/src/game/abilities_merchant_job.js",
+    "dist/src/game/abilities_sunquan.js",
+    "dist/src/game/abilities_zhoutai.js",
+    "dist/src/game/abilities_ganning.js",
+    "dist/src/game/abilities_taishici.js",
+    "dist/src/game/abilities_sunce.js",
+    "dist/src/game/abilities_caohong.js",
+    "dist/src/game/abilities_lumeng.js",
+    "dist/src/game/abilities_caimao.js",
+    "dist/src/game/abilities_gongsunxi.js",
+    "dist/src/game/abilities_sunjian.js",
+    "dist/src/game/abilities_luxun.js",
+    "dist/src/game/abilities_lingtong.js",
+    "dist/src/game/abilities_zhouyu.js",
+    "dist/src/game/abilities_zhujun.js",
+    "dist/src/game/abilities_dingyuan.js",
+    "dist/src/game/abilities_lubu.js",
+    "dist/src/game/abilities_lubu2.js",
+    "dist/src/game/abilities_yuanshu.js",
+    "dist/src/game/abilities_yuanshao.js",
+    "dist/src/game/abilities_yuejin.js",
+    "dist/src/game/abilities_zhugeke.js",
+    "dist/src/game/abilities_dongzhuo.js",
+    "dist/src/game/abilities_zhanghe.js",
+    "dist/src/game/abilities_yangang.js",
+    "dist/src/game/abilities_gongsunzan.js",
+    "dist/src/game/abilities_yanliang.js",
+    "dist/src/game/abilities_gongsunfan.js",
+    "dist/src/game/abilities_zhangbao2.js",
+    "dist/src/game/abilities_guanxing.js",
+    "dist/src/game/abilities_wenchou.js",
+    "dist/src/game/abilities_handang.js",
+    "dist/src/game/abilities_menghuo.js",
+    "dist/src/game/abilities_chengong.js",
+    "dist/src/game/abilities_xushu.js",
+    "dist/src/game/abilities_masu.js",
+    "dist/src/game/abilities_maliang.js",
+    "dist/src/game/abilities_zhoucang.js",
+    "dist/src/game/abilities_guanping.js",
+    "dist/src/game/abilities_shamoke.js",
+    "dist/src/game/abilities_madai.js",
+    "dist/src/game/abilities_yanyan.js",
+    "dist/src/game/abilities_caopi.js",
+    "dist/src/game/abilities_caozhi.js",
+    "dist/src/game/abilities_jiaxu.js",
+    "dist/src/game/abilities_pangde.js",
+    "dist/src/game/abilities_zumao.js",
+    "dist/src/game/abilities_xusheng.js",
+    "dist/src/game/abilities_chengpu.js",
+    "dist/src/game/abilities_huanggai.js",
+    "dist/src/game/abilities_chenwu.js",
+    "dist/src/game/abilities_wangkuang.js",
+    "dist/src/game/abilities_luzhi.js",
+    "dist/src/game/abilities_yushe.js",
+    "dist/src/game/abilities_yuanshang.js",
+    "dist/src/game/abilities_yushe2.js",
+    "dist/src/game/abilities_dingfeng.js",
+    "dist/src/game/abilities_mawan.js",
+    "dist/src/game/abilities_dengai.js",
+    "dist/src/game/abilities_huaxiong.js",
+    "dist/src/game/abilities_zangba.js",
+    "dist/src/game/abilities_lidian.js",
+    "dist/src/game/abilities_xiahouba.js",
+    "dist/src/game/abilities_liupi.js",
+    "dist/src/game/abilities_peiyuanshao.js",
+    "dist/src/game/abilities_mateng.js",
+    "dist/src/game/abilities_gaoshun.js",
+    "dist/src/game/abilities_zhangji.js",
+    "dist/src/game/abilities_xunyu.js",
+    "dist/src/game/abilities_fazheng.js",
+    "dist/src/game/abilities_lusu.js",
+    "dist/src/game/abilities_chengyu.js",
+    "dist/src/game/abilities_maxiu.js",
+    "dist/src/game/abilities_huangfusong.js",
+    "dist/src/game/abilities_lijue.js",
+    "dist/src/game/abilities_guosi.js",
+    "dist/src/game/abilities_snowjade.js",
+    "dist/src/game/abilities_ironbloom.js",
+    "dist/src/game/abilities_shield_job.js",
+    "dist/src/game/abilities_tp_xm.js",
+    "dist/src/game/abilities_gyp.js",
+    "dist/src/game/abilities_zhenji.js",
+    "dist/src/game/abilities_zhurong.js",
+    "dist/src/game/abilities_hyy.js",
+    "dist/src/game/abilities_caiwenji.js",
+    "dist/src/game/abilities_daqiao.js",
+    "dist/src/game/abilities_ssx.js",
+    "dist/src/game/abilities_xiaoqiao.js",
+    "dist/src/game/abilities_diaochan.js",
+    "dist/src/game/abilities_huatuo.js",
+    "dist/src/game/abilities_lulingqi.js",
+    "dist/src/game/abilities_ladymi.js",
+    "dist/src/game/abilities_wuguotai.js",
+    "dist/src/game/abilities_dufuren.js",
+    "dist/src/game/abilities_caifuren.js",
+    "dist/src/game/abilities_bianshi.js",
+    "dist/src/game/abilities_zhangshiping.js",
+    "dist/src/game/abilities_xingcai.js",
+    "dist/src/game/abilities_simahui.js",
+    "dist/src/game/abilities_cuizhouping.js",
+    "dist/src/game/abilities_campnpc.js",
+    "dist/src/game/bosses_v4_fx.js",
+    "dist/src/game/enemy_nb_glow.js",
+    "dist/src/game/abilities_pip.js",
+    "dist/src/game/abilities_seera.js",
+    "dist/src/game/abilities_liru.js",
+    "dist/src/game/abilities_zoujing.js",
+    "dist/src/game/abilities_taoqian.js",
+    "dist/src/game/abilities_dongtuna.js",
+    "dist/src/game/abilities_mulu.js",
+    "dist/src/game/abilities_mengjie.js",
+    "dist/src/game/abilities_liubiao.js",
+    "dist/src/game/abilities_wangyun.js",
+    "dist/src/game/abilities_shenpei.js",
+    "dist/src/game/abilities_sunqian.js",
+    "dist/src/game/abilities_zhonghui.js",
+    "dist/src/game/abilities_hejin.js",
+    "dist/src/game/abilities_zhangmiao.js",
+    "dist/src/game/abilities_kongrong.js",
+    "dist/src/game/abilities_akrifle.js",
+    "dist/src/game/abilities_guanhai.js",
+    "dist/src/game/abilities_dengmao.js",
+    "dist/src/game/abilities_zhangjiao.js",
+    "dist/src/game/abilities_zhangbao.js",
+    "dist/src/game/abilities_liaohua.js",
+    "dist/src/game/abilities_yujin.js",
+    "dist/src/game/abilities_jiangqin.js",
+    "dist/src/game/abilities_dongmin.js",
+    "dist/src/game/abilities_caoren.js",
+    "dist/src/game/abilities_heyi.js",
+    "dist/src/game/abilities_gongsunyuan.js",
+    "dist/src/game/abilities_mengyou.js",
+    "dist/src/game/abilities_yuanxi.js",
+    "dist/src/game/abilities_caocao.js",
+    "dist/src/game/abilities_weiyan.js",
+    "dist/src/game/abilities_spear_job.js",
+    "dist/src/game/abilities_story_heroes.js",
+    "dist/src/game/abilities_bram.js",
+    "dist/src/game/abilities.js",
+    "dist/src/game/command.js",
+    "dist/src/data/bot_cast.js",
+    "dist/src/game/bot.js",
+    "dist/src/data/relic_skills.js",
+    "dist/src/game/boss_sig_fx.js",
+    "dist/src/game/bamboo_fx.js",
+    "dist/src/data/pet_skills.js",
+    "dist/src/game/pet_skills.js",
+    "dist/src/game/autoplay.js",
+    "dist/src/game/sanity.js",
+    "dist/src/game/ally_target.js",
+    "dist/src/core/anim.js",
+    "dist/src/data/rigs.js",
+    "dist/src/core/rig2.js",
+    "dist/src/data/herorigs.js",
+    "dist/src/core/bossrig.js",
+    "dist/src/core/rig.js",
+    "dist/src/game/panda_event.js",
+    "dist/src/game/player.js",
+    "dist/src/scenes/hub_ui.js",
+    "dist/src/game/battle_board.js",
+    "dist/src/game/spirit.js",
+    "dist/src/game/bot_battle.js",
+    "dist/src/game/training.js",
+    "dist/src/game/tutorial.js",
+    "dist/src/game/job_change.js",
+    "dist/src/game/acts_table.js",
+    "dist/src/game/acts.js",
+    "dist/src/data/store.js",
+    "dist/src/game/play_billing.js",
+    "dist/src/game/cloud_save.js",
+    "dist/src/game/world_chat.js",
+    "dist/src/game/announce.js",
+    "dist/src/game/online.js",
+    "server/world-events.mjs",
+    "dist/src/game/market.js",
+    "server/market-service.mjs",
+    "server/mail-runtime.mjs",
+    "server/acts-runtime.mjs",
+    "server/economy-runtime.mjs",
+    "dist/src/game/gacha.js",
+    "worker/d1-store.mjs",
+    "worker/index.mjs"
+  ],
+  "outputs": {
+    "dist/server/index.js": {
+      "imports": [],
+      "exports": [
+        "default"
+      ],
+      "entryPoint": "worker/index.mjs",
+      "inputs": {
+        "dist/src/data/yt_items.js": {
+          "bytesInOutput": 11652
+        },
+        "dist/src/data/qilin_items.js": {
+          "bytesInOutput": 6325
+        },
+        "dist/src/data/hunt_book_new.js": {
+          "bytesInOutput": 10742
+        },
+        "dist/src/data/hunt_book_wb.js": {
+          "bytesInOutput": 3167
+        },
+        "dist/src/data/hunt_book.js": {
+          "bytesInOutput": 12982
+        },
+        "dist/src/data/exp_items.js": {
+          "bytesInOutput": 12444
+        },
+        "dist/src/data/enemies_panda.js": {
+          "bytesInOutput": 4285
+        },
+        "dist/src/data/enemies_tiger.js": {
+          "bytesInOutput": 4090
+        },
+        "dist/src/data/enemies_fish.js": {
+          "bytesInOutput": 3274
+        },
+        "dist/src/data/enemies_whale.js": {
+          "bytesInOutput": 4178
+        },
+        "dist/src/data/enemies_jelly.js": {
+          "bytesInOutput": 4942
+        },
+        "dist/src/data/enemies_nb.js": {
+          "bytesInOutput": 27404
+        },
+        "dist/src/data/enemies_ch1.js": {
+          "bytesInOutput": 6335
+        },
+        "dist/src/data/enemies_dragon.js": {
+          "bytesInOutput": 4522
+        },
+        "dist/src/data/enemies_qilin.js": {
+          "bytesInOutput": 7027
+        },
+        "dist/src/data/enemies_wild.js": {
+          "bytesInOutput": 4915
+        },
+        "dist/src/data/enemies_ytn.js": {
+          "bytesInOutput": 5414
+        },
+        "dist/src/data/enemies_zs2.js": {
+          "bytesInOutput": 8883
+        },
+        "dist/src/data/enemies_bandit.js": {
+          "bytesInOutput": 2515
+        },
+        "dist/src/data/enemies_exd.js": {
+          "bytesInOutput": 8233
+        },
+        "dist/src/data/enemies.js": {
+          "bytesInOutput": 15540
+        },
+        "dist/src/data/eyes.js": {
+          "bytesInOutput": 79918
+        },
+        "dist/src/data/heroes_v8/sword.js": {
+          "bytesInOutput": 9924
+        },
+        "dist/src/data/heroes_v8/mage.js": {
+          "bytesInOutput": 7934
+        },
+        "dist/src/data/heroes_v8/gunner.js": {
+          "bytesInOutput": 7243
+        },
+        "dist/src/data/heroes_v8/thief.js": {
+          "bytesInOutput": 13602
+        },
+        "dist/src/data/heroes_v8/nature.js": {
+          "bytesInOutput": 5094
+        },
+        "dist/src/data/heroes_v8/index.js": {
+          "bytesInOutput": 118
+        },
+        "dist/src/data/heroes_ak.js": {
+          "bytesInOutput": 2587
+        },
+        "dist/src/data/heroes.js": {
+          "bytesInOutput": 433647
+        },
+        "dist/src/data/pets.js": {
+          "bytesInOutput": 10236
+        },
+        "dist/src/data/config.js": {
+          "bytesInOutput": 10951
+        },
+        "dist/src/data/boss_items.js": {
+          "bytesInOutput": 32942
+        },
+        "dist/src/data/items.js": {
+          "bytesInOutput": 53877
+        },
+        "dist/src/data/shop.js": {
+          "bytesInOutput": 4588
+        },
+        "dist/src/data/battlepass.js": {
+          "bytesInOutput": 5673
+        },
+        "dist/src/data/hub_themes.js": {
+          "bytesInOutput": 2908
+        },
+        "dist/src/data/craft_extra.js": {
+          "bytesInOutput": 695
+        },
+        "dist/src/data/world_boss.js": {
+          "bytesInOutput": 8722
+        },
+        "dist/src/data/kit_tuning/group_a.js": {
+          "bytesInOutput": 6725
+        },
+        "dist/src/data/kit_tuning/group_b.js": {
+          "bytesInOutput": 3678
+        },
+        "dist/src/data/kit_tuning/group_c.js": {
+          "bytesInOutput": 2692
+        },
+        "dist/src/data/kit_tuning/group_d.js": {
+          "bytesInOutput": 4406
+        },
+        "dist/src/data/kit_tuning/group_e.js": {
+          "bytesInOutput": 6541
+        },
+        "dist/src/data/kit_tuning/group_f.js": {
+          "bytesInOutput": 5885
+        },
+        "dist/src/data/kit_tuning/group_g.js": {
+          "bytesInOutput": 3954
+        },
+        "dist/src/data/kit_tuning/group_h.js": {
+          "bytesInOutput": 4212
+        },
+        "dist/src/data/kit_tuning/group_i.js": {
+          "bytesInOutput": 2230
+        },
+        "dist/src/data/kit_tuning/group_j.js": {
+          "bytesInOutput": 1813
+        },
+        "dist/src/data/kit_tuning/group_k.js": {
+          "bytesInOutput": 1839
+        },
+        "dist/src/data/kit_tuning/index.js": {
+          "bytesInOutput": 223
+        },
+        "dist/src/i18n/th_ui.js": {
+          "bytesInOutput": 50229
+        },
+        "dist/src/i18n/th_ui_game.js": {
+          "bytesInOutput": 25587
+        },
+        "dist/src/i18n/th_ui_meta.js": {
+          "bytesInOutput": 24078
+        },
+        "dist/src/i18n/th_data.js": {
+          "bytesInOutput": 40354
+        },
+        "dist/src/i18n/th_story.js": {
+          "bytesInOutput": 112881
+        },
+        "dist/src/i18n/th_cards.js": {
+          "bytesInOutput": 29853
+        },
+        "dist/src/i18n/th_voice.js": {
+          "bytesInOutput": 78955
+        },
+        "dist/src/i18n/th_gameplay.js": {
+          "bytesInOutput": 3557
+        },
+        "dist/src/i18n/th_meta.js": {
+          "bytesInOutput": 12179
+        },
+        "dist/src/i18n/th_codex.js": {
+          "bytesInOutput": 172361
+        },
+        "dist/src/i18n/th_v5.js": {
+          "bytesInOutput": 66460
+        },
+        "dist/src/i18n/th_v51.js": {
+          "bytesInOutput": 140999
+        },
+        "dist/src/i18n/th_v7.js": {
+          "bytesInOutput": 59060
+        },
+        "dist/src/i18n/th_expedition.js": {
+          "bytesInOutput": 145514
+        },
+        "dist/src/i18n/th_explore_story.js": {
+          "bytesInOutput": 120535
+        },
+        "dist/src/i18n/th_modes.js": {
+          "bytesInOutput": 10582
+        },
+        "dist/src/i18n/th_market.js": {
+          "bytesInOutput": 16681
+        },
+        "dist/src/i18n/th_v8_nature.js": {
+          "bytesInOutput": 20806
+        },
+        "dist/src/i18n/th_v8_gunner.js": {
+          "bytesInOutput": 30578
+        },
+        "dist/src/i18n/th_v8_mage.js": {
+          "bytesInOutput": 33657
+        },
+        "dist/src/i18n/th_v8_sword.js": {
+          "bytesInOutput": 39814
+        },
+        "dist/src/i18n/th_v8_thief.js": {
+          "bytesInOutput": 54695
+        },
+        "dist/src/i18n/th_v8_npcs.js": {
+          "bytesInOutput": 168290
+        },
+        "dist/src/i18n/th_v8_story.js": {
+          "bytesInOutput": 147604
+        },
+        "dist/src/i18n/th_town.js": {
+          "bytesInOutput": 9037
+        },
+        "dist/src/i18n/th_intro.js": {
+          "bytesInOutput": 4736
+        },
+        "dist/src/i18n/th_atpower.js": {
+          "bytesInOutput": 7943
+        },
+        "dist/src/i18n/th_war_points.js": {
+          "bytesInOutput": 1169
+        },
+        "dist/src/i18n/th_v9_story.js": {
+          "bytesInOutput": 308515
+        },
+        "dist/src/i18n/th_v9_npcs.js": {
+          "bytesInOutput": 173347
+        },
+        "dist/src/i18n/th_v9_lines.js": {
+          "bytesInOutput": 632335
+        },
+        "dist/src/i18n/th_v9_bonds_ui.js": {
+          "bytesInOutput": 2502
+        },
+        "dist/src/i18n/th_v9_ui.js": {
+          "bytesInOutput": 1525
+        },
+        "dist/src/i18n/th_combat_words.js": {
+          "bytesInOutput": 8721
+        },
+        "dist/src/i18n/th_skills.js": {
+          "bytesInOutput": 57384
+        },
+        "dist/src/i18n/th_skills_fill_1.js": {
+          "bytesInOutput": 56876
+        },
+        "dist/src/i18n/th_skills_fill_2.js": {
+          "bytesInOutput": 56633
+        },
+        "dist/src/i18n/th_skills_fill_3.js": {
+          "bytesInOutput": 58247
+        },
+        "dist/src/i18n/th_skills_fill_4.js": {
+          "bytesInOutput": 56644
+        },
+        "dist/src/i18n/th_skills_fill_5.js": {
+          "bytesInOutput": 56990
+        },
+        "dist/src/i18n/th_titles_fill.js": {
+          "bytesInOutput": 15081
+        },
+        "dist/src/i18n/th_desc_fill_1.js": {
+          "bytesInOutput": 59712
+        },
+        "dist/src/i18n/th_desc_fill_2.js": {
+          "bytesInOutput": 58904
+        },
+        "dist/src/i18n/th_shrine.js": {
+          "bytesInOutput": 5907
+        },
+        "dist/src/i18n/th_gear_v10.js": {
+          "bytesInOutput": 20025
+        },
+        "dist/src/i18n/th_codex_pets.js": {
+          "bytesInOutput": 30526
+        },
+        "dist/src/i18n/th_arena.js": {
+          "bytesInOutput": 9094
+        },
+        "dist/src/i18n/th_forge.js": {
+          "bytesInOutput": 10639
+        },
+        "dist/src/i18n/th_mybook.js": {
+          "bytesInOutput": 19781
+        },
+        "dist/src/i18n/th_costumes.js": {
+          "bytesInOutput": 16873
+        },
+        "dist/src/i18n/th_npc_fetch.js": {
+          "bytesInOutput": 2475
+        },
+        "dist/src/i18n/th_v10_zhaoyun.js": {
+          "bytesInOutput": 23430
+        },
+        "dist/src/i18n/th_v10_zhugeliang.js": {
+          "bytesInOutput": 21147
+        },
+        "dist/src/i18n/th_v10_machao.js": {
+          "bytesInOutput": 23578
+        },
+        "dist/src/i18n/th_v10_pangtong.js": {
+          "bytesInOutput": 22580
+        },
+        "dist/src/i18n/th_v10_huangzhong.js": {
+          "bytesInOutput": 21035
+        },
+        "dist/src/i18n/th_v10_elves.js": {
+          "bytesInOutput": 37898
+        },
+        "dist/src/i18n/th_v10_invo_zen.js": {
+          "bytesInOutput": 38717
+        },
+        "dist/src/i18n/th_v10_brynn.js": {
+          "bytesInOutput": 19355
+        },
+        "dist/src/i18n/th_v10_raija.js": {
+          "bytesInOutput": 17390
+        },
+        "dist/src/i18n/th_v10_ayame.js": {
+          "bytesInOutput": 15984
+        },
+        "dist/src/i18n/th_v10_tobin.js": {
+          "bytesInOutput": 17287
+        },
+        "dist/src/i18n/th_v10_barley.js": {
+          "bytesInOutput": 18359
+        },
+        "dist/src/i18n/th_v10_nils.js": {
+          "bytesInOutput": 19671
+        },
+        "dist/src/i18n/th_v10_oren.js": {
+          "bytesInOutput": 16470
+        },
+        "dist/src/i18n/th_v10_aurel.js": {
+          "bytesInOutput": 16554
+        },
+        "dist/src/i18n/th_v10_corin.js": {
+          "bytesInOutput": 17723
+        },
+        "dist/src/i18n/th_v10_celine.js": {
+          "bytesInOutput": 17171
+        },
+        "dist/src/i18n/th_v10_swordman.js": {
+          "bytesInOutput": 14818
+        },
+        "dist/src/i18n/th_v10_thief.js": {
+          "bytesInOutput": 14373
+        },
+        "dist/src/i18n/th_v10_magefire.js": {
+          "bytesInOutput": 14267
+        },
+        "dist/src/i18n/th_v10_mageice.js": {
+          "bytesInOutput": 13568
+        },
+        "dist/src/i18n/th_v10_acograce.js": {
+          "bytesInOutput": 14560
+        },
+        "dist/src/i18n/th_v10_acoward.js": {
+          "bytesInOutput": 14679
+        },
+        "dist/src/i18n/th_v10_archer.js": {
+          "bytesInOutput": 13702
+        },
+        "dist/src/i18n/th_v10_merchant.js": {
+          "bytesInOutput": 18120
+        },
+        "dist/src/i18n/th_heroes_odo_nell.js": {
+          "bytesInOutput": 32900
+        },
+        "dist/src/i18n/th_heroes_tp_xm.js": {
+          "bytesInOutput": 12525
+        },
+        "dist/src/i18n/th_heroes_gyp.js": {
+          "bytesInOutput": 6790
+        },
+        "dist/src/i18n/th_heroes_zhurong.js": {
+          "bytesInOutput": 7804
+        },
+        "dist/src/i18n/th_heroes_zj.js": {
+          "bytesInOutput": 9290
+        },
+        "dist/src/i18n/th_heroes_hyy.js": {
+          "bytesInOutput": 10844
+        },
+        "dist/src/i18n/th_heroes_cwj.js": {
+          "bytesInOutput": 12232
+        },
+        "dist/src/i18n/th_heroes_dq.js": {
+          "bytesInOutput": 13721
+        },
+        "dist/src/i18n/th_heroes_llq.js": {
+          "bytesInOutput": 7985
+        },
+        "dist/src/i18n/th_heroes_xq.js": {
+          "bytesInOutput": 11081
+        },
+        "dist/src/i18n/th_heroes_dc.js": {
+          "bytesInOutput": 12926
+        },
+        "dist/src/i18n/th_heroes_lm.js": {
+          "bytesInOutput": 9141
+        },
+        "dist/src/i18n/th_heroes_wgt.js": {
+          "bytesInOutput": 10616
+        },
+        "dist/src/i18n/th_heroes_dfr.js": {
+          "bytesInOutput": 11939
+        },
+        "dist/src/i18n/th_heroes_zxc.js": {
+          "bytesInOutput": 9145
+        },
+        "dist/src/i18n/th_heroes_bsi.js": {
+          "bytesInOutput": 9878
+        },
+        "dist/src/i18n/th_heroes_smh.js": {
+          "bytesInOutput": 13502
+        },
+        "dist/src/i18n/th_heroes_czp.js": {
+          "bytesInOutput": 12579
+        },
+        "dist/src/i18n/th_heroes_hto.js": {
+          "bytesInOutput": 11639
+        },
+        "dist/src/i18n/th_heroes_cfr.js": {
+          "bytesInOutput": 12254
+        },
+        "dist/src/i18n/th_heroes_zsp.js": {
+          "bytesInOutput": 16657
+        },
+        "dist/src/i18n/th_heroes_ssx.js": {
+          "bytesInOutput": 10913
+        },
+        "dist/src/i18n/th_lubu.js": {
+          "bytesInOutput": 20425
+        },
+        "dist/src/i18n/th_camp_ui.js": {
+          "bytesInOutput": 4991
+        },
+        "dist/src/i18n/th_quests.js": {
+          "bytesInOutput": 10507
+        },
+        "dist/src/data/camp_talk/g1.js": {
+          "bytesInOutput": 94591
+        },
+        "dist/src/data/camp_talk/g2.js": {
+          "bytesInOutput": 93585
+        },
+        "dist/src/data/camp_talk/g3.js": {
+          "bytesInOutput": 108288
+        },
+        "dist/src/data/camp_talk/g4.js": {
+          "bytesInOutput": 82299
+        },
+        "dist/src/data/camp_talk/convos.js": {
+          "bytesInOutput": 95478
+        },
+        "dist/src/data/camp_talk/index.js": {
+          "bytesInOutput": 569
+        },
+        "dist/src/i18n/th_camp_talk.js": {
+          "bytesInOutput": 402
+        },
+        "dist/src/i18n/th_tutorial.js": {
+          "bytesInOutput": 22875
+        },
+        "dist/src/i18n/th_story_ch1.js": {
+          "bytesInOutput": 32657
+        },
+        "dist/src/i18n/th_story_ch2_ch3.js": {
+          "bytesInOutput": 59094
+        },
+        "dist/src/i18n/th_boss_items.js": {
+          "bytesInOutput": 15611
+        },
+        "dist/src/i18n/th_bosses_v45.js": {
+          "bytesInOutput": 50949
+        },
+        "dist/src/i18n/th_world_boss.js": {
+          "bytesInOutput": 9120
+        },
+        "dist/src/i18n/index.js": {
+          "bytesInOutput": 1734
+        },
+        "dist/src/data/mybook.js": {
+          "bytesInOutput": 3590
+        },
+        "dist/src/data/jobs.js": {
+          "bytesInOutput": 525
+        },
+        "dist/src/data/skins.js": {
+          "bytesInOutput": 100187
+        },
+        "dist/src/data/costumes.js": {
+          "bytesInOutput": 6058
+        },
+        "dist/src/game/chapter1.js": {
+          "bytesInOutput": 80708
+        },
+        "dist/src/game/army_seats.js": {
+          "bytesInOutput": 94
+        },
+        "dist/src/game/war_points.js": {
+          "bytesInOutput": 7383
+        },
+        "dist/src/data/heroes_db.js": {
+          "bytesInOutput": 108997
+        },
+        "dist/src/mtw/recruit.js": {
+          "bytesInOutput": 1046
+        },
+        "dist/src/mtw/stats.js": {
+          "bytesInOutput": 2158
+        },
+        "dist/src/mtw/jobs.js": {
+          "bytesInOutput": 205
+        },
+        "dist/src/mtw/db_battle.js": {
+          "bytesInOutput": 2913
+        },
+        "dist/src/data/anims.js": {
+          "bytesInOutput": 68817
+        },
+        "dist/src/game/hero_copies.js": {
+          "bytesInOutput": 903
+        },
+        "dist/src/game/premium.js": {
+          "bytesInOutput": 1699
+        },
+        "dist/src/mtw/hero_sheet.js": {
+          "bytesInOutput": 2009
+        },
+        "dist/src/game/shrine.js": {
+          "bytesInOutput": 1953
+        },
+        "dist/src/game/stats.js": {
+          "bytesInOutput": 21935
+        },
+        "dist/src/game/seen.js": {
+          "bytesInOutput": 221
+        },
+        "dist/src/data/skills.js": {
+          "bytesInOutput": 1012
+        },
+        "dist/src/game/hunt_book.js": {
+          "bytesInOutput": 2018
+        },
+        "dist/src/game/hunt_equip.js": {
+          "bytesInOutput": 5912
+        },
+        "dist/src/data/town_npcs.js": {
+          "bytesInOutput": 4646
+        },
+        "dist/src/game/newitems.js": {
+          "bytesInOutput": 756
+        },
+        "dist/src/data/quests.js": {
+          "bytesInOutput": 3299
+        },
+        "dist/src/game/quest_events.js": {
+          "bytesInOutput": 1790
+        },
+        "dist/src/game/atpower.js": {
+          "bytesInOutput": 601
+        },
+        "dist/src/game/inventory.js": {
+          "bytesInOutput": 18994
+        },
+        "dist/src/game/skills.js": {
+          "bytesInOutput": 598
+        },
+        "dist/src/game/profile.js": {
+          "bytesInOutput": 22491
+        },
+        "dist/src/game/ws.js": {
+          "bytesInOutput": 17
+        },
+        "dist/src/data/expeditions_mtw.js": {
+          "bytesInOutput": 20825
+        },
+        "dist/src/data/expeditions.js": {
+          "bytesInOutput": 58474
+        },
+        "dist/src/data/expeditions_v9_text.js": {
+          "bytesInOutput": 131142
+        },
+        "dist/src/data/exp_story.js": {
+          "bytesInOutput": 17
+        },
+        "dist/src/game/exp_dungeon.js": {
+          "bytesInOutput": 36
+        },
+        "dist/src/game/exp_story.js": {
+          "bytesInOutput": 51
+        },
+        "dist/src/core/quality.js": {
+          "bytesInOutput": 788
+        },
+        "dist/src/core/env.js": {
+          "bytesInOutput": 1152
+        },
+        "dist/src/data/foot_x.js": {
+          "bytesInOutput": 4364
+        },
+        "dist/src/core/assets.js": {
+          "bytesInOutput": 16571
+        },
+        "dist/src/core/render.js": {
+          "bytesInOutput": 21125
+        },
+        "dist/src/game/kit_tune.js": {
+          "bytesInOutput": 288
+        },
+        "dist/src/core/math.js": {
+          "bytesInOutput": 1548
+        },
+        "dist/src/core/audio.js": {
+          "bytesInOutput": 39711
+        },
+        "dist/src/core/input.js": {
+          "bytesInOutput": 14489
+        },
+        "dist/src/data/defense.js": {
+          "bytesInOutput": 4090
+        },
+        "dist/src/game/effects.js": {
+          "bytesInOutput": 757
+        },
+        "dist/src/data/trait_line.js": {
+          "bytesInOutput": 290
+        },
+        "dist/src/game/pickups.js": {
+          "bytesInOutput": 4085
+        },
+        "dist/src/game/trait_fx.js": {
+          "bytesInOutput": 7643
+        },
+        "dist/src/game/mtw_hit.js": {
+          "bytesInOutput": 1935
+        },
+        "dist/src/game/scoreboard.js": {
+          "bytesInOutput": 1962
+        },
+        "dist/src/game/combat.js": {
+          "bytesInOutput": 29444
+        },
+        "dist/src/game/entity.js": {
+          "bytesInOutput": 4415
+        },
+        "dist/src/game/trait_fx_profile.js": {
+          "bytesInOutput": 31
+        },
+        "dist/src/core/pixi_layer.js": {
+          "bytesInOutput": 21
+        },
+        "dist/src/core/gl2d.js": {
+          "bytesInOutput": 252
+        },
+        "dist/src/core/engine.js": {
+          "bytesInOutput": 90
+        },
+        "dist/src/core/ui.js": {
+          "bytesInOutput": 550
+        },
+        "dist/src/data/boss_eyes.js": {
+          "bytesInOutput": 17
+        },
+        "dist/src/game/hud_util.js": {
+          "bytesInOutput": 595
+        },
+        "dist/src/game/hud_daynight.js": {
+          "bytesInOutput": 45
+        },
+        "dist/src/game/hud_minimap.js": {
+          "bytesInOutput": 50
+        },
+        "dist/src/game/qilin_hunt.js": {
+          "bytesInOutput": 1974
+        },
+        "dist/src/data/explore_heroes.js": {
+          "bytesInOutput": 82362
+        },
+        "dist/src/data/explore_npcs.js": {
+          "bytesInOutput": 59722
+        },
+        "dist/src/game/mail.js": {
+          "bytesInOutput": 2805
+        },
+        "dist/src/game/explore_bonds.js": {
+          "bytesInOutput": 2739
+        },
+        "dist/src/game/town_bonds.js": {
+          "bytesInOutput": 3073
+        },
+        "dist/src/data/explore_story.js": {
+          "bytesInOutput": 71432
+        },
+        "dist/src/game/explore_arcs.js": {
+          "bytesInOutput": 2055
+        },
+        "dist/src/game/explore_story.js": {
+          "bytesInOutput": 3254
+        },
+        "dist/src/game/expedition.js": {
+          "bytesInOutput": 15967
+        },
+        "dist/src/data/trade.js": {
+          "bytesInOutput": 517
+        },
+        "dist/src/game/online.js": {
+          "bytesInOutput": 228
+        },
+        "dist/src/game/gacha_rules.js": {
+          "bytesInOutput": 1725
+        },
+        "dist/src/data/market.js": {
+          "bytesInOutput": 10434
+        },
+        "dist/src/game/market_heroes.js": {
+          "bytesInOutput": 2690
+        },
+        "dist/src/game/forge.js": {
+          "bytesInOutput": 9008
+        },
+        "dist/src/game/looks.js": {
+          "bytesInOutput": 888
+        },
+        "dist/src/game/costumes.js": {
+          "bytesInOutput": 4919
+        },
+        "dist/src/game/premium_act.js": {
+          "bytesInOutput": 706
+        },
+        "dist/src/core/i18n.js": {
+          "bytesInOutput": 1328
+        },
+        "dist/src/data/biomes.js": {
+          "bytesInOutput": 48688
+        },
+        "dist/src/game/flag_zone.js": {
+          "bytesInOutput": 158
+        },
+        "dist/src/game/arena_props.js": {
+          "bytesInOutput": 30
+        },
+        "dist/src/game/arena.js": {
+          "bytesInOutput": 516
+        },
+        "dist/src/game/spawner.js": {
+          "bytesInOutput": 4048
+        },
+        "dist/src/game/objectives.js": {
+          "bytesInOutput": 10224
+        },
+        "dist/src/data/blessings.js": {
+          "bytesInOutput": 7775
+        },
+        "dist/src/data/curses.js": {
+          "bytesInOutput": 3179
+        },
+        "dist/src/data/story.js": {
+          "bytesInOutput": 38317
+        },
+        "dist/src/game/run_ui.js": {
+          "bytesInOutput": 9523
+        },
+        "dist/src/data/modes.js": {
+          "bytesInOutput": 3516
+        },
+        "dist/src/game/enemy_ai.js": {
+          "bytesInOutput": 18079
+        },
+        "dist/src/game/modes/common.js": {
+          "bytesInOutput": 10931
+        },
+        "dist/src/game/modes/monsters.js": {
+          "bytesInOutput": 6711
+        },
+        "dist/src/game/modes/icons.js": {
+          "bytesInOutput": 153
+        },
+        "dist/src/scenes/screens_ui.js": {
+          "bytesInOutput": 3785
+        },
+        "dist/src/game/modes/options_page.js": {
+          "bytesInOutput": 3535
+        },
+        "dist/src/game/modes/lantern_escort.js": {
+          "bytesInOutput": 11412
+        },
+        "dist/src/game/modes/gem_grab.js": {
+          "bytesInOutput": 8824
+        },
+        "dist/src/game/modes/closing_dark.js": {
+          "bytesInOutput": 7937
+        },
+        "dist/src/game/modes/hold_hearth.js": {
+          "bytesInOutput": 12007
+        },
+        "dist/src/game/modes/treasure_dig.js": {
+          "bytesInOutput": 9400
+        },
+        "dist/src/game/modes/heat_gauntlet.js": {
+          "bytesInOutput": 9411
+        },
+        "dist/src/game/modes/index.js": {
+          "bytesInOutput": 3527
+        },
+        "dist/src/game/mode_hook.js": {
+          "bytesInOutput": 280
+        },
+        "dist/src/game/run.js": {
+          "bytesInOutput": 17444
+        },
+        "dist/src/game/hero_names.js": {
+          "bytesInOutput": 860
+        },
+        "dist/src/game/mybook.js": {
+          "bytesInOutput": 37
+        },
+        "dist/src/game/guide.js": {
+          "bytesInOutput": 61
+        },
+        "dist/src/data/farm.js": {
+          "bytesInOutput": 1157
+        },
+        "dist/src/game/farm.js": {
+          "bytesInOutput": 15784
+        },
+        "dist/src/game/gate.js": {
+          "bytesInOutput": 5555
+        },
+        "dist/src/game/projectile.js": {
+          "bytesInOutput": 7002
+        },
+        "dist/src/game/abilities_fx.js": {
+          "bytesInOutput": 16232
+        },
+        "dist/src/game/abilities_v2.js": {
+          "bytesInOutput": 24315
+        },
+        "dist/src/game/abilities_v4.js": {
+          "bytesInOutput": 12170
+        },
+        "dist/src/game/abilities_v5.js": {
+          "bytesInOutput": 22694
+        },
+        "dist/src/game/abilities_v51.js": {
+          "bytesInOutput": 12101
+        },
+        "dist/src/game/beast_sprites.js": {
+          "bytesInOutput": 929
+        },
+        "dist/src/game/abilities_v7.js": {
+          "bytesInOutput": 24348
+        },
+        "dist/src/game/abilities_v8/sword.js": {
+          "bytesInOutput": 49890
+        },
+        "dist/src/game/abilities_v8/mage.js": {
+          "bytesInOutput": 45442
+        },
+        "dist/src/game/abilities_v8/gunner.js": {
+          "bytesInOutput": 37282
+        },
+        "dist/src/game/abilities_v8/thief.js": {
+          "bytesInOutput": 67136
+        },
+        "dist/src/game/companion.js": {
+          "bytesInOutput": 5155
+        },
+        "dist/src/game/abilities_v8/nature.js": {
+          "bytesInOutput": 33850
+        },
+        "dist/src/game/abilities_v8/index.js": {
+          "bytesInOutput": 93
+        },
+        "dist/src/game/weather.js": {
+          "bytesInOutput": 16118
+        },
+        "dist/src/game/abilities_v10.js": {
+          "bytesInOutput": 49982
+        },
+        "dist/src/game/abilities_elves.js": {
+          "bytesInOutput": 20555
+        },
+        "dist/src/game/abilities_invo_zen.js": {
+          "bytesInOutput": 19745
+        },
+        "dist/src/game/abilities_brynn.js": {
+          "bytesInOutput": 6109
+        },
+        "dist/src/game/abilities_raija.js": {
+          "bytesInOutput": 5561
+        },
+        "dist/src/game/abilities_ayame.js": {
+          "bytesInOutput": 7077
+        },
+        "dist/src/game/hud_hpbar.js": {
+          "bytesInOutput": 9609
+        },
+        "dist/src/game/abilities_tobin.js": {
+          "bytesInOutput": 13064
+        },
+        "dist/src/game/abilities_barley.js": {
+          "bytesInOutput": 13403
+        },
+        "dist/src/game/abilities_nils.js": {
+          "bytesInOutput": 9548
+        },
+        "dist/src/game/abilities_oren.js": {
+          "bytesInOutput": 4652
+        },
+        "dist/src/game/abilities_aurel.js": {
+          "bytesInOutput": 5055
+        },
+        "dist/src/game/abilities_corin.js": {
+          "bytesInOutput": 4848
+        },
+        "dist/src/game/abilities_celine.js": {
+          "bytesInOutput": 4927
+        },
+        "dist/src/game/abilities_swordman.js": {
+          "bytesInOutput": 5281
+        },
+        "dist/src/game/abilities_thief.js": {
+          "bytesInOutput": 2985
+        },
+        "dist/src/game/abilities_mage.js": {
+          "bytesInOutput": 9266
+        },
+        "dist/src/game/abilities_acolyte_job.js": {
+          "bytesInOutput": 5061
+        },
+        "dist/src/game/abilities_archer_job.js": {
+          "bytesInOutput": 4803
+        },
+        "dist/src/game/abilities_gunner_job.js": {
+          "bytesInOutput": 3382
+        },
+        "dist/src/game/abilities_bomber_job.js": {
+          "bytesInOutput": 6038
+        },
+        "dist/src/game/abilities_jiangwei.js": {
+          "bytesInOutput": 4274
+        },
+        "dist/src/game/abilities_dianwei.js": {
+          "bytesInOutput": 7546
+        },
+        "dist/src/game/abilities_xuzhu.js": {
+          "bytesInOutput": 12229
+        },
+        "dist/src/game/abilities_gongsunkang.js": {
+          "bytesInOutput": 6393
+        },
+        "dist/src/game/abilities_xiahouyuan.js": {
+          "bytesInOutput": 8745
+        },
+        "dist/src/game/abilities_hansui.js": {
+          "bytesInOutput": 8603
+        },
+        "dist/src/game/abilities_yuantan.js": {
+          "bytesInOutput": 8383
+        },
+        "dist/src/game/abilities_huojun.js": {
+          "bytesInOutput": 7460
+        },
+        "dist/src/game/abilities_xuhuang.js": {
+          "bytesInOutput": 5299
+        },
+        "dist/src/game/abilities_zhangliao.js": {
+          "bytesInOutput": 5240
+        },
+        "dist/src/game/abilities_jiling.js": {
+          "bytesInOutput": 2362
+        },
+        "dist/src/game/abilities_gongsundu.js": {
+          "bytesInOutput": 3902
+        },
+        "dist/src/game/abilities_guojia.js": {
+          "bytesInOutput": 9344
+        },
+        "dist/src/game/abilities_xiahoudun.js": {
+          "bytesInOutput": 6434
+        },
+        "dist/src/game/abilities_gongsungong.js": {
+          "bytesInOutput": 6294
+        },
+        "dist/src/game/abilities_chendeng.js": {
+          "bytesInOutput": 5929
+        },
+        "dist/src/game/abilities_zhangliang.js": {
+          "bytesInOutput": 7509
+        },
+        "dist/src/game/abilities_simayi.js": {
+          "bytesInOutput": 6555
+        },
+        "dist/src/game/abilities_zhugejin.js": {
+          "bytesInOutput": 6532
+        },
+        "dist/src/game/abilities_merchant_job.js": {
+          "bytesInOutput": 6767
+        },
+        "dist/src/game/abilities_sunquan.js": {
+          "bytesInOutput": 6670
+        },
+        "dist/src/game/abilities_zhoutai.js": {
+          "bytesInOutput": 4712
+        },
+        "dist/src/game/abilities_ganning.js": {
+          "bytesInOutput": 5378
+        },
+        "dist/src/game/abilities_taishici.js": {
+          "bytesInOutput": 5915
+        },
+        "dist/src/game/abilities_sunce.js": {
+          "bytesInOutput": 4923
+        },
+        "dist/src/game/abilities_caohong.js": {
+          "bytesInOutput": 6094
+        },
+        "dist/src/game/abilities_lumeng.js": {
+          "bytesInOutput": 5830
+        },
+        "dist/src/game/abilities_caimao.js": {
+          "bytesInOutput": 4570
+        },
+        "dist/src/game/abilities_gongsunxi.js": {
+          "bytesInOutput": 5129
+        },
+        "dist/src/game/abilities_sunjian.js": {
+          "bytesInOutput": 6085
+        },
+        "dist/src/game/abilities_luxun.js": {
+          "bytesInOutput": 4395
+        },
+        "dist/src/game/abilities_lingtong.js": {
+          "bytesInOutput": 4106
+        },
+        "dist/src/game/abilities_zhouyu.js": {
+          "bytesInOutput": 5499
+        },
+        "dist/src/game/abilities_zhujun.js": {
+          "bytesInOutput": 4233
+        },
+        "dist/src/game/abilities_dingyuan.js": {
+          "bytesInOutput": 3821
+        },
+        "dist/src/game/abilities_lubu.js": {
+          "bytesInOutput": 15818
+        },
+        "dist/src/game/abilities_lubu2.js": {
+          "bytesInOutput": 11288
+        },
+        "dist/src/game/abilities_yuanshu.js": {
+          "bytesInOutput": 7244
+        },
+        "dist/src/game/abilities_yuanshao.js": {
+          "bytesInOutput": 7233
+        },
+        "dist/src/game/abilities_yuejin.js": {
+          "bytesInOutput": 7057
+        },
+        "dist/src/game/abilities_zhugeke.js": {
+          "bytesInOutput": 4138
+        },
+        "dist/src/game/abilities_dongzhuo.js": {
+          "bytesInOutput": 6319
+        },
+        "dist/src/game/abilities_zhanghe.js": {
+          "bytesInOutput": 6054
+        },
+        "dist/src/game/abilities_yangang.js": {
+          "bytesInOutput": 3608
+        },
+        "dist/src/game/abilities_gongsunzan.js": {
+          "bytesInOutput": 7107
+        },
+        "dist/src/game/abilities_yanliang.js": {
+          "bytesInOutput": 4390
+        },
+        "dist/src/game/abilities_gongsunfan.js": {
+          "bytesInOutput": 1963
+        },
+        "dist/src/game/abilities_zhangbao2.js": {
+          "bytesInOutput": 2312
+        },
+        "dist/src/game/abilities_guanxing.js": {
+          "bytesInOutput": 4010
+        },
+        "dist/src/game/abilities_wenchou.js": {
+          "bytesInOutput": 6491
+        },
+        "dist/src/game/abilities_handang.js": {
+          "bytesInOutput": 2264
+        },
+        "dist/src/game/abilities_menghuo.js": {
+          "bytesInOutput": 6332
+        },
+        "dist/src/game/abilities_chengong.js": {
+          "bytesInOutput": 5827
+        },
+        "dist/src/game/abilities_xushu.js": {
+          "bytesInOutput": 6055
+        },
+        "dist/src/game/abilities_masu.js": {
+          "bytesInOutput": 5871
+        },
+        "dist/src/game/abilities_maliang.js": {
+          "bytesInOutput": 7660
+        },
+        "dist/src/game/abilities_zhoucang.js": {
+          "bytesInOutput": 5825
+        },
+        "dist/src/game/abilities_guanping.js": {
+          "bytesInOutput": 4729
+        },
+        "dist/src/game/abilities_shamoke.js": {
+          "bytesInOutput": 5666
+        },
+        "dist/src/game/abilities_madai.js": {
+          "bytesInOutput": 6622
+        },
+        "dist/src/game/abilities_yanyan.js": {
+          "bytesInOutput": 6053
+        },
+        "dist/src/game/abilities_caopi.js": {
+          "bytesInOutput": 5979
+        },
+        "dist/src/game/abilities_caozhi.js": {
+          "bytesInOutput": 7822
+        },
+        "dist/src/game/abilities_jiaxu.js": {
+          "bytesInOutput": 7280
+        },
+        "dist/src/game/abilities_pangde.js": {
+          "bytesInOutput": 2530
+        },
+        "dist/src/game/abilities_zumao.js": {
+          "bytesInOutput": 7738
+        },
+        "dist/src/game/abilities_xusheng.js": {
+          "bytesInOutput": 3040
+        },
+        "dist/src/game/abilities_chengpu.js": {
+          "bytesInOutput": 5575
+        },
+        "dist/src/game/abilities_huanggai.js": {
+          "bytesInOutput": 6928
+        },
+        "dist/src/game/abilities_chenwu.js": {
+          "bytesInOutput": 5685
+        },
+        "dist/src/game/abilities_wangkuang.js": {
+          "bytesInOutput": 6166
+        },
+        "dist/src/game/abilities_luzhi.js": {
+          "bytesInOutput": 6732
+        },
+        "dist/src/game/abilities_yushe.js": {
+          "bytesInOutput": 6785
+        },
+        "dist/src/game/abilities_yuanshang.js": {
+          "bytesInOutput": 2725
+        },
+        "dist/src/game/abilities_yushe2.js": {
+          "bytesInOutput": 4640
+        },
+        "dist/src/game/abilities_dingfeng.js": {
+          "bytesInOutput": 3040
+        },
+        "dist/src/game/abilities_mawan.js": {
+          "bytesInOutput": 2601
+        },
+        "dist/src/game/abilities_dengai.js": {
+          "bytesInOutput": 5653
+        },
+        "dist/src/game/abilities_huaxiong.js": {
+          "bytesInOutput": 5492
+        },
+        "dist/src/game/abilities_zangba.js": {
+          "bytesInOutput": 6168
+        },
+        "dist/src/game/abilities_lidian.js": {
+          "bytesInOutput": 5523
+        },
+        "dist/src/game/abilities_xiahouba.js": {
+          "bytesInOutput": 5145
+        },
+        "dist/src/game/abilities_liupi.js": {
+          "bytesInOutput": 2906
+        },
+        "dist/src/game/abilities_peiyuanshao.js": {
+          "bytesInOutput": 2507
+        },
+        "dist/src/game/abilities_mateng.js": {
+          "bytesInOutput": 6301
+        },
+        "dist/src/game/abilities_gaoshun.js": {
+          "bytesInOutput": 968
+        },
+        "dist/src/game/abilities_zhangji.js": {
+          "bytesInOutput": 4980
+        },
+        "dist/src/game/abilities_xunyu.js": {
+          "bytesInOutput": 7784
+        },
+        "dist/src/game/abilities_fazheng.js": {
+          "bytesInOutput": 7183
+        },
+        "dist/src/game/abilities_lusu.js": {
+          "bytesInOutput": 7633
+        },
+        "dist/src/game/abilities_chengyu.js": {
+          "bytesInOutput": 7183
+        },
+        "dist/src/game/abilities_maxiu.js": {
+          "bytesInOutput": 7699
+        },
+        "dist/src/game/abilities_huangfusong.js": {
+          "bytesInOutput": 5172
+        },
+        "dist/src/game/abilities_lijue.js": {
+          "bytesInOutput": 3953
+        },
+        "dist/src/game/abilities_guosi.js": {
+          "bytesInOutput": 6356
+        },
+        "dist/src/game/abilities_snowjade.js": {
+          "bytesInOutput": 1446
+        },
+        "dist/src/game/abilities_ironbloom.js": {
+          "bytesInOutput": 2953
+        },
+        "dist/src/game/abilities_shield_job.js": {
+          "bytesInOutput": 4818
+        },
+        "dist/src/game/abilities_tp_xm.js": {
+          "bytesInOutput": 17332
+        },
+        "dist/src/game/abilities_gyp.js": {
+          "bytesInOutput": 8747
+        },
+        "dist/src/game/abilities_zhenji.js": {
+          "bytesInOutput": 8537
+        },
+        "dist/src/game/abilities_zhurong.js": {
+          "bytesInOutput": 8567
+        },
+        "dist/src/game/abilities_hyy.js": {
+          "bytesInOutput": 10250
+        },
+        "dist/src/game/abilities_caiwenji.js": {
+          "bytesInOutput": 20797
+        },
+        "dist/src/game/abilities_daqiao.js": {
+          "bytesInOutput": 24089
+        },
+        "dist/src/game/abilities_ssx.js": {
+          "bytesInOutput": 20474
+        },
+        "dist/src/game/abilities_xiaoqiao.js": {
+          "bytesInOutput": 17204
+        },
+        "dist/src/game/abilities_diaochan.js": {
+          "bytesInOutput": 14257
+        },
+        "dist/src/game/abilities_huatuo.js": {
+          "bytesInOutput": 14862
+        },
+        "dist/src/game/abilities_lulingqi.js": {
+          "bytesInOutput": 13195
+        },
+        "dist/src/game/abilities_ladymi.js": {
+          "bytesInOutput": 18805
+        },
+        "dist/src/game/abilities_wuguotai.js": {
+          "bytesInOutput": 19799
+        },
+        "dist/src/game/abilities_dufuren.js": {
+          "bytesInOutput": 18301
+        },
+        "dist/src/game/abilities_caifuren.js": {
+          "bytesInOutput": 16681
+        },
+        "dist/src/game/abilities_bianshi.js": {
+          "bytesInOutput": 18724
+        },
+        "dist/src/game/abilities_zhangshiping.js": {
+          "bytesInOutput": 17540
+        },
+        "dist/src/game/abilities_xingcai.js": {
+          "bytesInOutput": 16753
+        },
+        "dist/src/game/abilities_simahui.js": {
+          "bytesInOutput": 26297
+        },
+        "dist/src/game/abilities_cuizhouping.js": {
+          "bytesInOutput": 23131
+        },
+        "dist/src/game/abilities_campnpc.js": {
+          "bytesInOutput": 4376
+        },
+        "dist/src/game/bosses_v4_fx.js": {
+          "bytesInOutput": 1239
+        },
+        "dist/src/game/enemy_nb_glow.js": {
+          "bytesInOutput": 6501
+        },
+        "dist/src/game/abilities_pip.js": {
+          "bytesInOutput": 5529
+        },
+        "dist/src/game/abilities_seera.js": {
+          "bytesInOutput": 4625
+        },
+        "dist/src/game/abilities_liru.js": {
+          "bytesInOutput": 6109
+        },
+        "dist/src/game/abilities_zoujing.js": {
+          "bytesInOutput": 6689
+        },
+        "dist/src/game/abilities_taoqian.js": {
+          "bytesInOutput": 6665
+        },
+        "dist/src/game/abilities_dongtuna.js": {
+          "bytesInOutput": 6987
+        },
+        "dist/src/game/abilities_mulu.js": {
+          "bytesInOutput": 6767
+        },
+        "dist/src/game/abilities_mengjie.js": {
+          "bytesInOutput": 7100
+        },
+        "dist/src/game/abilities_liubiao.js": {
+          "bytesInOutput": 6198
+        },
+        "dist/src/game/abilities_wangyun.js": {
+          "bytesInOutput": 5907
+        },
+        "dist/src/game/abilities_shenpei.js": {
+          "bytesInOutput": 5889
+        },
+        "dist/src/game/abilities_sunqian.js": {
+          "bytesInOutput": 6042
+        },
+        "dist/src/game/abilities_zhonghui.js": {
+          "bytesInOutput": 3283
+        },
+        "dist/src/game/abilities_hejin.js": {
+          "bytesInOutput": 4117
+        },
+        "dist/src/game/abilities_zhangmiao.js": {
+          "bytesInOutput": 4683
+        },
+        "dist/src/game/abilities_kongrong.js": {
+          "bytesInOutput": 4063
+        },
+        "dist/src/game/abilities_akrifle.js": {
+          "bytesInOutput": 3169
+        },
+        "dist/src/game/abilities_guanhai.js": {
+          "bytesInOutput": 5964
+        },
+        "dist/src/game/abilities_dengmao.js": {
+          "bytesInOutput": 3445
+        },
+        "dist/src/game/abilities_zhangjiao.js": {
+          "bytesInOutput": 7247
+        },
+        "dist/src/game/abilities_zhangbao.js": {
+          "bytesInOutput": 5092
+        },
+        "dist/src/game/abilities_liaohua.js": {
+          "bytesInOutput": 4740
+        },
+        "dist/src/game/abilities_yujin.js": {
+          "bytesInOutput": 6880
+        },
+        "dist/src/game/abilities_jiangqin.js": {
+          "bytesInOutput": 5454
+        },
+        "dist/src/game/abilities_dongmin.js": {
+          "bytesInOutput": 4021
+        },
+        "dist/src/game/abilities_caoren.js": {
+          "bytesInOutput": 5437
+        },
+        "dist/src/game/abilities_heyi.js": {
+          "bytesInOutput": 5089
+        },
+        "dist/src/game/abilities_gongsunyuan.js": {
+          "bytesInOutput": 4100
+        },
+        "dist/src/game/abilities_mengyou.js": {
+          "bytesInOutput": 6611
+        },
+        "dist/src/game/abilities_yuanxi.js": {
+          "bytesInOutput": 4451
+        },
+        "dist/src/game/abilities_caocao.js": {
+          "bytesInOutput": 8946
+        },
+        "dist/src/game/abilities_weiyan.js": {
+          "bytesInOutput": 2649
+        },
+        "dist/src/game/abilities_spear_job.js": {
+          "bytesInOutput": 5931
+        },
+        "dist/src/game/abilities_story_heroes.js": {
+          "bytesInOutput": 28957
+        },
+        "dist/src/game/abilities_bram.js": {
+          "bytesInOutput": 10142
+        },
+        "dist/src/game/abilities.js": {
+          "bytesInOutput": 18204
+        },
+        "dist/src/game/command.js": {
+          "bytesInOutput": 4207
+        },
+        "dist/src/data/bot_cast.js": {
+          "bytesInOutput": 10663
+        },
+        "dist/src/game/bot.js": {
+          "bytesInOutput": 82035
+        },
+        "dist/src/data/relic_skills.js": {
+          "bytesInOutput": 9129
+        },
+        "dist/src/game/boss_sig_fx.js": {
+          "bytesInOutput": 4514
+        },
+        "dist/src/game/bamboo_fx.js": {
+          "bytesInOutput": 857
+        },
+        "dist/src/data/pet_skills.js": {
+          "bytesInOutput": 16278
+        },
+        "dist/src/game/pet_skills.js": {
+          "bytesInOutput": 13609
+        },
+        "dist/src/game/autoplay.js": {
+          "bytesInOutput": 361
+        },
+        "dist/src/game/sanity.js": {
+          "bytesInOutput": 1893
+        },
+        "dist/src/game/ally_target.js": {
+          "bytesInOutput": 3554
+        },
+        "dist/src/core/anim.js": {
+          "bytesInOutput": 5613
+        },
+        "dist/src/data/rigs.js": {
+          "bytesInOutput": 1078
+        },
+        "dist/src/core/rig2.js": {
+          "bytesInOutput": 16086
+        },
+        "dist/src/data/herorigs.js": {
+          "bytesInOutput": 925
+        },
+        "dist/src/core/bossrig.js": {
+          "bytesInOutput": 17250
+        },
+        "dist/src/core/rig.js": {
+          "bytesInOutput": 7740
+        },
+        "dist/src/game/panda_event.js": {
+          "bytesInOutput": 715
+        },
+        "dist/src/game/player.js": {
+          "bytesInOutput": 37503
+        },
+        "dist/src/scenes/hub_ui.js": {
+          "bytesInOutput": 1101
+        },
+        "dist/src/game/battle_board.js": {
+          "bytesInOutput": 5432
+        },
+        "dist/src/game/spirit.js": {
+          "bytesInOutput": 3998
+        },
+        "dist/src/game/bot_battle.js": {
+          "bytesInOutput": 21661
+        },
+        "dist/src/game/training.js": {
+          "bytesInOutput": 7060
+        },
+        "dist/src/game/tutorial.js": {
+          "bytesInOutput": 9785
+        },
+        "dist/src/game/job_change.js": {
+          "bytesInOutput": 3496
+        },
+        "dist/src/game/acts_table.js": {
+          "bytesInOutput": 2201
+        },
+        "dist/src/data/balance_overrides.json": {
+          "bytesInOutput": 186019
+        },
+        "dist/src/data/sheet_stats.js": {
+          "bytesInOutput": 496
+        },
+        "dist/src/data/hunt_catalog.js": {
+          "bytesInOutput": 2908
+        },
+        "dist/src/data/overrides.js": {
+          "bytesInOutput": 10436
+        },
+        "dist/src/data/drops.js": {
+          "bytesInOutput": 7984
+        },
+        "dist/src/data/override_state.js": {
+          "bytesInOutput": 49
+        },
+        "dist/src/game/explore_monsters_v9.js": {
+          "bytesInOutput": 8546
+        },
+        "dist/src/data/overrides_schema.js": {
+          "bytesInOutput": 79830
+        },
+        "dist/src/data/board_rewards.js": {
+          "bytesInOutput": 3282
+        },
+        "dist/src/data/story_ch1.js": {
+          "bytesInOutput": 12805
+        },
+        "dist/src/data/story_mirror.js": {
+          "bytesInOutput": 475
+        },
+        "dist/src/data/story_ch2.js": {
+          "bytesInOutput": 13543
+        },
+        "dist/src/data/story_ch3.js": {
+          "bytesInOutput": 12774
+        },
+        "dist/src/data/story_mode.js": {
+          "bytesInOutput": 1269
+        },
+        "worker/balance.mjs": {
+          "bytesInOutput": 20
+        },
+        "server/core.mjs": {
+          "bytesInOutput": 15973
+        },
+        "server/pvp.mjs": {
+          "bytesInOutput": 10664
+        },
+        "dist/src/game/pvp_input.js": {
+          "bytesInOutput": 691
+        },
+        "server/world-events.mjs": {
+          "bytesInOutput": 10009
+        },
+        "dist/src/game/market.js": {
+          "bytesInOutput": 19368
+        },
+        "server/market-service.mjs": {
+          "bytesInOutput": 5242
+        },
+        "server/mail-runtime.mjs": {
+          "bytesInOutput": 1504
+        },
+        "server/acts-runtime.mjs": {
+          "bytesInOutput": 826
+        },
+        "server/economy-runtime.mjs": {
+          "bytesInOutput": 743
+        },
+        "worker/index.mjs": {
+          "bytesInOutput": 2991
+        },
+        "dist/src/game/gacha.js": {
+          "bytesInOutput": 2221
+        },
+        "worker/d1-store.mjs": {
+          "bytesInOutput": 969
+        }
+      },
+      "bytes": 9547774
+    }
+  }
+}

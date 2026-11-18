@@ -1,0 +1,98 @@
+// Thai — CENTRAL MARKET (ตลาดกลาง) speech only: Penny the market broker (camp + market scene) and the NPC traders'
+// ticker lines (src/data/market.js TRADERS / PENNY_LINES). The market UI itself stays English. Names stay Latin.
+export default {
+  // ---------------------------------------------------------------- Penny (data/market.js PENNY_LINES)
+  'Buy low, sell high, smile always!': 'ซื้อถูก ขายแพง ยิ้มไว้เสมอ!',
+  'Every sale pays a little fee to the market.': 'ทุกการขายต้องจ่ายค่าธรรมเนียมเล็กน้อยให้ตลาดนะ',
+  'Seven percent for the market, the rest for you!': 'เจ็ดเปอร์เซ็นต์ให้ตลาด ที่เหลือเป็นของเธอ!',
+  'Fresh listings every few minutes!': 'มีของลงขายใหม่ทุกไม่กี่นาที!',
+  'Need tokens? Sell what you do not use!': 'อยากได้เหรียญ? ขายของที่ไม่ได้ใช้สิ!',
+  'Over here! Market is open!': 'ทางนี้! ตลาดเปิดแล้ว!',
+  'Trade with the whole camp!': 'ค้าขายกับทั้งแคมป์ได้เลย!',
+  'Check the price charts!': 'มาดูกราฟราคากัน!',
+  'Press M anywhere in camp to open the market!': 'กด M ที่ไหนก็ได้ในแคมป์เพื่อเปิดตลาด!',
+  'Psst! Something of yours sold!': 'ชู่ว์! ของของเธอขายได้แล้วนะ!',
+  'Good news! Your mailbox has tokens!': 'ข่าวดี! มีเหรียญรออยู่ในกล่องจดหมาย!',
+  'Your listing found a buyer!': 'ของที่ลงขายมีคนซื้อแล้ว!',
+  'A fine purchase!': 'ซื้อได้ดีมาก!',
+  'Enjoy your new treasure!': 'ขอให้สนุกกับสมบัติชิ้นใหม่นะ!',
+  'Listed! Now we wait for a buyer.': 'ลงขายแล้ว! ทีนี้ก็รอคนซื้อ',
+  'Up on the board it goes!': 'ขึ้นกระดานเรียบร้อย!',
+  'Nice price. It should sell soon.': 'ราคากำลังดี น่าจะขายได้เร็วๆ นี้',
+  'Taken off the board. No harm done.': 'เอาลงจากกระดานแล้ว ไม่เป็นไรนะ',
+  'Changed your mind? That is fine.': 'เปลี่ยนใจเหรอ? ไม่เป็นไรจ้ะ',
+  'Not enough tokens for that one.': 'เหรียญไม่พอสำหรับชิ้นนั้นนะ',
+  'Your purse is a little light.': 'กระเป๋าเงินเบาไปหน่อยนะ',
+  'Your bag is full! Make some room first.': 'กระเป๋าเต็มแล้ว! เคลียร์ที่ก่อนนะ',
+  'Come back soon!': 'แล้วกลับมาใหม่นะ!',
+  'Happy trading!': 'ขอให้ค้าขายรุ่งเรือง!',
+  'Mind your purse out there!': 'ระวังกระเป๋าเงินด้วยนะ!',
+  'Welcome to the Central Market!': 'ยินดีต้อนรับสู่ตลาดกลาง!',
+  // ---------------------------------------------------------------- traders (data/market.js TRADERS)
+  // Barnaby Brassbuckle
+  'Fresh from the forge! Mind the sparks.': 'เพิ่งออกจากเตาหลอมหมาดๆ! ระวังสะเก็ดไฟด้วยนะ',
+  'Steel that never says no!': 'เหล็กกล้าที่ไม่เคยทำให้ผิดหวัง!',
+  'Hammered it myself. Twice!': 'ข้าตีเองกับมือ ตั้งสองรอบ!',
+  'Good metal finds good hands. Thanks!': 'เหล็กดีย่อมเจอมือดี ขอบใจนะ!',
+  'A fine piece. Barnaby approves!': 'ชิ้นงามจริง Barnaby ขอรับรอง!',
+  'My anvil misses me already.': 'ทั่งของข้าคงคิดถึงข้าแล้วล่ะ',
+  'Who needs sleep when there is iron?': 'มีเหล็กให้ตีแล้วจะนอนไปทำไม?',
+  // Lady Saffron
+  'Only the finest for my collection... and yours.': 'มีแต่ของชั้นเลิศสำหรับคอลเลกชันของฉัน... และของเธอด้วย',
+  'Rare treasures, darling. Star Tokens preferred.': 'สมบัติหายากจ้ะที่รัก รับ Star Token เป็นหลักนะ',
+  'Exquisite! It will shine in my gallery.': 'งดงามเหลือเกิน! มันจะเปล่งประกายในห้องจัดแสดงของฉัน',
+  'Darling, you have taste. Sold!': 'ที่รัก เธอนี่มีรสนิยมนะ ตกลงซื้อ!',
+  'Common things bore me terribly.': 'ของธรรมดาน่าเบื่อสุดๆ เลย',
+  'I collect stars. Literally.': 'ฉันสะสมดวงดาว ตามตัวอักษรเลยล่ะ',
+  // Old Marta
+  'Fresh herbs, picked at dawn!': 'สมุนไพรสดๆ เก็บตอนรุ่งสาง!',
+  'Good for the belly, good for the soul.': 'ดีต่อท้อง ดีต่อใจ',
+  'Mind the slime gel, dearie. It wiggles.': 'ระวังเจลสไลม์นะหนู มันดุ๊กดิ๊กได้',
+  'Bless you, dearie. Just what I needed.': 'ขอบใจจ้ะหนู กำลังอยากได้พอดีเลย',
+  'Oh, lovely! Into the soup it goes.': 'โอ้ น่ารักจัง! ลงหม้อซุปเลยจ้ะ',
+  'Back in my day, potions cost a feather.': 'สมัยยายยังสาว ยาสักขวดแลกได้ด้วยขนนกเส้นเดียว',
+  'My knees say rain is coming.': 'หัวเข่ายายบอกว่าฝนกำลังจะตก',
+  // Grumble
+  'Rocks! Shiny rocks! Buy rocks!': 'หิน! หินวิบวับ! ซื้อหินเร็ว!',
+  'Grumble dig deep. Grumble sell cheap.': 'Grumble ขุดลึก Grumble ขายถูก',
+  'Grumble like you. You good trader.': 'Grumble ชอบเจ้า เจ้าพ่อค้าดี',
+  'Hrrm! Fair price. Grumble happy.': 'ฮึ่ม! ราคายุติธรรม Grumble ดีใจ',
+  'Grumble not grumpy. Grumble just name.': 'Grumble ไม่ได้ขี้บ่น Grumble แค่ชื่อ',
+  'Cave was loud today.': 'วันนี้ถ้ำเสียงดังจัง',
+  // Pip Quickfingers
+  'Boxes! Keys! Surprises! No questions asked!': 'กล่อง! กุญแจ! เซอร์ไพรส์! ไม่ถามที่มา!',
+  'What is inside? Only one way to find out!': 'ข้างในมีอะไร? มีทางเดียวที่จะรู้!',
+  'Ooh, a bargain! Pip thanks you kindly.': 'โอ้ ได้ของถูก! Pip ขอบคุณมากนะ',
+  'Into my pocket it goes. Pleasure!': 'ลงกระเป๋าไปเลย ยินดีที่ได้ค้าขาย!',
+  'I definitely did not pick that lock.': 'ข้าไม่ได้งัดกุญแจนั่นแน่นอน',
+  'Psst. Want to buy a mystery?': 'ชู่ว์ อยากซื้อความลึกลับสักหน่อยไหม?',
+  // Professor Quill
+  'Knowledge, bottled and bound! Fair prices!': 'ความรู้บรรจุขวดและเข้าเล่ม! ราคายุติธรรม!',
+  'One scroll a day keeps ignorance away.': 'วันละม้วน ความไม่รู้ไม่กล้ำกราย',
+  'Fascinating! A most valuable addition.': 'น่าทึ่งยิ่งนัก! ของสะสมล้ำค่าจริงๆ',
+  'Splendid. I shall write a footnote about you.': 'ยอดเยี่ยม ข้าจะเขียนเชิงอรรถถึงเจ้าเลย',
+  'Did you know slimes can count to three?': 'รู้ไหมว่าสไลม์นับเลขได้ถึงสาม?',
+  'I misplaced my glasses. They are on my head.': 'ข้าหาแว่นไม่เจอ อ้อ มันอยู่บนหัวนี่เอง',
+  // Auntie Bun
+  'Fluffy friends looking for a home!': 'เพื่อนขนฟูกำลังหาบ้านใหม่!',
+  'Every pet comes with a free cuddle.': 'สัตว์เลี้ยงทุกตัวแถมกอดฟรี',
+  'They will be loved here, I promise!': 'รับรองว่าเขาจะได้รับความรักที่นี่!',
+  'Aww! Thank you, sweetie.': 'อุ๊ย! ขอบใจนะจ๊ะคนเก่ง',
+  'Mochi bit my bonnet again.': 'Mochi กัดหมวกป้าอีกแล้ว',
+  'Never feed Sparky after midnight.': 'ห้ามให้อาหาร Sparky หลังเที่ยงคืนเด็ดขาด',
+  // Captain Gale
+  'Fresh off the sky ship! Exotic goods!': 'เพิ่งลงจากเรือเหาะ! สินค้าแปลกใหม่!',
+  'From the cloud isles, with love.': 'ส่งตรงจากหมู่เกาะเมฆด้วยรัก',
+  'Fair winds, friend! A fine trade.': 'ขอให้ลมส่งนะเพื่อน! เป็นการค้าที่ดี',
+  'That will sell well in the cloud isles.': 'ของชิ้นนี้ขายดีแน่ที่หมู่เกาะเมฆ',
+  'The wind smells like profit today.': 'วันนี้ลมหอมกลิ่นกำไร',
+  'My parrot handles the accounting.': 'นกแก้วของข้าเป็นคนทำบัญชี',
+};
+
+// Penny's lines with the adventurer's name (pennyLine fills {name}); the market mail greeting.
+export const rules = [
+  [/^Welcome to the market, (.+)!$/, 'ยินดีต้อนรับสู่ตลาด $1!'],
+  [/^Hello, (.+)! Buying or selling today\?$/, 'สวัสดี $1! วันนี้จะซื้อหรือขายดี?'],
+  [/^Ah, (.+)! The prices are lively today\.$/, 'อ้า $1! วันนี้ราคาคึกคักเชียว'],
+  [/^Welcome back, (.+)! While you were away:$/, 'ยินดีต้อนรับกลับ $1! ระหว่างที่เธอไม่อยู่:'],
+];
