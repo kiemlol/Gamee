@@ -1,6 +1,6 @@
 node_modules/
-.data/
-data/
+/.data/
+/data/
 dist/client/
 dist/server/
 .sites-runtime/

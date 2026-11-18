@@ -1,0 +1,470 @@
+// Camp talk (camp hub): Nanman, Han court, Yellow Turbans, late heroes, story girls. EN + TH pairs. Built into the Thai dictionary by src/i18n/th_camp_talk.js.
+export const SOLO = {
+  dongtuna: {
+    idle: [
+      ['My boar snores louder than Zhang Fei. Almost.', 'หมูป่าของข้ากรนดังกว่าเตียวหุยแล้ว... เกือบ ๆ'],
+      ['Meng Huo got caught seven times. I only got caught twice!', 'เบ้งเฮ็กโดนจับเจ็ดครั้ง ข้าโดนแค่สองครั้งเอง!'],
+      ['This campfire is nice. The jungle is hotter.', 'กองไฟนี่ก็อุ่นดี แต่ป่าทางใต้ร้อนกว่านี้อีก'],
+      ['Dummy, you are brave. Brave and wooden.', 'หุ่นไม้ เจ้ากล้าหาญนัก... กล้าแต่แข็งทื่อ'],
+    ],
+    talk: [
+      ['Come south with me, {name}. Bring shoes. Lots of shoes.', 'ไปทางใต้กับข้าสิ {name} พกรองเท้าไปเยอะ ๆ ล่ะ'],
+      ['Cave kings share meat first. Want some, {name}?', 'ราชาถ้ำแบ่งเนื้อให้แขกก่อนเสมอ {name} เอาสักชิ้นไหม'],
+    ],
+  },
+  mulu: {
+    idle: [
+      ['My elephant ate the camp\'s whole cabbage pile.', 'ช้างเผือกของข้ากินผักกาดของค่ายหมดทั้งกองแล้ว'],
+      ['I called a sandstorm once. Then I lost my hat in it.', 'ข้าเคยเรียกพายุทราย แล้วหมวกข้าก็ปลิวหายไปในนั้น'],
+      ['Wooden beasts breathing fire... I still have nightmares.', 'สัตว์ไม้พ่นไฟ... ข้ายังฝันร้ายอยู่เลย'],
+      ['Wind, sand, beasts. Pick one, I have all three.', 'ลม ทราย สัตว์ป่า เลือกมาสักอย่าง ข้ามีครบทั้งสาม'],
+    ],
+    talk: [
+      ['Want to ride the white elephant, {name}? Hold on tight.', 'อยากขี่ช้างเผือกไหม {name} จับให้แน่นล่ะ'],
+      ['The beasts say you smell kind, {name}. Good sign.', 'สัตว์ป่าบอกว่าเจ้ากลิ่นใจดีนะ {name} ลางดีแล้ว'],
+    ],
+  },
+  mengjie: {
+    idle: [
+      ['I told Meng Huo to give up after the first time. He did not.', 'ข้าบอกเบ้งเฮ็กให้ยอมตั้งแต่ครั้งแรกแล้ว มันไม่ฟัง'],
+      ['Drink from the camp well. Not that spring. Never that spring.', 'ดื่มน้ำบ่อในค่ายนะ อย่าดื่มน้ำพุนั่น ห้ามเด็ดขาด'],
+      ['A hermit at a campfire. How noisy the world became.', 'ฤๅษีมานั่งข้างกองไฟ โลกนี้ช่างเสียงดังเสียจริง'],
+      ['Zhuge Liang asked me for herbs, not advice. Wise man.', 'ขงเบ้งขอสมุนไพรจากข้า ไม่ได้ขอคำแนะนำ ช่างฉลาดนัก'],
+    ],
+    talk: [
+      ['Here, {name}, chew this leaf. It cures nearly everything.', 'นี่ {name} เคี้ยวใบนี้สิ แก้ได้แทบทุกโรค'],
+      ['Mountains are patient, {name}. Learn from them.', 'ภูเขาอดทนเสมอ {name} จงเรียนจากมัน'],
+    ],
+  },
+  liubiao: {
+    idle: [
+      ['Eight Talents of Jingzhou. I was the one with the library.', 'แปดยอดคนแห่งเกงจิ๋ว ข้าคือคนที่มีหอตำรา'],
+      ['Liu Bei once wept that his thighs grew fat. Long story.', 'เล่าปี่เคยร้องไห้ว่าต้นขาอ้วนขึ้น เรื่องมันยาว'],
+      ['Why fight over the north? Jingzhou has fish and books.', 'จะรบแย่งแดนเหนือไปทำไม เกงจิ๋วมีทั้งปลาทั้งตำรา'],
+      ['Cao Cao is coming? I will think about it. Tomorrow.', 'โจโฉกำลังมาหรือ ข้าจะคิดดู... พรุ่งนี้'],
+    ],
+    talk: [
+      ['Borrow any scroll, {name}. Just return it. Please.', 'ยืมตำราเล่มไหนก็ได้ {name} แต่คืนข้าด้วยนะ ขอร้อง'],
+      ['Sit, {name}. In Jingzhou we talk before we fight.', 'นั่งก่อน {name} ที่เกงจิ๋วเราคุยกันก่อนรบ'],
+    ],
+  },
+  wangyun: {
+    idle: [
+      ['Lu Bu and Dong Zhuo fought over one girl. My plan, my pride.', 'ลิโป้กับตั๋งโต๊ะแตกกันเพราะสตรีนางเดียว แผนข้าเอง'],
+      ['Diaochan was the brave one. I only wrote the plan.', 'เตียวเสี้ยนต่างหากที่กล้าหาญ ข้าแค่วางแผน'],
+      ['Chains of plots, link by link. Like cooking, but sneakier.', 'แผนต่อแผนเหมือนโซ่ ทีละห่วง คล้ายทำกับข้าวแต่แสบกว่า'],
+      ['Lu Bu still asks if I have more daughters. I do not.', 'ลิโป้ยังถามว่าข้ามีลูกสาวอีกไหม ไม่มีแล้ว!'],
+    ],
+    talk: [
+      ['A good plan needs patience, {name}. And a good dancer.', 'แผนดีต้องใจเย็น {name} และต้องมีคนรำเก่งด้วย'],
+      ['Keep your enemies busy with each other, {name}.', 'ให้ศัตรูยุ่งกันเองเข้าไว้ {name}'],
+    ],
+  },
+  shenpei: {
+    idle: [
+      ['I face north when I sleep. Old habit.', 'ข้านอนหันหน้าไปทางเหนือ นิสัยเก่า'],
+      ['Lord Yuan asked my advice. Then asked eleven others.', 'ท่านอ้วนเสี้ยวถามความเห็นข้า แล้วไปถามอีกสิบเอ็ดคน'],
+      ['Cao Cao offered me a post. I offered him a frown.', 'โจโฉเสนอตำแหน่งให้ข้า ข้าให้หน้าบึ้งกลับไป'],
+      ['Discipline in camp! Who left the rice pot open?', 'ค่ายต้องมีระเบียบ! ใครเปิดหม้อข้าวทิ้งไว้!'],
+    ],
+    talk: [
+      ['Loyalty is not for sale, {name}. Not even for honey cakes.', 'ความภักดีไม่มีขาย {name} ขนมน้ำผึ้งก็แลกไม่ได้'],
+      ['Stand straight, {name}. Advisers notice slouching.', 'ยืนตัวตรง {name} กุนซือสังเกตคนหลังค่อมเสมอ'],
+    ],
+  },
+  sunqian: {
+    idle: [
+      ['I can talk a tiger into sharing its dinner.', 'ข้าพูดจนเสือยอมแบ่งอาหารเย็นได้นะ'],
+      ['Xuande sends me to every hard meeting. Honoured. And tired.', 'ท่านเล่าปี่ส่งข้าไปเจรจาเรื่องยากทุกที ภูมิใจ... แต่เหนื่อย'],
+      ['I asked Liu Biao for shelter. He said yes before I finished.', 'ข้าขอที่พักจากเล่าเปียว เขาตกลงก่อนข้าพูดจบอีก'],
+      ['Zhang Fei shouts, Guan Yu glares. I smooth things over.', 'เตียวหุยตะโกน กวนอูถลึงตา ข้าคอยไกล่เกลี่ย'],
+    ],
+    talk: [
+      ['Need an ally, {name}? Give me one letter and one cup of tea.', 'อยากได้พันธมิตรหรือ {name} ขอจดหมายฉบับเดียวกับชาถ้วยเดียว'],
+      ['Smile, {name}. Half of diplomacy is smiling.', 'ยิ้มเข้าไว้ {name} การทูตครึ่งหนึ่งคือรอยยิ้ม'],
+    ],
+  },
+  zhonghui: {
+    idle: [
+      ['Deng Ai climbed mountains. I climbed the ranks.', 'เตงงายปีนภูเขา ข้าปีนขึ้นยศ'],
+      ['Jiang Wei says trust him. I trust my pistols.', 'เกียงอุยบอกให้เชื่อใจเขา ข้าเชื่อปืนคู่ของข้า'],
+      ['Chengdu fell. Then things got... complicated.', 'เซงโต๋แตกแล้ว จากนั้นเรื่องก็... ยุ่งเหยิง'],
+      ['I read every book in Wei as a boy. Ask me anything.', 'ข้าอ่านตำราทั้งวุยก๊กตั้งแต่เด็ก ถามมาได้เลย'],
+    ],
+    talk: [
+      ['Ambition is a fire, {name}. Keep it warm, not wild.', 'ความทะเยอทะยานคือไฟ {name} ให้อุ่นไว้ อย่าให้ลุกลาม'],
+      ['You have potential, {name}. I can tell. I am never wrong.', 'เจ้ามีแวว {name} ข้าดูออก ข้าไม่เคยพลาด'],
+    ],
+  },
+  hejin: {
+    idle: [
+      ['From pig butcher to Grand General. Dream big.', 'จากคนขายหมูสู่แม่ทัพใหญ่ ฝันให้ไกลเข้าไว้'],
+      ['Dong Zhuo, eunuchs... maybe I should have stayed a butcher.', 'ตั๋งโต๊ะ ขันที... บางทีข้าน่าจะขายหมูต่อ'],
+      ['My sister is the Empress. Please be polite.', 'น้องสาวข้าเป็นฮองเฮานะ สุภาพหน่อย'],
+      ['Note to self: never walk into the palace alone.', 'เตือนตัวเอง: อย่าเดินเข้าวังคนเดียวเด็ดขาด'],
+    ],
+    talk: [
+      ['Need meat cut, {name}? I still have the touch.', 'ให้ข้าหั่นเนื้อไหม {name} ฝีมือยังไม่ตก'],
+      ['Listen to your advisers, {name}. I did not.', 'ฟังกุนซือของเจ้าบ้าง {name} ข้าไม่ฟังเลยเป็นแบบนี้'],
+    ],
+  },
+  zhangmiao: {
+    idle: [
+      ['As boys, Cao Cao, Yuan Shao and I ran wild together.', 'ตอนเด็ก ข้า โจโฉ กับอ้วนเสี้ยวซนด้วยกันทั้งวัน'],
+      ['I joined Lu Bu against Cao Cao. Awkward reunion.', 'ข้าไปเข้ากับลิโป้สู้โจโฉ เจอกันอีกทีกระอักกระอ่วน'],
+      ['Chenliu welcome: a full cup and an open gate.', 'น้ำใจเมืองตันลิว: จอกเต็มและประตูเปิด'],
+      ['Steady breath, steady aim. Steady friends... less so.', 'หายใจนิ่ง เล็งนิ่ง แต่เพื่อนนิ่ง... ไม่ค่อยมี'],
+    ],
+    talk: [
+      ['Call me brother, {name}. Just do not fight me later.', 'เรียกข้าว่าพี่ได้ {name} แค่อย่ามารบกับข้าทีหลัง'],
+      ['Aim small, miss small, {name}.', 'เล็งให้แม่น พลาดก็พลาดน้อย {name}'],
+    ],
+  },
+  kongrong: {
+    idle: [
+      ['Confucius was my ancestor. No pressure.', 'ขงจื๊อเป็นบรรพบุรุษของข้า ไม่กดดันเลยสักนิด'],
+      ['At four I gave away the big pear. I still talk about it.', 'ตอนสี่ขวบข้ายกสาลี่ลูกใหญ่ให้พี่ ยังเล่าอยู่จนทุกวันนี้'],
+      ['I told Cao Cao a joke. He did not laugh.', 'ข้าเล่ามุกให้โจโฉฟัง เขาไม่ขำเลย'],
+      ['Full cups, full seats. Beihai was never boring.', 'จอกเต็ม ที่นั่งเต็ม ปักไฮไม่เคยน่าเบื่อ'],
+    ],
+    talk: [
+      ['Take the bigger pear, {name}. I insist.', 'เอาสาลี่ลูกใหญ่ไปเถิด {name} ข้ายืนยัน'],
+      ['Mind your words, {name}. Mine got me into trouble.', 'ระวังคำพูดด้วย {name} ปากข้าพาซวยมาแล้ว'],
+    ],
+  },
+  guanhai: {
+    idle: [
+      ['Then Taishi Ci rode right through my lines. Rude.', 'แล้วไท่สูจู้ก็ควบทะลุแนวข้าไปเฉยเลย เสียมารยาท'],
+      ['Liu Bei came to save Beihai. Everyone always saves Beihai.', 'เล่าปี่มาช่วยปักไฮ ใคร ๆ ก็มาช่วยปักไฮ'],
+      ['The Blue Sky is dead! ...Is it? It looks very blue today.', 'ฟ้าสีครามสิ้นแล้ว! ...จริงหรือ วันนี้ฟ้าครามมากเลย'],
+      ['Zhang Bao gave me a spare headband. I now have nine.', 'เตียวโป้ให้ผ้าโพกหัวสำรองมาอีก ตอนนี้ข้ามีเก้าผืนแล้ว'],
+    ],
+    talk: [
+      ['Want a yellow turban, {name}? Fresh one, never worn.', 'เอาผ้าโพกเหลืองไหม {name} ผืนใหม่ ยังไม่เคยใช้'],
+      ['Shout with me, {name}! Louder! Good, now you are a captain.', 'ตะโกนกับข้า {name}! ดังอีก! ดี ตอนนี้เจ้าเป็นนายกองแล้ว'],
+    ],
+  },
+  dengmao: {
+    idle: [
+      ['Zhang Fei met me at Zhuo. It was a very short meeting.', 'เตียวหุยเจอข้าที่เมืองโต๊ะ เจอกันสั้นมาก'],
+      ['No fires near the camp tents? Fine. Fine!', 'ห้ามจุดไฟใกล้กระโจมหรือ ก็ได้ ก็ได้!'],
+      ['Cheng Yuanzhi says I am too eager. He is too slow.', 'เทียเอียนจีว่าข้าใจร้อน ตัวเขาเองต่างหากที่เชื่องช้า'],
+      ['Arrows, oil, a breeze from the east. Perfect day.', 'ลูกธนู น้ำมัน ลมตะวันออก วันที่สมบูรณ์แบบ'],
+    ],
+    talk: [
+      ['Hold the bow like this, {name}. Now do not set the camp alight.', 'จับคันธนูแบบนี้ {name} แล้วอย่าเผาค่ายล่ะ'],
+      ['Got any dry kindling, {name}? Asking for a friend.', 'มีเชื้อไฟแห้ง ๆ ไหม {name} ถามให้เพื่อน'],
+    ],
+  },
+  zhangjiao: {
+    idle: [
+      ['The Blue Sky is dead, the Yellow Sky shall rise! After my nap.', 'ฟ้าสีครามสิ้นแล้ว ฟ้าเหลืองจักรุ่งเรือง! หลังข้างีบเสร็จ'],
+      ['Bao, stop handing out headbands. Liang, stop counting them.', 'เตียวโป้ เลิกแจกผ้าโพก เตียวเหลียง เลิกนับได้แล้ว'],
+      ['I am Heaven. Bao is Earth. Liang is... also here.', 'ข้าคือฟ้า เตียวโป้คือดิน เตียวเหลียงก็... อยู่ด้วย'],
+      ['Talisman water: one sip, and your worries float away.', 'น้ำยันต์จิบเดียว ความทุกข์ลอยหายหมด'],
+    ],
+    talk: [
+      ['Join the Way of Great Peace, {name}. We have snacks.', 'มาเข้าลัทธิไท่ผิงเถิด {name} เรามีขนมด้วย'],
+      ['Heaven told me about you, {name}. It said you are late.', 'สวรรค์บอกข้าเรื่องเจ้า {name} บอกว่าเจ้ามาสาย'],
+    ],
+  },
+  zhangbao: {
+    idle: [
+      ['Another Zhang Bao? Zhang Fei\'s kid? I was here first!', 'เตียวโป้อีกคน? ลูกเตียวหุยหรือ ข้ามาก่อนนะ!'],
+      ['Free yellow headbands! Anyone? ...Anyone at all?', 'แจกผ้าโพกเหลืองฟรี! ใครเอาบ้าง ...ไม่มีใครเลยหรือ'],
+      ['Heaven, Earth, Men. Earth holds the other two up. Obviously.', 'ฟ้า ดิน คน ดินแบกอีกสองคนไว้ ชัดเจนอยู่แล้ว'],
+      ['My hair is red with fighting spirit! Not with dye. Mostly.', 'ผมข้าแดงเพราะไฟนักรบ! ไม่ได้ย้อม... ส่วนใหญ่'],
+    ],
+    talk: [
+      ['Here, {name}, a headband! It suits you. Trust me.', 'นี่ {name} ผ้าโพกหัว! เข้ากับเจ้ามาก เชื่อข้า'],
+      ['Watch me spin, {name}! ...Ugh, now I am dizzy.', 'ดูข้าหมุนดาบนะ {name}! ...โอ๊ย เวียนหัว'],
+    ],
+  },
+  zhangliang: {
+    idle: [
+      ['Three brothers, one argument, every single day.', 'พี่น้องสามคน เถียงกันเรื่องเดียวทุกวัน'],
+      ['Bao gave out forty headbands. Thirty-nine came back.', 'เตียวโป้แจกผ้าโพกไปสี่สิบผืน คืนกลับมาสามสิบเก้า'],
+      ['Jiao has visions. Bao has volume. I have a plan.', 'พี่เตียวก๊กมีนิมิต พี่เตียวโป้มีเสียงดัง ข้ามีแผน'],
+      ['Someone must stay calm in this family. That is me.', 'บ้านนี้ต้องมีคนใจเย็นสักคน ก็คือข้า'],
+    ],
+    talk: [
+      ['Quiet, {name}. Listen to the wind before you shoot.', 'เงียบก่อน {name} ฟังลมให้ดีก่อนยิง'],
+      ['Name a target, {name}. I will do the rest.', 'บอกเป้ามา {name} ที่เหลือข้าจัดการเอง'],
+    ],
+  },
+  liaohua: {
+    idle: [
+      ['I took off the turban long ago. Zhang Bao keeps offering it back.', 'ข้าถอดผ้าโพกเหลืองนานแล้ว เตียวโป้ยังยื่นให้อยู่เรื่อย'],
+      ['Lord Guan, Lord Zhang, Lord Zhuge... I served them all.', 'ท่านกวนอู ท่านเตียวหุย ท่านขงเบ้ง... ข้ารับใช้มาหมดแล้ว'],
+      ['Venom on the tip, patience in the heart.', 'พิษอยู่ที่ปลายศร ความอดทนอยู่ที่ใจ'],
+      ['Young Jiang Wei calls me grandpa. I let him.', 'เกียงอุยเรียกข้าว่าปู่ ข้าก็ปล่อยเขาไป'],
+    ],
+    talk: [
+      ['Old soldiers have stories, {name}. Sit, I have many.', 'ทหารแก่มีเรื่องเล่าเยอะ {name} นั่งสิ ข้ามีเพียบ'],
+      ['Shoot once, {name}, then wait. Venom does the work.', 'ยิงครั้งเดียว {name} แล้วรอ พิษจะทำงานเอง'],
+    ],
+  },
+  yujin: {
+    idle: [
+      ['Line up! Even the campfire should burn in rows.', 'เข้าแถว! กองไฟก็ควรลุกเป็นแถวด้วย'],
+      ['My soldiers never loot. Nami, put that back.', 'ทหารข้าไม่เคยปล้น นามิ วางของนั่นคืนเดี๋ยวนี้'],
+      ['Guan Yu\'s flood was... not my finest day.', 'น้ำท่วมของกวนอู... ไม่ใช่วันที่ดีที่สุดของข้า'],
+      ['Discipline first, dinner second. Dong Zhuo disagrees.', 'ระเบียบมาก่อน อาหารทีหลัง ตั๋งโต๊ะไม่เห็นด้วย'],
+    ],
+    talk: [
+      ['Stand at attention, {name}! ...Better. Much better.', 'ตรง! {name} ...ดีขึ้น ดีขึ้นมาก'],
+      ['Orders are simple, {name}: guard, hold, never panic.', 'คำสั่งง่าย ๆ {name}: เฝ้า ยึด อย่าตื่นตระหนก'],
+    ],
+  },
+  jiangqin: {
+    idle: [
+      ['Tiger, stop chewing Zhou Tai\'s boots.', 'เจ้าเสือ เลิกแทะรองเท้าจิวท่ายได้แล้ว'],
+      ['Gan Ning and I were river pirates. He had more bells.', 'ข้ากับกำเหลงเคยเป็นโจรแม่น้ำ แต่เขามีกระดิ่งเยอะกว่า'],
+      ['Pirate rule: share the loot. Tiger never shares.', 'กฎโจรสลัด: แบ่งของกัน แต่เจ้าเสือไม่เคยแบ่ง'],
+      ['Lord Sun Quan made me study. Tiger only learned to sit.', 'ท่านซุนกวนให้ข้าเรียนหนังสือ เจ้าเสือเรียนได้แค่นั่ง'],
+    ],
+    talk: [
+      ['Pet Tiger, {name}. Gently. He only bites enemies. Mostly.', 'ลูบเจ้าเสือได้ {name} เบา ๆ นะ มันกัดแต่ศัตรู... ส่วนใหญ่'],
+      ['Fancy a boat ride, {name}? I promise not to rob you.', 'ไปล่องเรือไหม {name} ข้าสัญญาว่าจะไม่ปล้นเจ้า'],
+    ],
+  },
+  dongmin: {
+    idle: [
+      ['Plant the banner. Do not move. That is the whole job.', 'ปักธง แล้วอย่าขยับ งานมีแค่นั้น'],
+      ['I comb my moustache before every battle. Morale!', 'ข้าหวีหนวดก่อนรบทุกครั้ง เพื่อขวัญกำลังใจ!'],
+      ['Nami asked to borrow my banner. I said no. Twice.', 'นามิขอยืมธงข้า ข้าปฏิเสธไปสองรอบแล้ว'],
+      ['Where my banner stands, the dummy finally loses. One day.', 'ที่ธงข้าปักอยู่ หุ่นไม้ต้องแพ้สักวัน... สักวัน'],
+    ],
+    talk: [
+      ['Stand by my banner, {name}. Nothing gets through.', 'ยืนข้างธงข้า {name} ไม่มีอะไรผ่านมาได้'],
+      ['You may admire the moustache, {name}. From there.', 'ชื่นชมหนวดข้าได้ {name} แต่ดูจากตรงนั้นพอ'],
+    ],
+  },
+  caoren: {
+    idle: [
+      ['Cousin Cao Cao calls me his wall. I am also his cousin.', 'พี่โจโฉเรียกข้าว่ากำแพง ข้าเป็นญาติเขาด้วยนะ'],
+      ['Snowpaw hates the flood stories. So do I.', 'เจ้าเท้าหิมะเกลียดเรื่องน้ำท่วม ข้าก็เหมือนกัน'],
+      ['Calm voice, firm feet. That is how you hold a castle.', 'เสียงนิ่ง เท้ามั่น นั่นแหละวิธีรักษาเมือง'],
+      ['Speak of Cao Cao and Cao Cao arrives. Usually asking for me.', 'พูดถึงโจโฉ โจโฉก็มา แล้วมักมาหาข้า'],
+    ],
+    talk: [
+      ['Stay behind me, {name}. That is what I am for.', 'อยู่หลังข้า {name} ข้ามีไว้เพื่อการนี้'],
+      ['Snowpaw likes you, {name}. He rarely likes anyone.', 'เจ้าเท้าหิมะชอบเจ้านะ {name} มันไม่ค่อยชอบใคร'],
+    ],
+  },
+  heyi: {
+    idle: [
+      ['Tusker, that is not food. That is Zhang Bao\'s headband.', 'เจ้างาใหญ่ นั่นไม่ใช่ของกิน นั่นผ้าโพกของเตียวโป้'],
+      ['Runan hills, wild boars, free sky. I miss it.', 'เขาแห่งยีหลำ หมูป่า ฟ้ากว้าง ข้าคิดถึงนัก'],
+      ['Liu Bei passed through Runan once. Tusker chased him.', 'เล่าปี่เคยผ่านยีหลำ เจ้างาใหญ่วิ่งไล่เขาไปเลย'],
+      ['Shield up, head down, charge! Then lunch.', 'ยกโล่ ก้มหัว บุก! แล้วค่อยกินข้าว'],
+    ],
+    talk: [
+      ['Tusker wants a scratch, {name}. Behind the ears.', 'เจ้างาใหญ่อยากให้เกา {name} ตรงหลังหู'],
+      ['Charge with me, {name}! Or at least run nearby.', 'บุกกับข้า {name}! หรืออย่างน้อยวิ่งใกล้ ๆ ก็ได้'],
+    ],
+  },
+  gongsunyuan: {
+    idle: [
+      ['Liaodong is cold, far and mine. Just how I like it.', 'เลียวตั๋งหนาว ไกล และเป็นของข้า ชอบแบบนี้แหละ'],
+      ['Bamboo, stop eating the camp fence.', 'เจ้าไผ่ เลิกกินรั้วค่ายได้แล้ว'],
+      ['Sima Yi keeps eyeing Liaodong. I keep my shield up.', 'สุมาอี้จ้องเลียวตั๋งอยู่ตลอด ข้าก็ยกโล่ไว้ตลอด'],
+      ['Silver armour, silver shield, black-and-white panda. Style.', 'เกราะเงิน โล่เงิน แพนด้าขาวดำ นี่แหละสไตล์'],
+    ],
+    talk: [
+      ['Bamboo will share one leaf with you, {name}. Great honour.', 'เจ้าไผ่จะแบ่งใบไผ่ให้เจ้าหนึ่งใบ {name} เกียรติสูงสุด'],
+      ['Trust no one, {name}. Except Bamboo.', 'อย่าไว้ใจใคร {name} ยกเว้นเจ้าไผ่'],
+    ],
+  },
+  mengyou: {
+    idle: [
+      ['Brother Meng Huo got caught seven times. I was there for five.', 'พี่เบ้งเฮ็กโดนจับเจ็ดครั้ง ข้าอยู่ด้วยห้าครั้ง'],
+      ['Ember, give back my drumstick!', 'เจ้าถ่านแดง คืนน่องไก่ข้ามานะ!'],
+      ['Sing louder! The spirits are listening! Dian Wei is not.', 'ร้องให้ดังอีก! ผีป่าฟังอยู่! แต่เตียนอุยไม่ฟัง'],
+      ['Feathers on my head, leopard on my back, joy in my heart!', 'ขนนกบนหัว หนังเสือดาวบนหลัง ความสุขในใจ!'],
+    ],
+    talk: [
+      ['Dance with me, {name}! The spirits like clumsy feet too.', 'มาเต้นกับข้า {name}! ผีป่าชอบคนเต้นเก้งก้างด้วย'],
+      ['Do not touch Ember\'s tail, {name}. Seriously. Hot.', 'อย่าจับหางเจ้าถ่านแดงนะ {name} จริงจัง มันร้อน'],
+    ],
+  },
+  yuanxi: {
+    idle: [
+      ['Father could never decide anything. I decide fast!', 'ท่านพ่ออ้วนเสี้ยวตัดสินใจอะไรไม่เคยได้ ข้าตัดสินใจไว!'],
+      ['My brothers Tan and Shang keep fighting. I keep Bristle.', 'พี่อ้วนถำกับน้องอ้วนซงทะเลาะกันตลอด ข้าเลี้ยงเจ้าหนามแหลม'],
+      ['Uncle Yuan Shu wants honey water again. I hid the honey.', 'อาอ้วนสุดอยากได้น้ำผึ้งอีกแล้ว ข้าซ่อนไว้แล้ว'],
+      ['Bristle rolled into Xu Zhu\'s soup. Nobody told Xu Zhu.', 'เจ้าหนามแหลมกลิ้งลงหม้อซุปเคาทู ไม่มีใครบอกเคาทูเลย'],
+    ],
+    talk: [
+      ['Bristle is shy, {name}. Spiky, but shy.', 'เจ้าหนามแหลมขี้อาย {name} หนามเยอะแต่ขี้อาย'],
+      ['Race me, {name}! First to the dummy wins!', 'แข่งวิ่งกับข้า {name}! ใครถึงหุ่นไม้ก่อนชนะ!'],
+    ],
+  },
+  cap_dianwei5: {
+    idle: [
+      ['Why the yellow headband? Zhang Bao tied it on while I slept.', 'ทำไมโพกผ้าเหลืองหรือ เตียวโป้แอบผูกตอนข้าหลับ'],
+      ['Am I the real Dian Wei? I eat like him, so yes.', 'ข้าคือเตียนอุยตัวจริงไหม ข้ากินเหมือนเขา งั้นใช่'],
+      ['Xu Zhu laughs at my turban. Then I eat his lunch.', 'เคาทูหัวเราะผ้าโพกข้า ข้าเลยกินข้าวเที่ยงเขาซะ'],
+      ['Blue Sky, Yellow Sky... I just want a big pot of meat.', 'ฟ้าคราม ฟ้าเหลือง... ข้าแค่อยากได้เนื้อหม้อใหญ่'],
+    ],
+    talk: [
+      ['Turban or no turban, {name}, nobody passes me.', 'โพกผ้าหรือไม่โพก {name} ก็ไม่มีใครผ่านข้าไปได้'],
+      ['Is this headband my colour, {name}? Be honest.', 'ผ้าโพกนี้เข้ากับข้าไหม {name} ตอบตามจริง'],
+    ],
+  },
+  cap_xuzhu6: {
+    idle: [
+      ['They caught me with a rope and a roast duck. Fair trick.', 'เขาจับข้าด้วยเชือกกับเป็ดย่าง กลยุทธ์ยุติธรรมดี'],
+      ['Dian Wei in a yellow turban? Hah! I know the real one.', 'เตียนอุยโพกผ้าเหลือง? ฮ่า! ข้ารู้จักตัวจริง'],
+      ['Zhang Fei says I took his wine. I only smelled it.', 'เตียวหุยว่าข้าเอาเหล้าเขาไป ข้าแค่ดมเฉย ๆ'],
+      ['Eating contest tonight. Dian Wei, bring two bowls.', 'คืนนี้แข่งกินข้าว เตียนอุย เอาชามมาสองใบ'],
+    ],
+    talk: [
+      ['You have food, {name}? I follow you. Simple.', 'เจ้ามีของกินไหม {name} มีก็ตามเจ้าไป ง่าย ๆ'],
+      ['Wrestle me, {name}? Armour off first. Ma Chao rules.', 'ปล้ำกับข้าไหม {name} ถอดเกราะก่อน กติกาม้าเฉียว'],
+    ],
+  },
+  miko: {
+    idle: [
+      ['Fortune sticks! Zhang Fei drew "great luck" again. Suspicious.', 'เซียมซีมาแล้ว! เตียวหุยได้ "โชคใหญ่" อีกแล้ว น่าสงสัย'],
+      ['Nami! Give back Lord Guan\'s beard comb. Right now!', 'นามิ! คืนหวีเคราของท่านกวนอูเดี๋ยวนี้!'],
+      ['The village is safe now. I still sweep the shrine every day.', 'หมู่บ้านปลอดภัยแล้ว แต่ข้ายังกวาดศาลเจ้าทุกวัน'],
+      ['Lord Liu Bei drew "great kindness". Of course he did.', 'ท่านเล่าปี่ได้ใบ "เมตตายิ่งใหญ่" ก็แน่ล่ะสิ'],
+      ['My glaive is long so Yellow Turbans stay far, far away.', 'ง้าวข้ายาว โจรโพกผ้าเหลืองจะได้อยู่ไกล ๆ'],
+      ['The dummy drew "bad luck". It still won. How?', 'หุ่นไม้ได้ใบ "โชคร้าย" แต่ยังชนะอีก ได้ไง!'],
+    ],
+    talk: [
+      ['Draw a fortune stick, {name}! ...Ooh, "great luck"!', 'เสี่ยงเซียมซีสิ {name}! ...โอ้ "โชคใหญ่"!'],
+      ['Eat breakfast, {name}. Heroes fight better when full.', 'กินข้าวเช้าก่อนนะ {name} วีรชนอิ่มแล้วสู้เก่งกว่า'],
+    ],
+  },
+  rosethief: {
+    idle: [
+      ['I only borrow. Borrowing is not stealing. Probably.', 'ข้าแค่ยืม ยืมไม่ใช่ขโมย... มั้งนะ'],
+      ['Zhang Fei\'s wine jar? Never seen it. Ask Xu Zhu.', 'ไหเหล้าเตียวหุย? ไม่เคยเห็น ไปถามเคาทูสิ'],
+      ['I told the Yellow Turbans the treasure was in the pond. Splash!', 'ข้าบอกโจรโพกผ้าเหลืองว่าสมบัติอยู่ในบ่อ ตูม!'],
+      ['Miko scolds me every day. I borrowed her fortune sticks too.', 'มิโกะดุข้าทุกวัน ข้าเลยยืมเซียมซีนางมาด้วย'],
+      ['Cao Cao\'s seal is so shiny. I will give it back. Someday.', 'ตราของโจโฉวาววับเชียว เดี๋ยวคืน... สักวัน'],
+      ['Peach Blossom Village taught me: run fast, smile faster.', 'หมู่บ้านดอกท้อสอนข้าว่า วิ่งให้ไว ยิ้มให้ไวกว่า'],
+    ],
+    talk: [
+      ['Check your pockets, {name}. ...Just kidding! Mostly.', 'ลองค้นกระเป๋าดูสิ {name} ...ล้อเล่น! ส่วนใหญ่นะ'],
+      ['Want something shiny, {name}? I know where Yuan Shu hides honey.', 'อยากได้ของวาว ๆ ไหม {name} ข้ารู้ว่าอ้วนสุดซ่อนน้ำผึ้งไว้ไหน'],
+    ],
+  },
+};
+
+export const VOICE_TH = {
+  'My boar eats more than my whole cave.': 'หมูป่าของข้ากินเยอะกว่าคนทั้งถ้ำ',
+  'Skyclaw sees everything. Even you cheating at dice.': 'เจ้ากรงเล็บฟ้าเห็นทุกอย่าง แม้แต่ตอนเจ้าโกงลูกเต๋า',
+  'The north has walls. The south has teeth.': 'ทางเหนือมีกำแพง ทางใต้มีเขี้ยว',
+  'Dong Tuna, cave king of the south.': 'สุนา ราชาถ้ำแห่งแดนใต้',
+  'My white elephant is bigger than your house.': 'ช้างเผือกของข้าใหญ่กว่าบ้านเจ้าอีก',
+  'Zhuge Liang had wooden beasts that breathed fire. Unfair.': 'ขงเบ้งมีสัตว์ไม้พ่นไฟได้ ไม่ยุติธรรมเลย',
+  'The mountains talk. You just have to listen.': 'ภูเขาพูดได้ เจ้าแค่ต้องฟัง',
+  'Mulu, king of the Bamboo Grove.': 'บกล๊กไต๋อ๋อง ราชาแห่งป่าไผ่',
+  'My little brother Meng Huo never listens. Seven times he was caught.': 'เบ้งเฮ็กน้องข้าไม่เคยฟังใคร โดนจับไปตั้งเจ็ดครั้ง',
+  'The springs here are poison. The herbs fix that.': 'น้ำพุแถวนี้มีพิษ สมุนไพรแก้ได้',
+  'A bamboo grove is a whole army, if you know how.': 'ป่าไผ่ทั้งป่าคือกองทัพ ถ้าเจ้ารู้วิธี',
+  'Meng Jie, hermit of the peaks.': 'เบ้งเจียด ฤๅษีแห่งยอดเขา',
+  'Jingzhou has more books than soldiers. I like it that way.': 'เกงจิ๋วมีตำรามากกว่าทหาร ข้าชอบแบบนั้น',
+  'Liu Bei is welcome here. My wife disagrees.': 'เล่าปี่มาได้เสมอ แต่เมียข้าไม่เห็นด้วย',
+  'Peace is a strategy too.': 'สันติก็เป็นกลยุทธ์อย่างหนึ่ง',
+  'Liu Jingsheng, lord of Jingzhou.': 'เล่าเปียว เจ้าเมืองเกงจิ๋ว',
+  'One beautiful girl did what no army could.': 'สาวงามคนเดียวทำได้ในสิ่งที่กองทัพทำไม่ได้',
+  'Dong Zhuo is gone. Now everything is harder.': 'ตั๋งโต๊ะไปแล้ว แต่ทุกอย่างกลับยากขึ้น',
+  'I read the stars every night. They rarely agree with me.': 'ข้าดูดาวทุกคืน แต่ดาวไม่ค่อยเห็นด้วยกับข้า',
+  'Wang Ziyuan, minister of the Han.': 'อ้องอุ้น ขุนนางแห่งราชวงศ์ฮั่น',
+  'Ye held for months. Cao Cao had to flood it.': 'เงียบกุ๋นต้านอยู่หลายเดือน จนโจโฉต้องปล่อยน้ำท่วม',
+  'Lord Yuan never listened to Tian Feng. Or to me.': 'ท่านอ้วนเสี้ยวไม่เคยฟังเดนห้อง หรือข้าเลย',
+  'A loyal man faces his lord, even in death.': 'คนภักดีย่อมหันหน้าหานายแม้ยามตาย',
+  'Shen Zhengnan. I serve the house of Yuan.': 'ซิมโพย ข้ารับใช้ตระกูลอ้วน',
+  'I have followed Xuande since Xu Province. Never once regretted it.': 'ข้าติดตามท่านเล่าปี่ตั้งแต่ชีจิ๋ว ไม่เคยเสียใจสักครั้ง',
+  'Half my battles were won with a letter.': 'ศึกครึ่งหนึ่งของข้าชนะด้วยจดหมาย',
+  'Liu Biao liked me. Everyone likes me.': 'เล่าเปียวชอบข้า ใคร ๆ ก็ชอบข้า',
+  'Sun Gongyou, envoy of Liu Bei.': 'ซุนเขียน ทูตของเล่าปี่',
+  'Deng Ai took the glory. I took the plan.': 'เตงงายได้ชื่อเสียง ข้าได้แผน',
+  'Jiang Wei and I understand each other. Mostly.': 'ข้ากับเกียงอุยเข้าใจกันดี... ส่วนใหญ่',
+  'Two pistols: one for the plan, one for the backup plan.': 'ปืนสองกระบอก กระบอกหนึ่งตามแผน อีกกระบอกแผนสำรอง',
+  'Zhong Shiji. Remember the name.': 'จงโฮย จำชื่อนี้ไว้',
+  'I was a butcher once. Now I butcher armies.': 'ข้าเคยเป็นคนขายเนื้อ ตอนนี้ข้าสับกองทัพแทน',
+  'Calling Dong Zhuo to the capital? Seemed like a good idea.': 'เรียกตั๋งโต๊ะเข้าเมืองหลวงหรือ ตอนนั้นก็ดูเข้าท่านะ',
+  'Two pistols. One for each eunuch.': 'ปืนสองกระบอก ไว้จัดการขันทีทีละคน',
+  'He Suigao, Grand General of the Han.': 'โฮจิ๋น แม่ทัพใหญ่แห่งราชวงศ์ฮั่น',
+  'Cao Cao and Yuan Shao both called me brother. Then they fought.': 'โจโฉกับอ้วนเสี้ยวเรียกข้าว่าพี่ แล้วสองคนนั้นก็รบกันเอง',
+  'A friend is worth more than a province.': 'มิตรแท้มีค่ากว่าหัวเมือง',
+  'One clean shot beats a hundred wild ones.': 'ยิงแม่นนัดเดียวดีกว่ายิงมั่วร้อยนัด',
+  'Zhang Mengzhuo of Chenliu.': 'เตียวเมา แห่งตันลิว',
+  'I gave my brothers the bigger pears. I keep the bigger gun.': 'ข้ายกสาลี่ลูกใหญ่ให้พี่ แต่ปืนกระบอกใหญ่ข้าเก็บไว้เอง',
+  'A guest at my table is never thirsty.': 'แขกที่โต๊ะข้าไม่เคยต้องคอแห้ง',
+  'Words cut deeper than swords. Bullets, deeper still.': 'คำพูดคมกว่าดาบ กระสุนคมกว่านั้นอีก',
+  'Kong Wenju of Beihai.': 'ขงหยง แห่งปักไฮ',
+  'Beihai almost fell to me.': 'ปักไฮเกือบตกเป็นของข้าแล้ว',
+  'Zhang Jiao is gone, but the turban stays on.': 'เตียวก๊กไม่อยู่แล้ว แต่ผ้าโพกยังอยู่บนหัว',
+  'A sabre and a war cry - that is all a captain needs.': 'ดาบหนึ่งเล่มกับเสียงโห่ศึก นายกองต้องการแค่นั้น',
+  'Guan Hai. Brothers, follow me!': 'กวนไฮ่! พี่น้อง ตามข้ามา!',
+  'Fifty thousand of us marched on Zhuo.': 'พวกเราห้าหมื่นคนยกไปตีเมืองโต๊ะ',
+  'Dry grass and fire arrows - my favourite.': 'หญ้าแห้งกับธนูไฟ ของโปรดข้าเลย',
+  'One arrow, one blaze.': 'ศรหนึ่งดอก ไฟหนึ่งกอง',
+  'Deng Mao. Want to see a field on fire?': 'เตงเมา อยากเห็นทุ่งลุกเป็นไฟไหม',
+  'I cured the sick with talisman water. Then they cured the Han for me.': 'ข้ารักษาคนป่วยด้วยน้ำยันต์ แล้วพวกเขาก็มา "รักษา" ราชวงศ์ฮั่นให้ข้า',
+  'Three hundred and sixty thousand believers, all in yellow.': 'สาวกสามแสนหกหมื่นคน ใส่เหลืองกันทั้งหมด',
+  'Heaven speaks in thunder. I only translate.': 'สวรรค์พูดเป็นเสียงฟ้าร้อง ข้าแค่แปลให้ฟัง',
+  'Zhang Jiao. The Blue Sky is dead - follow me to the Yellow Sky.': 'เตียวก๊ก ฟ้าสีครามสิ้นแล้ว ตามข้าไปสู่ฟ้าเหลือง',
+  'My brother talks to Heaven. I talk with my sword.': 'พี่ข้าคุยกับสวรรค์ ข้าคุยด้วยดาบ',
+  'Luck? I make my own luck.': 'โชคหรือ ข้าสร้างโชคเอง',
+  'Spin fast enough and nobody can touch you.': 'หมุนให้เร็วพอ ก็ไม่มีใครแตะเจ้าได้',
+  'Zhang Bao, General of Earth. Want to see my sword spin?': 'เตียวโป้ ขุนพลแห่งดิน อยากดูข้าหมุนดาบไหม',
+  'Jiao speaks to Heaven, Bao fights with Earth. I am the one who counts the arrows.': 'เตียวก๊กคุยกับฟ้า เตียวโป้สู้ด้วยดิน ข้าเป็นคนนับลูกธนู',
+  'Guangzong held for months.': 'กวงจงต้านทานอยู่หลายเดือน',
+  'Silence a sorcerer and he is just a man in a robe.': 'ปิดปากผู้วิเศษเสีย เขาก็แค่คนใส่เสื้อคลุม',
+  'Zhang Liang, General of Men. Point at a target.': 'เตียวเหลียง ขุนพลแห่งคน ชี้เป้ามาได้เลย',
+  'I was a Yellow Turban once. Then I met Lord Guan.': 'ข้าเคยเป็นโจรโพกผ้าเหลือง จนได้พบท่านกวนอู',
+  'Venom is patient. So am I.': 'พิษย่อมอดทน ข้าก็เช่นกัน',
+  'I outlived almost all of them.': 'ข้าอยู่นานกว่าแทบทุกคน',
+  'Liao Hua, vanguard of Shu. I have fought since the Yellow Turbans.': 'เลียวฮัว ทัพหน้าแห่งจ๊ก ข้ารบมาตั้งแต่ยุคโจรโพกผ้าเหลือง',
+  'A general without discipline is just a man with a sword.': 'แม่ทัพไร้วินัยก็แค่คนถือดาบ',
+  'The shield is for my soldiers, not for me.': 'โล่นี้มีไว้เพื่อทหารของข้า ไม่ใช่ตัวข้า',
+  'Even the little bears follow orders here.': 'ที่นี่แม้แต่หมีน้อยก็ทำตามคำสั่ง',
+  'Yu Jin of Wei. Follow orders and you will live.': 'อิกิ๋มแห่งวุย ทำตามคำสั่งแล้วเจ้าจะรอด',
+  'I used to be a river pirate. Now I am a river general.': 'ข้าเคยเป็นโจรแม่น้ำ ตอนนี้เป็นแม่ทัพแม่น้ำ',
+  'Tiger eats more than I do.': 'เจ้าเสือกินเยอะกว่าข้าอีก',
+  'Two fangs are better than one.': 'เขี้ยวสองคู่ดีกว่าคู่เดียว',
+  'Jiang Qin of Wu - and this is Tiger. Say hello, Tiger.': 'เจียวขิมแห่งง่อ และนี่คือเจ้าเสือ ทักทายสิเจ้าเสือ',
+  'A banner is a promise. I keep mine.': 'ธงคือคำสัญญา ข้ารักษาคำสัญญาเสมอ',
+  'Slow and steady. Like a tortoise.': 'ช้าแต่มั่นคง เหมือนเต่า',
+  'My moustache has seen more battles than you.': 'หนวดข้าผ่านศึกมามากกว่าเจ้าอีก',
+  'Dong Min. Stand behind the banner and you will not fall.': 'ตั๋งห้อง ยืนหลังธงนี้แล้วเจ้าจะไม่ล้ม',
+  'Guan Yu flooded Fan Castle. I still did not leave.': 'กวนอูปล่อยน้ำท่วมเมืองฮวนเสีย ข้าก็ยังไม่ถอย',
+  'Snowpaw eats a whole fish every morning.': 'เจ้าเท้าหิมะกินปลาทั้งตัวทุกเช้า',
+  'A wall does not need to be loud. Only there.': 'กำแพงไม่ต้องส่งเสียง แค่ตั้งอยู่ตรงนั้นก็พอ',
+  'Cao Ren of Wei. Nobody falls while I stand.': 'โจหยินแห่งวุย ตราบข้ายังยืน ไม่มีใครล้ม',
+  'Tusker found me in the Runan hills. Or I found him.': 'เจ้างาใหญ่เจอข้าที่เขาแห่งยีหลำ หรือข้าเจอมันก็ไม่รู้',
+  'One throw, five enemies. That is a good day.': 'ขว้างทีเดียวได้ศัตรูห้าคน วันนี้ดีจริง',
+  'The eye on my shield sees everything coming.': 'ดวงตาบนโล่ข้าเห็นทุกสิ่งที่พุ่งเข้ามา',
+  'He Yi of Runan, and this is Tusker. He bites.': 'โฮงีแห่งยีหลำ และนี่เจ้างาใหญ่ มันกัดนะ',
+  'Wei sends gifts, Wu sends envoys. I send them both home.': 'วุยส่งของขวัญ ง่อส่งทูต ข้าส่งกลับบ้านทั้งคู่',
+  'Bamboo eats a whole forest a week.': 'เจ้าไผ่กินป่าหมดหนึ่งป่าต่อสัปดาห์',
+  'A mirror shield shows every enemy his own face.': 'โล่กระจกสะท้อนหน้าศัตรูให้เห็นตัวเอง',
+  'Gongsun Yuan of Liaodong. This is Bamboo. He is not cute in battle.': 'กองซุนเยี่ยนแห่งเลียวตั๋ง นี่เจ้าไผ่ ในสนามรบมันไม่น่ารักนะ',
+  'Ember steals my food every night.': 'เจ้าถ่านแดงขโมยอาหารข้าทุกคืน',
+  'In the south we fight with elephants. Here I am the elephant.': 'ทางใต้เรารบด้วยช้าง ที่นี่ข้าเป็นช้างเอง',
+  'The spirits like loud songs. So do I.': 'ผีป่าชอบเพลงดัง ๆ ข้าก็ชอบ',
+  'Meng You, brother of Meng Huo! And this is Ember. Do not touch his tail.': 'เบ้งอิ๋ว น้องของเบ้งเฮ็ก! นี่เจ้าถ่านแดง อย่าจับหางมันนะ',
+  'My father had a big army. I have a hedgehog.': 'พ่อข้ามีกองทัพใหญ่ ข้ามีเม่น',
+  'Bristle sleeps in my helmet.': 'เจ้าหนามแหลมนอนในหมวกเกราะข้า',
+  'Hit fast, hit first, hit again.': 'ตีไว ตีก่อน ตีซ้ำ',
+  'Yuan Xi! And this is Bristle. Do not pet him.': 'อ้วนฮี! นี่เจ้าหนามแหลม อย่าลูบมันนะ',
+  'I eat for three. I guard for ten.': 'ข้ากินเท่าสามคน เฝ้าเท่าสิบคน',
+  'My lord sleeps. I do not.': 'นายข้าหลับ ข้าไม่หลับ',
+  'A gate is only a wall that needs a man.': 'ประตูก็แค่กำแพงที่ต้องมีคนยืนเฝ้า',
+  'Dian Wei. Stand behind me.': 'เตียนอุย ยืนหลังข้าไว้',
+  'I wrestled Ma Chao. My armour did not survive.': 'ข้าปล้ำกับม้าเฉียว เกราะข้าไม่รอด',
+  'Big mace, big lunch.': 'กระบองใหญ่ ข้าวเที่ยงก็ต้องใหญ่',
+  'The tiger runs first. I run after.': 'เสือวิ่งนำ ข้าวิ่งตาม',
+  'Xu Zhu. They call me the Tiger Fool. Fools hit hard.': 'เคาทู เขาเรียกข้าว่าเสือโง่ แต่คนโง่ตีแรงนะ',
+  'I polish the blade, then the tassel. The tassel matters.': 'ข้าขัดใบง้าวก่อน แล้วค่อยหวีพู่ พู่สำคัญนะ',
+  'A spear is just a sword that planned ahead.': 'ทวนก็คือดาบที่คิดการณ์ไกล',
+  'Every morning: a thousand thrusts, then breakfast.': 'ทุกเช้าแทงพันครั้ง แล้วค่อยกินข้าว',
+  'Spearman. I keep foes at arm length. A very long arm.': 'สายทวน ข้าเก็บศัตรูไว้ห่างหนึ่งช่วงแขน... แขนที่ยาวมาก',
+};

@@ -1,0 +1,4811 @@
+{
+  "version": 1,
+  "monsters": {},
+  "bosses": {},
+  "heroes": {
+    "archer": {
+      "stats": {
+        "ult": {
+          "dmg": 100
+        }
+      }
+    },
+    "liubei": {
+      "stats": {
+        "skill": {
+          "cd": 8
+        },
+        "basic": {
+          "dmg": 10
+        },
+        "ult": {
+          "aspd": 0.25,
+          "rise": 0.15,
+          "healNow": 0.02,
+          "dur": 6
+        }
+      },
+      "traitDescTh": "เพื่อนที่อยู่ในระยะ 260 px รอบ Liu Bei (รวมถึงตัวเขาเอง) เพิ่มความเร็วในการโจมตี 15%",
+      "scale": {
+        "skill": {
+          "STR": {
+            "mode": "flat",
+            "v": 1
+          }
+        }
+      },
+      "skillDescTh": "ฟันสองครั้ง แต่ละครั้งปล่อยคลื่นแสง พุ่งไกล 640 px ทะลุมอนสเตอร์ทุกตัว: ดาเมจลูกละ 30 (STR)",
+      "skillDesc": "Slashes twice; each slash launches a glowing wave that flies 640 px and pierces every monster: 30 dmg each.",
+      "basicDesc": "Fast slashes that alternate between the red and the blue sword (110°, 120 px): 10 dmg each.",
+      "basicDescTh": "ฟันรวดเร็วสลับกันระหว่างดาบแดงและดาบน้ำเงิน (110°, 120 px): ดาเมจครั้งละ 10",
+      "skillCd": 10,
+      "ultDescTh": "ปักธงจ๊กเรืองแสง (รัศมี 420) นาน 4 วิ: พันธมิตรทุกคนในวง (รวมถึงตัวอัญเชิญและวิญญาณ) ฟื้น HP ทันที 2% ของ HP สูงสุด จากนั้นฟื้นอีก 1% ของ HP สูงสุดทุก 2 วิ นาน 6 วิ และได้ความเร็วโจมตี +25% นาน 6 วิ ธงนี้นับเป็นแหล่งแสงสว่าง",
+      "ultDesc": "Raises a glowing Shu banner (r 420) for 4 s: every ally inside (summons and spirits too) heals 2% max HP at once, then 1% max HP every 2 s for 6 s, and gets +25% attack speed for 6 s. The banner counts as light."
+    },
+    "guanyu": {
+      "skillCd": 10,
+      "stats": {
+        "basic": {
+          "dmg": 12
+        },
+        "skill": {
+          "cd": 10
+        }
+      },
+      "basicDesc": "A wide glaive sweep (170°, 190 px): 12 dmg and knockback.",
+      "basicDescTh": "กวาดง้าวเป็นวงกว้าง (170°, 190 px): ดาเมจ 12 และผลักกระเด็น",
+      "scale": {
+        "skill": {
+          "STR": {
+            "mode": "flat",
+            "v": 1
+          }
+        },
+        "ult": {
+          "HP": {
+            "mode": "flat",
+            "v": 1
+          }
+        }
+      },
+      "skillDescTh": "มังกรหยกเรืองแสงพุ่งไปข้างหน้า 720 px (กว้าง 150) ทะลุมอนสเตอร์ทุกตัว: ดาเมจ 38 และผลักกระเด็น (STR)",
+      "skillDesc": "A glowing jade dragon rushes forward 720 px (width 150), piercing every monster: 38 dmg and knockback (STR).",
+      "ultDescTh": "มังกรเขียวยักษ์หมุนวนลงมาที่จุดเล็ง: ดาเมจ 110 และผลักกระเด็น (r 300) วงแหวนเรืองแสงของมันคงอยู่ 3 วิ.: ดาเมจ 12 ทุก 0.5 วิ. ต่อมอนสเตอร์ในวง (HP)",
+      "ultDesc": "A huge green dragon spirals down onto the aim point: 110 dmg and knockback (r 300). Its glowing ring stays for 3 s: 12 dmg every 0.5 s to monsters inside  (HP)."
+    },
+    "zhangfei": {
+      "skillCd": 10,
+      "stats": {
+        "skill": {
+          "cd": 10,
+          "venom": 0,
+          "venomDur": 0
+        },
+        "basic": {
+          "dmg": 13
+        }
+      },
+      "scale": {
+        "skill": {
+          "STR": {
+            "mode": "flat",
+            "v": 1
+          }
+        },
+        "ult": {
+          "AGI": {
+            "mode": "flat",
+            "v": 1
+          }
+        }
+      },
+      "skillDescTh": "ปล่อยงูอสรพิษแดงเรืองแสงเลื้อยพุ่งไปข้างหน้า 700 px ทะลุมอนสเตอร์ทุกตัว: ดาเมจ 32 ผลักกระเด็น สตัน 0.5 วิ (STR)",
+      "skillDesc": "Unleashes a glowing crimson viper that slithers 700 px forward and pierces every monster: 32 dmg, knockback, a 0.5 s stun (STR).",
+      "ultDescTh": "ดื่มจากน้ำเต้าเหล้า (ฟื้น HP 15% ของ HP สูงสุด) แล้วคลั่งนาน 7 วิ.: ดาเมจ +50% ความเร็วโจมตีและความเร็วเคลื่อนที่ +40% และฟันรอบตัวอย่างบ้าคลั่งทุก 0.4 วิ. (AGI)",
+      "ultDesc": "Drinks from his sake gourd (heals 15% max HP), then goes berserk for 7 s: +50% damage, +40% attack and move speed, and a frenzied slash around him every 0.4 s (AGI).",
+      "traitDescTh": "การโจมตีของเขาทำให้มอนสเตอร์ช้าลง 15% นาน 5 วิ.",
+      "trait": {
+        "desc": "His hits slow monsters by 15% for 5 s",
+        "slowDur": 5
+      },
+      "basicDescTh": "แทงทวนยาวที่กวาดเป็นมุม 120° (210 px): ดาเมจ 13 และผลักกระเด็น",
+      "basicDesc": "A long spear thrust that sweeps 120° (210 px): 13 dmg and knockback."
+    },
+    "zhaoyun": {
+      "skillCd": 9,
+      "skillDescTh": "พุ่งไปข้างหน้า 300 px ทิ้งรอยแสงสีขาวเจิดจ้า โจมตีมอนสเตอร์ทุกตัวที่ขวางทาง 30 ดาเมจ แล้วปิดท้ายด้วยการแทงทวนไปข้างหน้า (240 px): ดาเมจ 34 มอนสเตอร์ทุกตัวที่โดนมีโอกาส 30% ติดมึนงง 2 วิ (STR)",
+      "skillDesc": "Charges 300 px forward in a trail of blinding white light, striking every monster in the way 30 dmg, then finishes with a spear thrust ahead (240 px): 34 dmg. Every monster hit has a 30% chance to be stunned for 2 s (STR).",
+      "stats": {
+        "skill": {
+          "stun": 2,
+          "dmg": 30
+        },
+        "ult": {
+          "stun": 2
+        },
+        "basic": {
+          "dmg": 10
+        }
+      },
+      "ultDescTh": "หายวับไปในแสงสีขาวแล้วโผล่ขึ้นด้านหลังเป้าหมายที่ใกล้จุดเล็งที่สุด (ไกลสุด 620 px) อมตะระหว่างวาร์ป จากนั้นรัวทวน 5 ครั้ง (r 160, ดาเมจ 18 ต่อครั้ง) และกวาดปิดท้าย (r 200, ดาเมจ 60) มอนสเตอร์ทุกตัวที่โดนมีโอกาส 50% ติดมึนงง 2 วิ (AGI)",
+      "ultDesc": "Vanishes in white light and reappears BEHIND the target nearest the aim point (up to 620 px), invulnerable while he warps, then unleashes a 5-hit spear flurry (r 160, 18 dmg each) and a final sweep (r 200, 60 dmg). Each monster hit has a 50% chance to be stunned for 2 s (AGI).",
+      "scale": {
+        "skill": {
+          "STR": {
+            "mode": "flat",
+            "v": 1
+          }
+        },
+        "ult": {
+          "AGI": {
+            "mode": "flat",
+            "v": 1
+          }
+        }
+      },
+      "basicDescTh": "แทงทวนยาวอย่างรวดเร็ว (70°, 205 px): ดาเมจ 10 และผลักกระเด็น",
+      "basicDesc": "A quick, long spear thrust (70°, 205 px): 10 dmg and knockback."
+    },
+    "machao": {
+      "skillCd": 9,
+      "stats": {
+        "basic": {
+          "dmg": 10
+        },
+        "skill": {
+          "dmg": 15,
+          "cd": 9
+        }
+      },
+      "basicDescTh": "แทงทวนอย่างหนักหน่วง (90°, 210 px): ดาเมจ 10 และผลักกระเด็น ขณะขี่ม้าจะกลายเป็นการกวาดกว้าง (220°, 250 px, ดาเมจ +25%)",
+      "basicDesc": "A heavy spear thrust (90°, 210 px): 10 dmg and knockback. While mounted it becomes a wide sweep (220°, 250 px, +25% dmg).",
+      "skillDescTh": "ปล่อยฝูงอาชาวิญญาณเรืองแสงสีรุ้ง 6 ตัว ควบทะยานไปข้างหน้า 700 px ในแนวกว้าง 120 px ทะลุมอนสเตอร์ทุกตัวในแนว: ม้าแต่ละตัวชนมอนสเตอร์แต่ละตัวครั้งเดียว ดาเมจ 15 พร้อมผลักไปตามแนวเล็กน้อย (SPD)",
+      "scale": {
+        "skill": {
+          "SPD": {
+            "mode": "flat",
+            "v": 1
+          }
+        }
+      },
+      "skillDesc": "Releases a herd of 6 glowing rainbow spirit horses that gallop 700 px forward in a 120 px lane and pierce every monster in it: each horse hits each monster once for 15 dmg with a small push along the lane (SPD).",
+      "ultDescTh": "ขี่ม้าศึกสีทองแผงคอสิงห์ 6 วิ.: ความเร็วเคลื่อนที่ +50% ไม่ติดสถานะช้า เหยียบมอนสเตอร์ทุกตัวที่ควบผ่าน (ดาเมจ 16 ผลักกระเด็น แต่ละตัวโดนได้ทุก 0.5 วิ.) และการโจมตีกลายเป็นการกวาดกว้าง เมื่อจบการขี่ ม้าจะยกขาหน้าแล้วคำราม (r 260): ดาเมจ 70 มอนสเตอร์หวาดกลัว 2 วิ. (หนีและโจมตีไม่ได้ บอสแค่เซ 0.5 วิ.) และทำดาเมจลดลง 20% นาน 5 วิ",
+      "ultDesc": "Rides a golden lion-maned war horse for 6 s: +50% move speed, immune to slows, tramples every monster he runs through (16 dmg, knockback, each foe once per 0.5 s) and his attacks become wide sweeps. When the ride ends the horse rears and ROARS (r 260): 70 dmg, monsters are terrified for 2 s (flee, cannot attack; bosses only stagger 0.5 s) and deal 20% less damage for 5 s.",
+      "traitDescTh": "ดาเมจ +5% ต่อมอนสเตอร์แต่ละตัวที่เขาโจมตีโดนในช่วง 5 วิ. ล่าสุด (สูงสุด +20%)",
+      "trait": {
+        "desc": "+5% damage for every different monster he hit in the last 5 s (max +20%)",
+        "per": 0.05,
+        "keep": 5
+      }
+    },
+    "huangzhong": {
+      "skillCd": 10,
+      "stats": {
+        "basic": {
+          "dmg": 9
+        },
+        "skill": {
+          "cd": 9
+        },
+        "ult": {
+          "dmg": 12
+        }
+      },
+      "basicDescTh": "ยิงธนูทรงพลังหนึ่งดอกพร้อมแสงทองพุ่งตาม (920 px): ดาเมจ 9 และกระแทกถอยเล็กน้อย",
+      "basicDesc": "A strong single arrow shot with a golden streak (920 px): 9 dmg and a small knockback.",
+      "ultDescTh": "วงเป้าเรืองแสง (r 240) เปิดขึ้นที่จุดเล็ง (ไกลสุด 760 px) แล้วศรทองเรืองแสง 40 ดอกโปรยลงมาในวงภายใน 1.8 วิ. แต่ละดอกสร้างดาเมจ 12 ใส่ศัตรูในรัศมี 70 px จากจุดที่ตก ศัตรูนอกวงจะไม่โดนเลย (DEX)",
+      "ultDesc": "A glowing target circle (r 240) opens at the aim point (up to 760 px away), then 40 glowing golden arrows rain into it over 1.2 s. Each arrow strikes the foes within 70 px of where it lands for 18 dmg; foes outside the circle are never hit (DEX).",
+      "scale": {
+        "ult": {
+          "DEX": {
+            "mode": "flat",
+            "v": 1
+          }
+        },
+        "skill": {
+          "DEX": {
+            "mode": "flat",
+            "v": 1
+          }
+        }
+      },
+      "skillDescTh": "ปล่อยศรทองเรืองแสงขนาดใหญ่ที่ล็อกเป้าศัตรูที่ใกล้จุดเล็งที่สุด (ไกลสุด 900 px) และเลี้ยวโค้งตามไปจนกว่าจะโดน: ดาเมจ 60 ใส่เป้าหมายเดียวเท่านั้น (ทะลุผ่านตัวอื่นทั้งหมด) และทำให้ช้าลง 35% เป็นเวลา 1.5 วิ (DEX)",
+      "skillDesc": "Looses a large glowing golden arrow that LOCKS ONTO the foe nearest the aim point (up to 900 px) and curves after it until it hits: 60 dmg to that ONE target only (it flies through everything else) and slows it by 35% for 1.5 s (DEX)."
+    },
+    "zhugeliang": {
+      "skillCd": 10,
+      "stats": {
+        "basic": {
+          "dmg": 7
+        },
+        "skill": {
+          "dmg": 20,
+          "cd": 10
+        }
+      },
+      "basicDescTh": "โบกพัดขนนกกระเรียนส่งใบมีดลมสีหยก (800 px) ทะลุมอนสเตอร์ได้ 1 ตัว: ดาเมจ 7",
+      "basicDesc": "A sweep of the crane-feather fan sends a jade wind blade (800 px) that pierces one monster: 7 dmg.",
+      "skillDescTh": "อัญเชิญฝูงมังกรขาวเรืองแสง 5 ตัว ทะยานขึ้นฟ้าแล้วพุ่งดิ่งลงพร้อมกันใส่มอนสเตอร์รอบจุดเล็ง (r 260, ไกลสุด 620 px) แต่ละตัวโจมตีศัตรูคนละตัว: ดาเมจ 20 (INT)",
+      "scale": {
+        "skill": {
+          "INT": {
+            "mode": "flat",
+            "v": 1
+          }
+        }
+      },
+      "skillDesc": "Summons a flock of 5 glowing white dragons that soar up and dive together onto the monsters around the aim point (r 260, up to 620 px away), each striking a different foe: 20 dmg (INT).",
+      "ultDescTh": "เรียกพายุกระหน่ำปกคลุมทั้งห้องนาน 20 วิ ทุก 2 วิ สายฟ้าจะฟาดมอนสเตอร์ทุกตัว สร้างดาเมจ INT/2 แบบทะลุทุกอย่าง ระหว่างที่พายุยังอยู่ มอนสเตอร์ทั้งหมดจะช้าลง 25% และตาพร่ามัว: ทุกการโจมตีของพวกมันมีโอกาส 25% ที่จะพลาด ร่ายซ้ำเพื่อรีเฟรชพายุ",
+      "ultDesc": "Calls a violent storm over the whole room for 20 s. Every 2 s lightning strikes EVERY monster for INT/2 damage that pierces everything. While the storm lasts all monsters are slowed by 25% and blinded: each of their attacks has a 25% chance to miss. Casting again refreshes the storm."
+    },
+    "pangtong": {
+      "skillCd": 10,
+      "stats": {
+        "basic": {
+          "dmg": 8
+        },
+        "skill": {
+          "cd": 10,
+          "root": 3,
+          "dmg": 50
+        }
+      },
+      "basicDescTh": "ไม้เท้าหงส์พ่นลูกไฟเรืองแสง (760 px): ดาเมจ 8 และแตกกระจายเมื่อโดนเป้า ดาเมจกระเซ็น 50% ในรัศมี 70 px",
+      "basicDesc": "The phoenix staff spits a glowing ember orb (760 px): 8 dmg, and it bursts on impact for 50% splash in 70 px.",
+      "scale": {
+        "skill": {
+          "INT": {
+            "mode": "flat",
+            "v": 1
+          }
+        }
+      },
+      "skillDescTh": "วงอักขระเรืองแสงเปิดขึ้นที่จุดเล็ง (r 220, ไกลสุด 640 px) โซ่แสงพุ่งออกมารัดมอนสเตอร์ทุกตัวในวง: ดาเมจ 50 และตรึงอยู่กับที่ 3 วิ. (เดินไม่ได้ บอสโดนสั้นลง) โซ่ยังคงล่ามศัตรูที่ถูกตรึงทุกตัวไว้กับวง (INT)",
+      "skillDesc": "A glowing rune circle opens at the aim point (r 220, up to 640 px away) and luminous chains shoot out of it and wrap EVERY monster inside: 26 dmg and ROOTED for 3 s (cannot move; bosses shorter). The chains stay, linking every rooted foe to the circle (INT).",
+      "ultDescTh": "เปลี่ยนท้องฟ้าเป็นพายุถ่านไฟนาน 20 วิ: ถ่านไฟลุกโชนและเถ้าถ่านโปรยลงทั่วทั้งห้อง ทุก 2 วิ ถ่านไฟจะเผามอนสเตอร์ทุกตัว สร้างดาเมจ INT/2 ที่ทะลุทุกอย่าง ท้องฟ้ามีพายุได้เพียงหนึ่งเดียว: พายุนี้จะยุติลมตะวันออกของ Zhuge Liang (และลมของเขาก็ยุติพายุนี้) ร่ายซ้ำเพื่อรีเฟรชระยะเวลา",
+      "ultDesc": "Turns the sky into an EMBER STORM for 20 s: glowing embers and ash rain over the whole room. Every 2 s the embers burn EVERY monster for INT/2 damage that pierces everything. Only one storm can rule the sky: it ends Zhuge Liang's east wind (and his wind ends it). Casting again refreshes it."
+    },
+    "jiangwei": {
+      "skillCd": 12,
+      "skillDescTh": "เป็นเวลา 15 วิ: พลังโจมตี +25% และโยนระเบิดได้ไกลขึ้นสองเท่า (840 px)",
+      "skillDesc": "For 15 s: +25% attack and the bomb toss reaches twice as far (840 px).",
+      "stats": {
+        "skill": {
+          "dur": 15,
+          "atk": 0.25
+        }
+      },
+      "scale": {
+        "ult": {
+          "STR": {
+            "mode": "flat",
+            "v": 1
+          }
+        }
+      },
+      "ultDescTh": "โยนระเบิดสายรุ้งเรืองแสงลูกยักษ์ใส่กลุ่มศัตรู: ศัตรูทุกตัวในระยะ 200 px รับ 60 ดาเมจ และติดสตันทั้งหมด 2 วิ (STR)",
+      "ultDesc": "Lob one huge glowing rainbow bomb at the foe group: 60 dmg to every foe within 200 px and they are all stunned for 2 s (STR).",
+      "traitDescTh": "ระเบิดที่โดนเป้าจะระเบิดใส่ศัตรูที่อยู่ข้าง ๆ ด้วย (ดาเมจ 80% ในระยะ 90 px)",
+      "trait": {
+        "desc": "A bomb that hits also blows up on the foes next to it (80% damage within 90 px).",
+        "splash": 0.8
+      }
+    },
+    "weiyan": {
+      "stats": {
+        "basic": {
+          "dmg": 5
+        },
+        "skill": {
+          "cd": 15
+        }
+      },
+      "basicDesc": "Two fast dagger stabs in front (100°, 110 px): 2 x 5 dmg.",
+      "basicDescTh": "แทงมีดเร็วสองครั้งไปข้างหน้า (100°, 110 px): ดาเมจ 2 x 5"
+    },
+    "caocao": {
+      "stats": {
+        "basic": {
+          "dmg": 9
+        },
+        "skill": {
+          "dmg": 50
+        }
+      },
+      "basicDescTh": "ฟันดาบสลับไปข้างหน้า (120°, 120 px): ดาเมจ 9",
+      "basicDesc": "Alternating sword slashes in front (120°, 120 px): 9 dmg.",
+      "skillDescTh": "คลื่นน้ำพุ่งไปข้างหน้า 420 px: ศัตรูทุกตัวที่โดนรับ 50 ดาเมจ และเปียก (INT)",
+      "skillDesc": "A wave of water rushes forward 420 px: 50 dmg to every foe it touches and they are WET (INT).",
+      "scale": {
+        "skill": {
+          "INT": {
+            "mode": "flat",
+            "v": 1
+          }
+        }
+      }
+    },
+    "cap_xuzhu6": {
+      "stats": {
+        "basic": {
+          "dmg": 12
+        },
+        "skill": {
+          "dur": 6,
+          "dmg": 30
+        },
+        "ult": {
+          "dmg": 80
+        }
+      },
+      "basicDesc": "Heavy mace swings in front (120°, 125 px): 12 dmg.",
+      "basicDescTh": "เหวี่ยงตะบองหนักไปด้านหน้า (120°, 125 px): 12ดาเมจ",
+      "skillDescTh": "หมุนตะบองสีฟ้าเรืองแสงนาน 6 วิ: โจมตี 30 ดาเมจ ศัตรูทุกตัวในระยะ 200 px ทุก 0.4 วิ รอบสุดท้ายแรงกว่าและกระแทกศัตรูกระเด็นถอยหลัง (STR)",
+      "scale": {
+        "skill": {
+          "STR": {
+            "mode": "flat",
+            "v": 1
+          }
+        },
+        "ult": {
+          "HP": {
+            "mode": "flat",
+            "v": 1
+          }
+        }
+      },
+      "skillDesc": "Spins his glowing blue mace for 6 s: hits 30 dmg every foe within 200 px every 0.4 s; the last spin hits harder and knocks them back (STR).",
+      "ultDescTh": "พยัคฆ์วิญญาณสีฟ้าวิ่งนำไปตามแนวเส้นตรง 80 ดาเมจ 700 px และเขาพุ่งตามไป: ศัตรูทุกตัวในแนวได้รับดาเมจหนักและติดสตัน 3 วิ (HP)",
+      "ultDesc": "A blue spirit tiger runs ahead down a 80 dmg 700 px line and he charges after it: every foe in the line takes heavy damage and is STUNNED for 3 s (HP)."
+    },
+    "xiahouyuan": {
+      "skillCd": 10,
+      "stats": {
+        "basic": {
+          "dmg": 9
+        }
+      },
+      "basicDescTh": "ยิงธนูเร็วหนึ่งดอก (880 px): 9 ดาเมจ",
+      "basicDesc": "A quick single arrow (880 px): 9 dmg.",
+      "scale": {
+        "skill": {
+          "DEX": {
+            "mode": "flat",
+            "v": 1
+          }
+        },
+        "ult": {
+          "DEX": {
+            "mode": "flat",
+            "v": 1
+          }
+        }
+      },
+      "skillDescTh": "ยิงธนูพิษสีเขียวเรืองแสง 3 ดอกติดกันใส่ศัตรูที่ใกล้จุดเล็งที่สุด (ไกลสุด 900 px): ทุกดอกสร้างดาเมจและเพิ่มพิษ 1 ระดับ ถ้าโดนศัตรูตัวเดียวกันครบ 3 ดอก จะติดพิษเพิ่มอีก 1 ระดับ (DEX)",
+      "skillDesc": "Shoots 3 glowing green poison arrows in a row at the foe nearest the aim point (up to 900 px): every arrow deals damage and adds 1 POISON level; if all 3 hit the same foe it gets 1 more poison level (DEX).",
+      "ultDescTh": "วงสีเขียวเรืองแสง (รัศมี 240) เปิดขึ้นที่จุดเล็ง (ไกลสุด 760 px) แล้วธนูพิษ 36 ดอกโปรยลงมาภายใน 1.8 วิ: แต่ละดอกโดนศัตรูในระยะ 70 px รอบจุดตกและเพิ่มพิษ 1 ระดับ (DEX)",
+      "ultDesc": "A glowing green circle (r 240) opens at the aim point (up to 760 px away) and 36 poison arrows rain into it over 1.8 s: each arrow hits the foes within 70 px of where it lands and adds 1 POISON level (DEX)."
+    },
+    "xuhuang": {
+      "stats": {
+        "basic": {
+          "dmg": 12
+        },
+        "skill": {
+          "dmg": 60,
+          "cd": 10
+        },
+        "ult": {
+          "dmg": 30
+        }
+      },
+      "basicDescTh": "เหวี่ยงขวานใหญ่อย่างหนักหน่วงไปด้านหน้า (130°, 135 px): 12 ดาเมจ",
+      "basicDesc": "Heavy great-axe swings in front (130°, 135 px): 12 dmg.",
+      "skillDescTh": "ขว้างขวานใหญ่เรืองแสงหมุนพุ่งไปข้างหน้า 60 ดาเมจ (520 px) แล้วบินกลับมาหาเขา: ศัตรูทุกตัวที่ขวานผ่านโดนทั้งขาไปและขากลับ มีโอกาส 40% ติดเลือดไหล (STR)",
+      "skillDesc": "Hurls his glowing great axe forward spinning 60 dmg (520 px) and it flies back to him: every foe it passes is hit on the way out and on the way back, with a 40% chance to BLEED (STR).",
+      "scale": {
+        "skill": {
+          "STR": {
+            "mode": "flat",
+            "v": 1
+          }
+        },
+        "ult": {
+          "STR": {
+            "mode": "flat",
+            "v": 1
+          }
+        }
+      },
+      "ultDescTh": "เป็นเวลา 12 วิ ขวานเรืองแสงหมุนวนรอบตัวเขา 30 ดาเมจ (รัศมี 170): ทุก 0.5 วิ ศัตรูทุกตัวในวงโดนดาเมจ มีโอกาส 20% ติดเลือดไหล เขาเดินและต่อสู้ได้ขณะขวานหมุนอยู่ (STR)",
+      "ultDesc": "For 12 s glowing axes whirl round him 30 dmg (r 170): every 0.5 s every foe in the ring takes damage with a 20% chance to BLEED. He can walk and fight while it spins (STR)."
+    },
+    "zhangliao": {
+      "skillCd": 10,
+      "stats": {
+        "basic": {
+          "dmg": 12
+        },
+        "skill": {
+          "cd": 10
+        }
+      },
+      "basicDescTh": "กวาดง้าวเป็นวงกว้าง (170°, 190 px): ดาเมจ 12 และผลักกระเด็น",
+      "basicDesc": "A wide glaive sweep (170°, 190 px): 12 dmg and knockback.",
+      "scale": {
+        "skill": {
+          "STR": {
+            "mode": "flat",
+            "v": 1
+          }
+        },
+        "ult": {
+          "STR": {
+            "mode": "flat",
+            "v": 1
+          }
+        }
+      },
+      "skillDescTh": "มังกรดำเรืองแสงพลังสีม่วงพุ่งไปข้างหน้า 760 px (กว้าง 150) ทะลวงศัตรูทุกตัว: ดาเมจหนักและกระเด็นถอยหลัง (STR)",
+      "skillDesc": "A glowing black dragon of violet energy rushes forward 760 px (width 150), piercing every foe: heavy damage and knockback (STR).",
+      "ultDescTh": "หมุนง้าวมังกรดำรอบตัว 4 รอบ 30 ดาเมจ (รัศมี 230): ทุกรอบโจมตีศัตรูรอบตัวทุกตัว รอบสุดท้ายแรงกว่าและทำให้กระเด็นถอยหลัง (STR)",
+      "ultDesc": "He spins his black dragon glaive 4 times round himself 30 dmg (r 230): every spin hits every foe around him, the last spin hits harder and knocks them back (STR)."
+    },
+    "caoren": {
+      "stats": {
+        "basic": {
+          "dmg": 8
+        },
+        "skill": {
+          "dur": 10,
+          "cd": 16
+        }
+      },
+      "basicDescTh": "ฟันดาบไปข้างหน้า (110°, 115 px): 8 ดาเมจ",
+      "basicDesc": "A sword slash in front (110°, 115 px): 8 dmg.",
+      "skillDescTh": "เป็นเวลา 10 วิ เพื่อนร่วมทีมทุกคนในระยะ 380 px (รวมตัวเขา) รับดาเมจเวทลดลง 50% และฟื้นฟู 1% ของ HP สูงสุดทุก 2 วิ",
+      "skillDesc": "For 10 s every ally within 380 px (him included) takes 50% less magic damage and heals 1% of max HP every 2 s."
+    },
+    "xiahoudun": {
+      "stats": {
+        "basic": {
+          "dmg": 12
+        }
+      },
+      "basicDescTh": "ฟันดาบดำอย่างหนักหน่วงไปด้านหน้า (120°, 125 px): 12 ดาเมจ",
+      "basicDesc": "Heavy black-sword slashes in front (120°, 125 px): 12 dmg.",
+      "skillDescTh": "กระโจนเข้าหาศัตรูที่ใกล้จุดเล็งที่สุด 90 ดาเมจ (ไกลสุด 480 px) แล้วผ่าด้วยดาบดำ พร้อมสายฟ้าสีดำฟาดลงใส่: ดาเมจหนักมากต่อศัตรูตัวนั้นเพียงตัวเดียว (STR)",
+      "skillDesc": "Leaps at the foe nearest the aim point 90 dmg (up to 480 px) and cleaves it with his black sword while black lightning crashes down on it: very heavy damage to that ONE foe (STR).",
+      "scale": {
+        "skill": {
+          "STR": {
+            "mode": "flat",
+            "v": 1
+          }
+        }
+      }
+    },
+    "guojia": {
+      "stats": {
+        "basic": {
+          "dmg": 7
+        },
+        "skill": {
+          "dmg": 30,
+          "cd": 14
+        },
+        "ult": {
+          "dur": 20
+        }
+      },
+      "basicDescTh": "ยิงลูกเวทเล็ก ๆ จากพัด (760 px): 7 ดาเมจเวท",
+      "basicDesc": "A small bolt of magic from his fan (760 px): 7 magic dmg.",
+      "skillDescTh": "ก้อนหิมะกลิ้งไปข้างหน้า 30 ดาเมจ 600 px ขยายจากเล็กจนใหญ่มหึมา (ชนกระเด็นศัตรูทุกตัวที่ขวางทาง) แล้วระเบิด (รัศมี 200): ศัตรูทุกตัวในบริเวณรับดาเมจเวทหนัก และมีโอกาส 50% ถูกแช่แข็ง 2 วิ (INT)",
+      "skillDesc": "A snowball rolls forward 30 dmg 600 px, growing from small to huge (it bowls over every foe in its way), then EXPLODES (r 200): every foe there takes heavy magic damage and has a 50% chance to be FROZEN for 2 s (INT).",
+      "ultDescTh": "เรียกหิมะตกหนักทั่วทั้งห้องนาน 20 วิ (คล้ายลมบูรพา) ทุก 1.5 วิ ศัตรูทุกตัวรับดาเมจ INT/2 แบบทะลุทุกอย่าง ช้าลง 30% และมีโอกาส 20% ถูกแช่แข็ง 1.5 วิ ร่ายซ้ำเพื่อรีเฟรชฤดูหนาว",
+      "ultDesc": "Calls heavy snow over the whole room for 15 s (like the East Wind). Every 1.5 s every foe takes INT/2 damage that pierces everything, is SLOWED by 30% and has a 20% chance to be FROZEN for 1.5 s. Casting again refreshes the winter.",
+      "scale": {
+        "skill": {
+          "INT": {
+            "mode": "flat",
+            "v": 1
+          }
+        }
+      }
+    },
+    "simayi": {
+      "stats": {
+        "basic": {
+          "dmg": 7
+        },
+        "skill": {
+          "dmg": 25,
+          "cd": 12
+        },
+        "ult": {
+          "dur": 12
+        }
+      },
+      "basicDescTh": "ลูกเวทเล็ก ๆ จากไม้เท้าหมาป่า (760 px): 7 ดาเมจเวท",
+      "basicDesc": "A small bolt of magic from his wolf staff (760 px): 7magic dmg.",
+      "skillDescTh": "จิ้งจอกวิญญาณเรืองแสงหลากสีห้าตัวกระโจนออกจากไม้เท้าและกัดศัตรูรอบตัว (สูงสุด 5 ตัว ในระยะ 650 px): ตัวละ 25 ดาเมจเวท และมีโอกาส 30% ทำให้ศัตรูติดใบ้ 3 วิ (INT)",
+      "skillDesc": "Five glowing spirit foxes in many colours leap out of his staff and bite the foes around him (up to 5, within 650 px): 25 magic damage each, and a 30% chance to SILENCE the foe for 3 s (INT).",
+      "ultDesc": "He and every ally within 650 px get +25% DEF and M.DEF and +25% MAGIC damage for 12 s.",
+      "ultDescTh": "ตัวเขาและพันธมิตรทุกคนในระยะ 650 px ได้รับ DEF และ M.DEF +25% และดาเมจเวท +25% นาน 12 วิ",
+      "scale": {
+        "skill": {
+          "INT": {
+            "mode": "flat",
+            "v": 1
+          }
+        }
+      }
+    },
+    "sunquan": {
+      "skillCd": 9,
+      "stats": {
+        "basic": {
+          "dmg": 9
+        },
+        "skill": {
+          "dmg": 60,
+          "cd": 12
+        }
+      },
+      "basicDescTh": "ฟันดาบไปด้านหน้า (120°, 125 px): 9 ดาเมจ",
+      "basicDesc": "Sword slashes in front (120°, 125 px): 9 dmg.",
+      "skillDescTh": "วิญญาณพยัคฆ์เรืองแสงพุ่งออกจากดาบไปข้างหน้า 720 px (กว้าง 150) ทะลวงศัตรูทุกตัวที่ขวางทาง: 60 ดาเมจและกระเด็นถอยหลัง (STR)",
+      "skillDesc": "A glowing spirit tiger charges out of his sword 720 px forward (width 150), piercing every foe on the way: 60 dmg and knockback (STR).",
+      "scale": {
+        "skill": {
+          "STR": {
+            "mode": "flat",
+            "v": 1
+          }
+        }
+      }
+    },
+    "ganning": {
+      "skillCd": 9,
+      "stats": {
+        "ult": {
+          "dmg": 40
+        },
+        "skill": {
+          "cd": 10
+        }
+      },
+      "scale": {
+        "ult": {
+          "DEX": {
+            "mode": "flat",
+            "v": 1
+          }
+        }
+      },
+      "ultDescTh": "ขว้างระเบิดเพลิงเรืองแสง 3-5 ลูกต่อเนื่องไปยังจุดสุ่มรอบจุดเล็ง: แต่ละแรงระเบิด (รัศมี 130) โดนศัตรูทุกตัวในวง และติดเผาไหม้ระดับ 5 (DEX)",
+      "ultDesc": "Hurls 3-5 glowing fire bombs one after another at random spots around the aim point: each blast (r 130) hits every foe inside and sets them on fire at BURN level 5 (DEX)."
+    },
+    "zhoutai": {
+      "skillCd": 14,
+      "stats": {
+        "basic": {
+          "dmg": 12
+        }
+      },
+      "basicDescTh": "ฟันดาบยาวไปข้างหน้า (120°, 135 px): 12 ดาเมจ",
+      "basicDesc": "Long sword slashes in front (120°, 135 px): 12 dmg.",
+      "ultDescTh": "หายตัวไป 10 วิ: ดาเมจกายภาพ +15% ความเร็วเคลื่อนที่ +15% และความเร็วโจมตี +15%",
+      "ultDesc": "Vanishes for 10 s: +15% physical damage, +15% move speed and +15% attack speed."
+    },
+    "taishici": {
+      "stats": {
+        "basic": {
+          "dmg": 6
+        }
+      },
+      "basicDescTh": "ฟาดกระบองไปด้านหน้า (120°, 120 px): 6 ดาเมจ สองครั้ง (กระบองละหนึ่งครั้ง)",
+      "basicDesc": "Baton blows in front (120°, 120 px): 6 dmg, twice (one from each baton).",
+      "scale": {
+        "ult": {
+          "AGI": {
+            "mode": "flat",
+            "v": 1
+          }
+        }
+      },
+      "ultDescTh": "กระโจนเข้าใส่ศัตรูที่ใกล้จุดเล็งที่สุดและฟาดด้วยกระบองเรืองแสงสีแดงและน้ำเงิน กระโจนซ้ำแล้วซ้ำเล่า 3 ถึง 8 ครั้ง (AGI)",
+      "ultDesc": "Leaps onto the foe nearest the aim point and smashes it with glowing red and blue baton blows, leaping again and again - 3 to 8 times (AGI)."
+    },
+    "sunce": {
+      "skillCd": 12,
+      "stats": {
+        "basic": {
+          "dmg": 11
+        },
+        "skill": {
+          "cd": 16
+        }
+      },
+      "basicDescTh": "ยิงธนูเร็วหนึ่งดอก (880 px): 11 ดาเมจ",
+      "basicDesc": "A quick single arrow (880 px): 11 dmg.",
+      "ultDescTh": "ง้างคันธนูใหญ่ชาร์จพลัง 3 วิ แล้วยิงวิญญาณเสือเรืองแสงพุ่งไปข้างหน้า 120 ดาเมจ 1100 px (กว้าง 160) ทะลุศัตรูทุกตัวในแนว: ดาเมจมหาศาล และกระเด็นออกไป (DEX)",
+      "ultDesc": "Charges his great bow for 3 s, then fires a glowing spirit tiger that rockets 120 dmg 1100 px forward (width 160) through every foe on the line: huge damage, and they are blasted away (DEX).",
+      "scale": {
+        "ult": {
+          "DEX": {
+            "mode": "flat",
+            "v": 1
+          }
+        }
+      }
+    },
+    "lumeng": {
+      "skillCd": 10,
+      "ultDescTh": "ขว้างระเบิดน้ำแข็งเรืองแสง 3-5 ลูกต่อเนื่องกันลงจุดสุ่มรอบจุดเล็ง 30 ดาเมจ: แต่ละแรงระเบิด (รัศมี 130) โจมตีศัตรูทุกตัวข้างใน และมีโอกาส 50% แช่แข็งแต่ละตัว 2 วิ (DEX)",
+      "ultDesc": "Hurls 3-5 glowing ice bombs one after another at random spots around the aim point 30 dmg: each blast (r 130) hits every foe inside, with a 50% chance to FREEZE each one for 2 s (DEX).",
+      "stats": {
+        "skill": {
+          "cd": 11
+        }
+      },
+      "scale": {
+        "ult": {
+          "DEX": {
+            "mode": "flat",
+            "v": 1
+          }
+        }
+      }
+    },
+    "sunjian": {
+      "ultDescTh": "หมุนตัวด้วยพลังมหาศาล ดาบโค้งเรืองแสงฟันรอบตัว 6 ครั้ง 30 ดาเมจ(รัศมี 200) รอบสุดท้ายแรงเป็นสองเท่าและซัดศัตรูกระเด็น (STR)",
+      "ultDesc": "Spins with tremendous force, his glowing sabre cutting all around him 6 times 30 dmg(r 200); the last spin hits twice as hard and blasts foes away (STR).",
+      "stats": {
+        "basic": {
+          "dmg": 11
+        }
+      },
+      "basicDescTh": "ฟันดาบโค้งหนักหน่วงไปข้างหน้า (120°, 125 px): 11 ดาเมจ",
+      "basicDesc": "Heavy sabre slashes in front (120°, 125 px): 11 dmg.",
+      "scale": {
+        "ult": {
+          "STR": {
+            "mode": "flat",
+            "v": 1
+          }
+        }
+      }
+    },
+    "lingtong": {
+      "skillCd": 14,
+      "stats": {
+        "basic": {
+          "dmg": 6
+        }
+      },
+      "ultDescTh": "หายตัว 10 วิ: ดาเมจกายภาพ +20% และความเร็วโจมตี +20%",
+      "ultDesc": "Vanishes for 10 s: +20% physical damage and +20% attack speed."
+    },
+    "zhouyu": {
+      "skillCd": 10,
+      "stats": {
+        "basic": {
+          "dmg": 8
+        },
+        "skill": {
+          "dmg": 50,
+          "cd": 12
+        }
+      },
+      "basicDescTh": "ลูกไฟเล็ก ๆ จากพัดของเขา (760 px): 8 ดาเมจเวท",
+      "basicDesc": "A small bolt of fire from his fan (760 px): 8 magic dmg.",
+      "skillDescTh": "เรือรบลุกเป็นไฟพุ่งไปข้างหน้า 50 ดาเมจ 720 px (กว้าง 170) ชนศัตรูทุกตัวที่ขวางทาง: ดาเมจเวท กระเด็นถอยหลัง และมีโอกาส 50% ติดไฟ (INT)",
+      "skillDesc": "A blazing war junk charges 50 dmg 720 px forward (width 170), ramming every foe on the way: magic damage, knockback and a 50% chance to set it on fire (INT).",
+      "ultDescTh": "ทำให้ท้องฟ้ากลายเป็นทะเลเพลิงนาน 15 วิ: กำแพงไฟสั่นไหวไปตามพื้น ทุก 2 วิ ศัตรูทุกตัวรับดาเมจ INT/2 แบบทะลุทุกอย่างและมีโอกาส 30% ติดไฟ (เผาไหม้) มีพายุเพลิงได้ทีละหนึ่งลูก",
+      "ultDesc": "Turns the sky to fire for 15 s: a wall of flames shakes along the ground. Every 2 s EVERY foe takes INT/2 damage that pierces everything, with a 30% chance to catch fire (BURN). One storm at a time.",
+      "scale": {
+        "skill": {
+          "INT": {
+            "mode": "flat",
+            "v": 1
+          }
+        }
+      }
+    },
+    "luxun": {
+      "skillCd": 9,
+      "stats": {
+        "basic": {
+          "dmg": 8
+        },
+        "skill": {
+          "dmg": 40,
+          "cd": 9
+        },
+        "ult": {
+          "dmg": 25
+        }
+      },
+      "basicDescTh": "ยิงธนูเร็วหนึ่งดอก (880 px): 8 ดาเมจ",
+      "basicDesc": "A quick single arrow (880 px): 8 dmg.",
+      "skillDescTh": "ยิงศรสายฟ้าใส่ศัตรูที่ใกล้จุดเล็งที่สุด 40 ดาเมจ (ไกลสุด 800 px): ช็อตศัตรูตัวนั้น แล้วสายฟ้าสีฟ้ากระโดดไปยังศัตรูใกล้เคียงอีก 3 ตัว (220 px) แต่ละครั้งที่กระโดดจะอ่อนลงเล็กน้อย (INT)",
+      "skillDesc": "Fires a lightning arrow at the foe nearest the aim 40 dmg (up to 800 px): it shocks it, then the blue lightning jumps to 3 more foes nearby (220 px), each jump a little weaker (INT).",
+      "scale": {
+        "skill": {
+          "INT": {
+            "mode": "flat",
+            "v": 1
+          }
+        },
+        "ult": {
+          "INT": {
+            "mode": "flat",
+            "v": 1
+          }
+        }
+      },
+      "ultDescTh": "ยิงศรสายฟ้า 5 ดอกเป็นรูปพัด ติดกัน 3 รอบ: ศรทุกดอกโดนศัตรูตัวแรกที่ขวางทางและทำให้ติดชา ระดับ 1 (INT)",
+      "ultDesc": "Fires 5 lightning arrows in a fan, 3 times in a row: every arrow hits the first foe in its way and PARALYSES it level 1 (INT)."
+    },
+    "lubu2": {
+      "skillCd": 10,
+      "stats": {
+        "basic": {
+          "dmg": 15
+        },
+        "skill": {
+          "stun": 2,
+          "cd": 12
+        },
+        "ult": {
+          "dur": 12
+        }
+      },
+      "basicDescTh": "กวาดง้าวจันทร์เสี้ยวไปข้างหน้า (140°, 215 px): ดาเมจ 15 และกระแทกถอย ระหว่างขี่เซ็กเธาว์จะกลายเป็นการกวาดเพลิงวงกว้าง (240°, 265 px)",
+      "basicDesc": "A crescent halberd sweep in front (140°, 215 px): 15 dmg and knockback. On the Red Hare it becomes a wide fiery sweep (240°, 265 px).",
+      "scale": {
+        "skill": {
+          "STR": {
+            "mode": "flat",
+            "v": 1
+          }
+        }
+      },
+      "skillDescTh": "พุ่งไปข้างหน้าแล้วแทงง้าว ม้าแสงเรืองรองควบออกจากปลายง้าวไกล 520 px ตามแนว: ศัตรูทุกตัวในแนวรับ 30 ดาเมจ และมีโอกาส 20% ถูกสตัน 2 วิ (STR)",
+      "skillDesc": "Lunges forward and thrusts his halberd; a glowing horse of light gallops out of the tip 520 px along the lane: every foe in it takes 30 dmg and has a 20% chance to be stunned for 2 s (STR).",
+      "ultDescTh": "ขี่ม้าเซ็กเธาว์สีแดงเรืองแสงนาน 12 วิ: ทั้งม้าและผู้ขี่เปล่งแสง ความเร็วเคลื่อนที่ +20% และดาเมจโจมตี +20% ไม่ติดช้าลง และเหยียบศัตรูทุกตัวที่วิ่งผ่าน",
+      "ultDesc": "Rides his glowing red steed Red Hare for 12 s: horse and rider glow, +20% move speed and +20% attack damage, immune to slows, tramples every foe he runs through."
+    },
+    "yuanshu": {
+      "stats": {
+        "basic": {
+          "dmg": 12
+        },
+        "skill": {
+          "dmg": 15,
+          "cd": 14
+        }
+      },
+      "basicDescTh": "กระสุนปืนคาบศิลาหนักหนึ่งนัด (720 px): 12 ดาเมจ",
+      "basicDesc": "One heavy musket ball (720 px): 12 dmg.",
+      "skillDescTh": "ยิงขึ้นฟ้า: ห่ากระสุนเรืองแสงตกลงบริเวณที่เล็ง (รัศมี 170 ไกลสุด 650 px) 4 ระลอก: ทุกระลอกโดนศัตรูทุกตัวในวง 15 ดาเมจ และทำให้ช้าลง 20% นาน 2 วิ (DEX)",
+      "skillDesc": "Fires into the sky: a rain of glowing bullets falls on the aim area (r 170, up to 650 px) in 4 waves: every wave hits every foe inside for 15 dmg and slows it 20% for 2 s (DEX).",
+      "scale": {
+        "skill": {
+          "DEX": {
+            "mode": "flat",
+            "v": 1
+          }
+        },
+        "ult": {
+          "DEX": {
+            "mode": "flat",
+            "v": 1
+          }
+        }
+      },
+      "ultDescTh": "ล็อกเป้าศัตรูที่ใกล้จุดเล็งที่สุด (ไกลสุด 950 px) ชาร์จพลังแล้วยิงกระสุนมังกรเรืองแสงขนาดยักษ์หนึ่งนัด: 120 ดาเมจ และสตันแน่นอน 3 วิ (DEX)",
+      "ultDesc": "Locks on the foe nearest the aim (up to 950 px), charges and fires ONE huge glowing dragon bullet: 120 dmg and a guaranteed 3 s STUN (DEX)."
+    },
+    "yuanshao": {
+      "skillDescTh": "โยนระเบิดควัน 4 ลูกรอบจุดเล็ง (ไกลสุด 520 px): แต่ละลูก (รัศมี 110) ทำ 50 ดาเมจกับศัตรูทุกตัวข้างในและทำให้ตาบอดระดับ 3 ควันค้างอยู่ 3 วิ และทำให้ทุกคนข้างในยังตาบอดอยู่ (DEX)",
+      "stats": {
+        "skill": {
+          "dmg": 50,
+          "cd": 12
+        }
+      },
+      "scale": {
+        "skill": {
+          "DEX": {
+            "mode": "flat",
+            "v": 1
+          }
+        }
+      },
+      "skillDesc": "Lobs 4 smoke bombs around the aim point (up to 520 px): each burst (r 110) hits every foe inside for 12 dmg and BLINDS them at level 3; the smoke stays 3 s and keeps everyone inside blind (DEX)."
+    },
+    "zhanghe": {
+      "stats": {
+        "basic": {
+          "dmg": 9
+        },
+        "skill": {
+          "dmg": 40
+        },
+        "ult": {
+          "dmg": 30
+        }
+      },
+      "basicDescTh": "ฟันดาบรวดเร็วไปด้านหน้า (120°, 125 px): 9 ดาเมจ",
+      "basicDesc": "A quick sword slash in front (120°, 125 px): 9 dmg.",
+      "skillDescTh": "กระโดดไปยังจุดเล็ง (ไกลสุด 420 px) แล้วฟันดิ่งลงพื้น: ศัตรูทุกตัวในระยะ 150 px โดน 40 ดาเมจ และติดสตัน 2 วิ (STR)",
+      "skillDesc": "Leaps to the aim point (up to 420 px) and slashes down into the ground: every foe within 150 px takes 40 dmg and is STUNNED for 2 s (STR).",
+      "scale": {
+        "skill": {
+          "STR": {
+            "mode": "flat",
+            "v": 1
+          }
+        },
+        "ult": {
+          "STR": {
+            "mode": "flat",
+            "v": 1
+          }
+        }
+      },
+      "ultDescTh": "ร่ายรำดาบอย่างสง่างามเป็นเวลา 3 วิ: กลีบดอกไม้เรืองแสงหลากสีหมุนวนรอบตัว ทุก 0.3 วิ ศัตรูแต่ละตัวในระยะ 210 px โดน 30 ดาเมจ (STR)",
+      "ultDesc": "Spins in a graceful sword dance for 3 s: glowing petals of many colours whirl around him and every 0.3 s each foe within 210 px takes 30 dmg (STR)."
+    },
+    "gongsunzan": {
+      "stats": {
+        "basic": {
+          "dmg": 10
+        },
+        "skill": {
+          "dmg": 35
+        },
+        "ult": {
+          "dur": 12
+        }
+      },
+      "basicDescTh": "กวาดทวนวงกว้าง (170°, 190 px): 10 ดาเมจ และกระเด็นถอยหลัง",
+      "basicDesc": "A wide spear sweep (170°, 190 px): 10 dmg and knockback.",
+      "skillDescTh": "หมุนตัวเหมือนสว่านแล้วพุ่งไปข้างหน้า 380 px: ศัตรูทุกตัวที่ขวางทางรับ 35 ดาเมจ กระเด็นออกด้านข้าง และมีโอกาส 20% ติดสตันนาน 1.5 วิ (SPD)",
+      "scale": {
+        "skill": {
+          "SPD": {
+            "mode": "flat",
+            "v": 1
+          }
+        }
+      },
+      "skillDesc": "Spins like a drill and charges 380 px forward: every foe on the way takes 34 dmg, is knocked aside and has a 20% chance to be STUNNED for 1.5 s (SPD).",
+      "ultDescTh": "ขี่ม้าขาวเรืองแสงนาน 12 วิ: ทั้งม้าและผู้ขี่เปล่งประกาย ความเร็วเคลื่อนที่ +25% ดาเมจกายภาพ +15% และป้องกันกายภาพ +15% ไม่ติดสถานะช้าลง",
+      "ultDesc": "Rides a glowing white horse for 12 s: horse and rider shine, +25% move speed, +15% physical damage and +15% physical defence, immune to slows."
+    },
+    "yanliang": {
+      "stats": {
+        "basic": {
+          "dmg": 6
+        },
+        "skill": {
+          "dmg": 50
+        }
+      },
+      "skillDescTh": "ร่างแยกเงาเรืองแสงแยกตัวออกมา 10 วิ: วิ่งไปหาศัตรูที่ใกล้ที่สุดและแทงเองทุก 0.6 วิ (50 ดาเมจ) ร่างแยกไม่สามารถถูกโจมตีได้",
+      "skillDesc": "A glowing phantom copy of him splits off for 10 s: it runs to the nearest foe and stabs it on its own every 0.6 s (50 dmg). It cannot be hit.",
+      "ultDescTh": "หายตัว 12 วิ - ศัตรูหาตัวไม่เจอและการโจมตีแบบเล็งเป้าจะทะลุผ่าน (สกิลหมู่ยังโดนและทำให้ปรากฏตัวได้) - และได้รับคริติคอล +50"
+    },
+    "wenchou": {
+      "stats": {
+        "basic": {
+          "dmg": 9
+        },
+        "skill": {
+          "dmg": 35
+        }
+      },
+      "basicDescTh": "กวาดทวนวงกว้าง (170°, 190 px): 9 ดาเมจ และกระเด็นถอยหลัง",
+      "basicDesc": "A wide spear sweep (170°, 190 px): 9 dmg and knockback.",
+      "skillDescTh": "ขว้างหอกเพลิงใส่ศัตรูที่ใกล้จุดเล็งที่สุด (ไกลสุด 600 px): 35 ดาเมจ ศัตรูติดไฟ (เผาไหม้) และติดสตันนาน 3 วิ (STR)",
+      "skillDesc": "Hurls a flaming spear at the foe nearest the aim (up to 600 px): 35 dmg, the foe catches fire (BURN) and is STUNNED for 3 s (STR).",
+      "scale": {
+        "skill": {
+          "STR": {
+            "mode": "flat",
+            "v": 1
+          }
+        }
+      }
+    },
+    "menghuo": {
+      "stats": {
+        "basic": {
+          "dmg": 12
+        },
+        "skill": {
+          "dmg": 35,
+          "cd": 13
+        }
+      },
+      "basicDescTh": "จามขวานยักษ์หนักหน่วงไปด้านหน้า (140°, 150 px): 12 ดาเมจ",
+      "basicDesc": "A heavy great-axe cleave in front (140°, 150 px): 12 dmg.",
+      "skillDescTh": "วิญญาณช้างศึกเรืองแสงพุ่งไปข้างหน้า 750 px (กว้าง 170): ศัตรูทุกตัวที่ขวางทางรับ 35 ดาเมจและติดสตัน 2 วิ - ติดแน่นอน แม้แต่บอส (HP)",
+      "skillDesc": "A glowing spirit war elephant charges 750 px forward (width 170): every foe in its path takes 35 dmg and is STUNNED for 2 s - always, even bosses (HP).",
+      "scale": {
+        "skill": {
+          "HP": {
+            "mode": "flat",
+            "v": 1
+          }
+        },
+        "ult": {
+          "STR": {
+            "mode": "flat",
+            "v": 1
+          }
+        }
+      },
+      "ultDescTh": "กระโดดใส่ศัตรูที่ใกล้จุดเล็งที่สุด (ไกลสุด 550 px) แล้วทุบพื้น (60 ดาเมจในระยะ 200 px) จากนั้นหมุนขวานนาน 5 วิ: ทุก 0.3 วิ ศัตรูแต่ละตัวในระยะ 200 px รับ 10 ดาเมจ ระหว่างหมุนไม่มีสิ่งใดทำร้ายเขาได้ (STR)",
+      "ultDesc": "Leaps onto the foe nearest the aim (up to 550 px) and smashes the ground (60 dmg within 200 px), then spins with his axe for 5 s: every 0.3 s each foe within 200 px takes 10 dmg. Nothing can hurt him while he spins (STR)."
+    },
+    "chengong": {
+      "skillCd": 12,
+      "stats": {
+        "basic": {
+          "dmg": 7
+        }
+      },
+      "basicDescTh": "ยิงลูกเวทเล็ก ๆ จากไม้เท้า (760 px): 7 ดาเมจเวท",
+      "basicDesc": "A small bolt of magic from his staff (760 px): 7 magic dmg.",
+      "scale": {
+        "skill": {
+          "INT": {
+            "mode": "flat",
+            "v": 1
+          }
+        }
+      }
+    },
+    "zhangjiao": {
+      "skillCd": 12,
+      "stats": {
+        "basic": {
+          "dmg": 6
+        },
+        "skill": {
+          "dmg": 25,
+          "cd": 12
+        }
+      },
+      "basicDescTh": "ประกายยันต์สีทอง (780 px): 6 ดาเมจ และทำให้ศัตรูถูกช็อต (ความเร็วเคลื่อนที่ -20%, 2 วิ)",
+      "basicDesc": "A golden talisman spark (780 px): 6 dmg and SHOCKS the foe (-20% move speed, 2 s).",
+      "skillDescTh": "สายฟ้าสีทองเรืองแสงฟาดลงใส่กลุ่มศัตรู: สายฟ้าลูกใหญ่ที่จุดเล็ง (รัศมี 110) และสายฟ้าฟาดศัตรูรอบ ๆ ตัวละลูก สูงสุด 6 ตัว (รัศมี 260): ลูกละ 25 ดาเมจ ศัตรูทุกตัวที่โดนจะถูกช็อต (INT)",
+      "skillDesc": "Glowing golden lightning crashes onto a group: a big bolt on the aim point (r 110) and a bolt on each of up to 6 foes around it (r 260): 25 dmg each. Every foe hit is SHOCKED (INT).",
+      "scale": {
+        "skill": {
+          "INT": {
+            "mode": "flat",
+            "v": 1
+          }
+        }
+      },
+      "ultDescTh": "เปลี่ยนท้องฟ้าเหนือทั้งห้องเป็นฟ้าอัสนีสีทองนาน 18 วิ ทุก 1.8 วิ สายฟ้าสีทองฟาดมอนสเตอร์ทุกตัว สร้างดาเมจ INT/2 ที่ทะลุทุกอย่าง และทำให้ถูกช็อต (ความเร็วเคลื่อนที่ -20%) ท้องฟ้ามีพายุได้เพียงหนึ่งเดียว: พายุนี้ยุติลมตะวันออกของ Zhuge Liang หรือพายุถ่านไฟของ Pang Tong (และพายุของพวกเขาก็ยุติพายุนี้) ร่ายซ้ำเพื่อรีเฟรชระยะเวลา",
+      "ultDesc": "Turns the sky over the whole room into a golden thunder sky for 18 s. Every 1.8 s golden lightning strikes EVERY monster for INT/2 damage that pierces everything and SHOCKS it (-20% move speed). Only one storm can rule the sky: it ends Zhuge Liang’s east wind or Pang Tong’s ember storm (and theirs ends it). Casting again refreshes it."
+    },
+    "xushu": {
+      "skillCd": 12,
+      "stats": {
+        "basic": {
+          "dmg": 6
+        }
+      },
+      "basicDescTh": "ยิงลูกเวทเล็ก ๆ จากพัด (760 px): 6 ดาเมจเวท",
+      "basicDesc": "A small bolt of magic from his fan (760 px): 6 magic dmg.",
+      "scale": {
+        "skill": {
+          "INT": {
+            "mode": "flat",
+            "v": 1
+          }
+        },
+        "ult": {
+          "INT": {
+            "mode": "flat",
+            "v": 1
+          }
+        }
+      }
+    },
+    "masu": {
+      "stats": {
+        "basic": {
+          "dmg": 6
+        }
+      },
+      "basicDescTh": "ลูกเวทหมึกเล็ก ๆ จากพู่กันของเขา (760 px): 6 ดาเมจเวท",
+      "basicDesc": "A small bolt of ink magic from his brush (760 px): 6 magic dmg.",
+      "scale": {
+        "skill": {
+          "INT": {
+            "mode": "flat",
+            "v": 1
+          }
+        },
+        "ult": {
+          "INT": {
+            "mode": "flat",
+            "v": 1
+          }
+        }
+      }
+    },
+    "maliang": {
+      "stats": {
+        "basic": {
+          "dmg": 6
+        }
+      },
+      "basicDescTh": "ยิงลูกเวทเล็ก ๆ จากพัด (760 px): 6 ดาเมจเวท",
+      "basicDesc": "A small bolt of magic from his fan (760 px): 6 magic dmg.",
+      "scale": {
+        "skill": {
+          "INT": {
+            "mode": "flat",
+            "v": 1
+          }
+        },
+        "ult": {
+          "INT": {
+            "mode": "flat",
+            "v": 1
+          }
+        }
+      }
+    },
+    "zhoucang": {
+      "stats": {
+        "basic": {
+          "dmg": 8
+        }
+      },
+      "basicDescTh": "จามขวานสองคมหนักหน่วงไปด้านหน้า (140°, 150 px): 8 ดาเมจ",
+      "basicDesc": "A heavy double-bladed axe cleave in front (140°, 150 px): 8 dmg.",
+      "scale": {
+        "ult": {
+          "STR": {
+            "mode": "flat",
+            "v": 1
+          }
+        }
+      },
+      "ultDescTh": "กระโดดใส่ศัตรูที่ใกล้จุดเล็งที่สุด (ไกลสุด 550 px) แล้วทุบพื้น: ดาเมจหนัก 110 ใส่ศัตรูทุกตัวในระยะ 210 px และสตัน 3 วิ (บอส 1 วิ) (STR)",
+      "ultDesc": "Leaps onto the foe nearest the aim (up to 550 px) and smashes the ground: 110 heavy damage to every foe within 210 px and STUN 3 s (bosses 1 s) (STR)."
+    },
+    "guanping": {
+      "stats": {
+        "basic": {
+          "dmg": 9
+        },
+        "ult": {
+          "dmg": 30,
+          "dur": 10
+        }
+      },
+      "basicDescTh": "กวาดง้าวกวนเต้าเป็นวงกว้างไปข้างหน้า (170°, 190 px): 9 ดาเมจ",
+      "basicDesc": "A wide guandao sweep in front (170°, 190 px): 9 dmg.",
+      "ultDescTh": "หมุนง้าวนาน 8 วิ (ยังเดินได้): ทุก 0.4 วิ ศัตรูทุกตัวในระยะ 190 px รับ 30 ดาเมจ แต่ละครั้งมีโอกาส 30% เพิ่มเลือดไหล +1",
+      "ultDesc": "Whirls his glaive for 8 s (he can still walk): every 0.4 s every foe within 190 px takes 30 damage, each hit with a 30% chance of +1 BLEED."
+    },
+    "shamoke": {
+      "ultDescTh": "ขว้างแท่งระเบิดดินปืนเรืองแสงหลากสี 6 แท่งรอบจุดเล็ง (ไกลสุด 650 px): แรงระเบิดแต่ละครั้งสร้าง 35 ดาเมจต่อศัตรูทุกตัวในระยะ 130 px + เผาไหม้ 2 ระดับ (DEX)",
+      "ultDesc": "Hurls 6 glowing dynamite sticks of different colours around the aim (up to 650 px): each blast deals 35 dmg to every foe within 130 px + 2 BURN levels (DEX).",
+      "stats": {
+        "ult": {
+          "dmg": 35
+        }
+      },
+      "scale": {
+        "ult": {
+          "DEX": {
+            "mode": "flat",
+            "v": 1
+          }
+        },
+        "skill": {
+          "DEX": {
+            "mode": "flat",
+            "v": 1
+          }
+        }
+      },
+      "skillDescTh": "ฝังมัดระเบิดดินปืนไว้ด้านหน้า (พร้อมทำงานหลัง 0.5 วิ วางได้สูงสุด 2 อัน อยู่ได้อันละ 20 วิ): ศัตรูตัวแรกที่เหยียบจะจุดระเบิดครั้งใหญ่ (รัศมี 170): 60 ดาเมจต่อศัตรูทุกตัวในวง + เผาไหม้ 3 ระดับ (DEX)",
+      "skillDesc": "Buries a bundle of dynamite in front of him (armed after 0.5 s, up to 2, 20 s each): the first foe to step on it sets off a HUGE blast (radius 170): 60 dmg to every foe inside + 3 BURN levels (DEX)."
+    },
+    "madai": {
+      "stats": {
+        "basic": {
+          "dmg": 8
+        },
+        "skill": {
+          "cd": 14
+        }
+      },
+      "basicDescTh": "ฟันดาบใหญ่หนักหน่วงไปข้างหน้า (140°, 150 px): 8 ดาเมจ",
+      "basicDesc": "A heavy great-sword cleave in front (140°, 150 px): 8 dmg.",
+      "skillDescTh": "ดาบวิญญาณสีเขียวเรืองแสงพุ่งขึ้นจากพื้นที่จุดเล็ง (ไกลสุด 550 px รัศมี 190): ศัตรูทุกตัวตรงนั้นโดน 40 ดาเมจ ถูกซัดลอยขึ้นฟ้า และตกลงมาติดสตัน 3 วิ (บอส 1 วิ ไม่ลอย) (STR)",
+      "skillDesc": "Glowing green spirit swords burst up from the ground at the aim (up to 550 px, radius 190): every foe there takes 40 dmg, is thrown into the air and lands STUNNED for 3 s (bosses 1 s, not thrown) (STR).",
+      "scale": {
+        "skill": {
+          "STR": {
+            "mode": "flat",
+            "v": 1
+          }
+        },
+        "ult": {
+          "STR": {
+            "mode": "flat",
+            "v": 1
+          }
+        }
+      },
+      "ultDescTh": "กระโจนใส่ศัตรูที่ใกล้จุดเล็งที่สุด (ไกลสุด 550 px) แล้วฟาดดาบใหญ่ลงพร้อมดาบวิญญาณยักษ์: ดาเมจหนัก 130 ต่อศัตรูทุกตัวในระยะ 230 px และกระเด็นถอยหลัง (STR)",
+      "ultDesc": "Leaps onto the foe nearest the aim (up to 550 px) and slams the great sword down with a giant spirit sword: 130 heavy damage to every foe within 230 px, knocking them back (STR)."
+    },
+    "guanxing": {
+      "stats": {
+        "basic": {
+          "dmg": 9
+        },
+        "skill": {
+          "dmg": 30
+        }
+      },
+      "basicDescTh": "กวาดทวนวงกว้าง (170°, 190 px): 9 ดาเมจ และกระเด็นถอยหลัง",
+      "basicDesc": "A wide spear sweep (170°, 190 px): 9 dmg and knockback.",
+      "skillDescTh": "พุ่งเข้าหาศัตรูที่ใกล้จุดเล็งที่สุด (ไกลสุด 450 px) แทงด้วยทวน (30 ดาเมจ) แล้วลากกลับไปยังจุดเริ่มต้น ศัตรูขยับหรือทำอะไรไม่ได้ 3 วิ (บอส 1 วิ และไม่ถูกลาก) (AGI)",
+      "skillDesc": "Dashes at the foe nearest the aim (up to 450 px), spears it (30 dmg) and drags it all the way back to where he started. The foe cannot move or act for 3 s (bosses 1 s, and they are not dragged) (AGI).",
+      "scale": {
+        "skill": {
+          "AGI": {
+            "mode": "flat",
+            "v": 1
+          }
+        },
+        "ult": {
+          "AGI": {
+            "mode": "flat",
+            "v": 1
+          }
+        }
+      },
+      "ultDescTh": "กระโจนเข้าหาศัตรูที่ใกล้จุดเล็งที่สุด (ไกลสุด 600 px) แล้วฟัน 3 ถึง 5 ครั้ง (สุ่ม) แต่ละครั้งมีโอกาส 25% สตัน 1.5 วิ ครั้งสุดท้ายแรงขึ้นสองเท่า (AGI)",
+      "ultDesc": "Leaps to the foe nearest the aim (up to 600 px) and slashes it 3 to 5 times (random); each slash has a 25% chance to STUN it for 1.5 s, the last one hits twice as hard (AGI)."
+    },
+    "zhangbao2": {
+      "skillCd": 14,
+      "stats": {
+        "basic": {
+          "dmg": 8
+        },
+        "ult": {
+          "dmg": 30
+        }
+      },
+      "basicDescTh": "กวาดทวนวงกว้าง (170°, 190 px): 8 ดาเมจ และกระเด็นถอยหลัง",
+      "basicDesc": "A wide spear sweep (170°, 190 px): 8 dmg and knockback.",
+      "ultDescTh": "แยกร่างเงาออกมาสามร่างนาน 10 วิ: แต่ละร่างวิ่งไปหาศัตรูที่ใกล้ที่สุดแล้วแทงเอง (30 ดาเมจ ทุก 0.6 วิ) ร่างเงาไม่สามารถถูกโจมตีได้",
+      "ultDesc": "Three shadow copies of him split off for 10 s: each runs to the nearest foe and stabs it on its own (30 dmg every 0.6 s). They cannot be hit."
+    },
+    "yanyan": {
+      "stats": {
+        "basic": {
+          "dmg": 7
+        }
+      },
+      "basicDescTh": "ยิงธนูแรงหนึ่งดอก (900 px): 7 ดาเมจ",
+      "basicDesc": "A strong single arrow (900 px): 7 dmg.",
+      "scale": {
+        "skill": {
+          "DEX": {
+            "mode": "flat",
+            "v": 1
+          }
+        },
+        "ult": {
+          "DEX": {
+            "mode": "flat",
+            "v": 1
+          }
+        }
+      },
+      "skillDescTh": "ยิงธนูโซ่เรืองแสงใส่ศัตรูที่ใกล้จุดเล็งที่สุด (ไกลสุด 800 px) โซ่ยังฟาดศัตรูตัวถัดไปในระยะ 260 px แล้วลากทั้งสองมาชนกัน จับได้หนึ่งตัว: 20 ดาเมจ + สตัน 2 วิ จับได้สองตัว: 20 ดาเมจ + สตัน 5 วิ ทั้งคู่ (DEX)",
+      "skillDesc": "Shoots a glowing chain arrow at the foe nearest the aim (up to 800 px); the chain also lashes the next foe within 260 px and drags the two together. One foe caught: 20 dmg + STUN 2 s. Two foes: 20 dmg + STUN 5 s on both (DEX).",
+      "ultDescTh": "ชาร์จพลังแล้วยิงธนูแสงเรืองรองขนาดยักษ์หนึ่งดอกใส่ศัตรูที่ใกล้จุดเล็งที่สุด (ไกลสุด 950 px): 150 ดาเมจหนัก และเพิ่มเป็นสองเท่าถ้าศัตรูติดสตันอยู่ (DEX)",
+      "ultDesc": "Charges and fires one huge glowing arrow of light at the foe nearest the aim (up to 950 px): 150 heavy damage, DOUBLED if the foe is stunned (DEX)."
+    },
+    "dongzhuo": {
+      "stats": {
+        "basic": {
+          "dmg": 8
+        },
+        "skill": {
+          "dmg": 30
+        }
+      },
+      "basicDescTh": "ฟันดาบใหญ่หนักหน่วงไปข้างหน้า (140°, 150 px): 8 ดาเมจ",
+      "basicDesc": "A heavy great-sword cleave in front (140°, 150 px): 8 dmg.",
+      "skillDescTh": "โยนถุงเหรียญทองเรืองแสงไปยังจุดที่เล็ง (ไกลสุด 520 px): ศัตรูทุกตัวในระยะ 170 px รับ 30 ดาเมจ และถูกล่อ 3 วิ - วิ่งไปที่กองเหรียญแล้วยืนเก็บทองอยู่ตรงนั้น โจมตีไม่ได้ (บอส 1 วิ) (LUK)",
+      "skillDesc": "Throws a pouch of glowing gold coins at the aim point (up to 520 px): every foe within 170 px takes 30 dmg and is LURED for 3 s - it runs to the coins and stands there grabbing gold, unable to attack (bosses 1 s) (LUK).",
+      "scale": {
+        "skill": {
+          "LUK": {
+            "mode": "flat",
+            "v": 1
+          }
+        },
+        "ult": {
+          "HP": {
+            "mode": "flat",
+            "v": 1
+          }
+        }
+      },
+      "ultDescTh": "ทุ่มดาบยักษ์ลงพื้นด้วยน้ำหนักทั้งตัว: ศัตรูทุกตัวในระยะ 240 px รับ 70 ดาเมจ และมีโอกาส 50% ถูกสตัน 2 วิ (HP)",
+      "ultDesc": "Slams his huge sword into the ground with all his weight: every foe within 240 px takes 70 dmg and has a 50% chance to be STUNNED for 2 s (HP)."
+    },
+    "caopi": {
+      "stats": {
+        "basic": {
+          "dmg": 7
+        }
+      },
+      "basicDescTh": "ฟันดาบเหล็กทมิฬรวดเร็วไปด้านหน้า (140°, 150 px): 7 ดาเมจ",
+      "basicDesc": "A quick dark-steel sword slash in front (140°, 150 px): 7 dmg.",
+      "scale": {
+        "ult": {
+          "STR": {
+            "mode": "flat",
+            "v": 1
+          }
+        }
+      },
+      "ultDescTh": "เรียกกระบี่เรืองแสง 2-6 เล่มลอยวนรอบตัว แล้วพุ่งใส่ศัตรูที่ใกล้ที่สุดทีละเล่ม (ไกลสุด 650 px): เล่มละ 40 ดาเมจ + เลือดไหล 1 ระดับ (STR)",
+      "ultDesc": "Summons 2-6 glowing swords circling him; one by one they dart at the nearest foes (up to 650 px): 40 dmg + 1 BLEED level per sword  (STR)."
+    },
+    "caozhi": {
+      "skillCd": 11,
+      "stats": {
+        "basic": {
+          "dmg": 6
+        },
+        "skill": {
+          "dmg": 25
+        }
+      },
+      "basicDescTh": "ลูกเวทเล็ก ๆ จากคทาหงส์ไฟ (760 px): 6 ดาเมจเวท",
+      "basicDesc": "A small bolt of magic from his phoenix staff (760 px): 6 magic dmg.",
+      "skillDescTh": "ยิงลูกเวทบทกวีเรืองแสง 3 ลูกต่อเนื่องใส่ศัตรูที่ใกล้จุดเล็งที่สุด (ไกลสุด 760 px): แต่ละลูกสร้าง 25 ดาเมจเวท (x 1 + INT/2 %) และดูดแต้มอัลติ 10 แต้ม (INT)",
+      "scale": {
+        "skill": {
+          "INT": {
+            "mode": "flat",
+            "v": 1
+          }
+        },
+        "ult": {
+          "INT": {
+            "mode": "flat",
+            "v": 1
+          }
+        }
+      },
+      "skillDesc": "Fires 3 glowing poem bolts one after another at the foe nearest the aim (up to 760 px): each deals 14 magic dmg (x 1 + INT/2 %) and drains 10 ULTIMATE points from it (INT)."
+    },
+    "jiaxu": {
+      "skillCd": 11,
+      "stats": {
+        "basic": {
+          "dmg": 7
+        }
+      },
+      "basicDescTh": "ยิงลูกเวทพิษเล็ก ๆ จากไม้เท้ากะโหลก (760 px): 7 ดาเมจเวท",
+      "basicDesc": "A small bolt of poison magic from his skull staff (760 px): 7 magic dmg.",
+      "scale": {
+        "skill": {
+          "INT": {
+            "mode": "flat",
+            "v": 1
+          }
+        },
+        "ult": {
+          "INT": {
+            "mode": "flat",
+            "v": 1
+          }
+        }
+      }
+    },
+    "caohong": {
+      "skillCd": 12,
+      "stats": {
+        "basic": {
+          "dmg": 7
+        },
+        "skill": {
+          "dmg": 25
+        },
+        "ult": {
+          "dmg": 20
+        }
+      },
+      "basicDescTh": "ยิงธนูเร็วหนึ่งดอก (880 px): 7 ดาเมจ",
+      "basicDesc": "A quick single arrow (880 px): 7 dmg.",
+      "skillDescTh": "ยิงธนูเพลิง 5 ดอกกระจายเป็นรูปพัด 25 ดาเมจ (60°, 760 px): แต่ละดอกโดนศัตรูตัวแรกที่ขวางทาง และติดเผาไหม้ทุกครั้ง (DEX)",
+      "skillDesc": "Looses 5 flaming arrows that fan out 25 dmg (60°, 760 px): each one hits the first foe in its way and always sets it on fire (BURN) (DEX).",
+      "scale": {
+        "skill": {
+          "DEX": {
+            "mode": "flat",
+            "v": 1
+          }
+        },
+        "ult": {
+          "DEX": {
+            "mode": "flat",
+            "v": 1
+          }
+        }
+      },
+      "ultDescTh": "ยิงขึ้นฟ้าแล้วธนูเพลิงโปรยลงสู่จุดเล็ง 20 ดาเมจ (รัศมี 220 ไกลสุด 720 px) เป็นเวลา 3 วิ: ทุก 0.3 วิ ศัตรูทุกตัวในวงโดนดาเมจ แต่ละครั้งมีโอกาส 30% ติดเผาไหม้ (DEX)",
+      "ultDesc": "Shoots into the sky and fire arrows rain onto the aim point 20 dmg (r 220, up to 720 px away) for 3 s: every 0.3 s every foe inside takes damage, with a 30% chance each time to catch fire (BURN) (DEX)."
+    },
+    "pangde": {
+      "stats": {
+        "basic": {
+          "dmg": 6
+        }
+      },
+      "ultDescTh": "หายตัว 10 วิ พร้อมคริติคอล +10 และการโจมตีปกติทุกครั้งมีโอกาส 30% โจมตีเบิ้ล (ดาเมจ x2)",
+      "ultDesc": "Vanishes for 10 s with Critical +10, and every basic hit has a 30% chance to hit DOUBLE (damage x2)."
+    },
+    "yuejin": {
+      "skillCd": 10,
+      "scale": {
+        "ult": {
+          "DEX": {
+            "mode": "flat",
+            "v": 1
+          }
+        }
+      },
+      "ultDescTh": "ขว้างระเบิดสายรุ้งเรืองแสงลูกใหญ่ไปยังจุดเล็ง (ไกลสุด 600 px): แรงระเบิด (รัศมี 160) โดนศัตรูทุกตัวในวง และใบ้ 3 วิ (ใช้ท่าพิเศษและสกิลไม่ได้) (DEX)",
+      "ultDesc": "Hurls one big glowing rainbow bomb at the aim point (up to 600 px): the burst (r 160) hits every foe inside and SILENCES them for 3 s (no special moves, no skills) (DEX)."
+    },
+    "xunyu": {
+      "stats": {
+        "basic": {
+          "dmg": 7
+        },
+        "skill": {
+          "cd": 12
+        }
+      },
+      "basicDescTh": "ยิงลูกเวทเล็ก ๆ จากไม้เท้า (760 px): 7 ดาเมจเวท",
+      "basicDesc": "A small bolt of magic from his staff (760 px): 7 magic dmg.",
+      "scale": {
+        "skill": {
+          "INT": {
+            "mode": "flat",
+            "v": 1
+          }
+        },
+        "ult": {
+          "INT": {
+            "mode": "flat",
+            "v": 1
+          }
+        }
+      }
+    },
+    "dengai": {
+      "skillCd": 14,
+      "stats": {
+        "basic": {
+          "dmg": 7
+        }
+      },
+      "basicDescTh": "กวาดทวนวงกว้างไปข้างหน้า (170°, 190 px): 7 ดาเมจ",
+      "basicDesc": "A wide spear sweep in front (170°, 190 px): 7 dmg.",
+      "scale": {
+        "ult": {
+          "STR": {
+            "mode": "flat",
+            "v": 1
+          }
+        }
+      },
+      "ultDescTh": "ขว้างหอกวิญญาณเรืองแสง 5 เล่มเรียงหน้ากระดานเป็นแนวรบ (650 px): ศัตรูทุกตัวที่โดนหอกรับ 45 ดาเมจ และติดสตันนาน 2 วิ (STR)",
+      "ultDesc": "Hurls 5 glowing spirit spears side by side in a battle line (650 px): every foe a spear hits takes 45 dmg and is STUNNED for 2 s (STR)."
+    },
+    "yujin": {
+      "stats": {
+        "basic": {
+          "dmg": 6
+        }
+      },
+      "basicDescTh": "ฟันดาบไปข้างหน้า (110°, 115 px): 6 ดาเมจ",
+      "basicDesc": "A sword slash in front (110°, 115 px): 6 dmg."
+    },
+    "lusu": {
+      "stats": {
+        "basic": {
+          "dmg": 7
+        }
+      },
+      "basicDescTh": "ยิงลูกเวทเล็ก ๆ จากพัด (760 px): 7 ดาเมจเวท",
+      "basicDesc": "A small bolt of magic from his fan (760 px): 7 magic dmg."
+    },
+    "zhugejin": {
+      "skillCd": 11,
+      "stats": {
+        "basic": {
+          "dmg": 6
+        }
+      },
+      "basicDescTh": "ยิงลูกเวทเล็ก ๆ จากพัดเหล็ก (760 px): 6 ดาเมจเวท",
+      "basicDesc": "A small bolt of magic from his iron fan (760 px): 6 magic dmg.",
+      "scale": {
+        "skill": {
+          "INT": {
+            "mode": "flat",
+            "v": 1
+          }
+        },
+        "ult": {
+          "INT": {
+            "mode": "flat",
+            "v": 1
+          }
+        }
+      },
+      "skillDescTh": "สะบัดพัดปล่อยดาวดวงใหญ่ระยิบระยับพุ่งไปไกล (900 px) ทะลุศัตรูทุกตัวในแนว: สร้างดาเมจเวทแก่แต่ละตัว และมีโอกาส 50% ที่จะสตัน 2 วิ (INT)",
+      "skillDesc": "Snaps his fan and launches a big twinkling star that flies far (900 px) through every foe on the line: magic damage to each, and a 50% chance to STUN it for 2 s (INT).",
+      "ultDescTh": "กลุ่มดาวเรืองแสงสว่างขึ้นบนพื้น ณ จุดที่เล็ง (รัศมี 230 ไกลสุด 720 px) นาน 3 วิ: ทุก 0.5 วิ ศัตรูทุกตัวในวงรับดาเมจเวท และแต่ละตัวมีโอกาส 50% ที่จะมึนงง (สตัน) 3 วิ (INT)",
+      "ultDesc": "A constellation of glowing stars lights up on the ground at the aim point (r 230, up to 720 px away) for 3 s: every 0.5 s every foe inside takes magic damage, and each one has a 50% chance to be dazed (STUN) for 3 s (INT)."
+    },
+    "jiangqin": {
+      "stats": {
+        "basic": {
+          "dmg": 7
+        },
+        "skill": {
+          "dur": 10
+        }
+      },
+      "basicDescTh": "ฟันดาบไปด้านหน้า (110°, 115 px): 7 ดาเมจ",
+      "basicDesc": "A sword slash in front (110°, 115 px): 7 dmg.",
+      "skillDescTh": "เป็นเวลา 10 วิ ดาเมจกายภาพ +15% และ DEF กายภาพ +15%",
+      "skillDesc": "For 10 s he deals +15% physical damage and has +15% physical DEF."
+    },
+    "zumao": {
+      "stats": {
+        "basic": {
+          "dmg": 8
+        },
+        "ult": {
+          "dmg": 20
+        }
+      },
+      "basicDescTh": "ฟันดาบใหญ่น้ำแข็งอันหนักหน่วงไปด้านหน้า (140°, 150 px): 8 ดาเมจ",
+      "basicDesc": "A heavy ice great-sword cleave in front (140°, 150 px): 8 dmg.",
+      "skillDescTh": "ดาบน้ำแข็งยักษ์เรืองแสงตกลงที่จุดเล็ง (ไกลสุด 550 px): ศัตรูทุกตัวในระยะ 190 px ได้รับ 45 ดาเมจและถูกแช่แข็ง 2 วิ (บอส 1 วิ) (STR)",
+      "skillDesc": "A giant glowing ice sword drops onto the aim (up to 550 px): every foe within 190 px takes 45 dmg and is FROZEN for 2 s (bosses 1 s) (STR).",
+      "scale": {
+        "skill": {
+          "STR": {
+            "mode": "flat",
+            "v": 1
+          }
+        },
+        "ult": {
+          "STR": {
+            "mode": "flat",
+            "v": 1
+          }
+        }
+      },
+      "ultDescTh": "หมุนดาบใหญ่น้ำแข็งนาน 5 วิ: ทุก 0.4 วิ ศัตรูแต่ละตัวในระยะ 200 px ได้รับ 20 ดาเมจ และมีโอกาส 30% ถูกแช่แข็ง 1.5 วิ (STR)",
+      "ultDesc": "Whirls his ice great-sword for 5 s: every 0.4 s each foe within 200 px takes 20 dmg with a 30% chance to be FROZEN for 1.5 s (STR)."
+    },
+    "handang": {
+      "stats": {
+        "basic": {
+          "dmg": 7
+        }
+      },
+      "basicDescTh": "กวาดทวนวงกว้าง (170°, 190 px): 7 ดาเมจ และกระเด็นถอยหลัง",
+      "basicDesc": "A wide spear sweep (170°, 190 px): 7 dmg and knockback.",
+      "ultDescTh": "นาน 10 วิ หายตัว ได้รับคริติคอล +10 และทุกการโจมตีที่เข้าเป้ามีโอกาส 30% ทำให้สตัน 1 วิ",
+      "ultDesc": "For 10 s he vanishes - gets +10 Critical, and every hit he lands has a 30% chance to STUN for 1 s."
+    },
+    "chengpu": {
+      "skillCd": 14,
+      "stats": {
+        "basic": {
+          "dmg": 8
+        }
+      },
+      "basicDescTh": "กวาดง้าวเป็นวงกว้างไปด้านหน้า (170°, 190 px): 8 ดาเมจ",
+      "basicDesc": "A wide glaive sweep in front (170°, 190 px): 8 dmg."
+    },
+    "huanggai": {
+      "skillCd": 14,
+      "stats": {
+        "basic": {
+          "dmg": 9
+        }
+      },
+      "basicDescTh": "ทุบกระบองศึกหนักหน่วงไปข้างหน้า (140°, 150 px): 9 ดาเมจ",
+      "basicDesc": "A heavy war-club smash in front (140°, 150 px): 9 dmg.",
+      "scale": {
+        "ult": {
+          "STR": {
+            "mode": "flat",
+            "v": 1
+          }
+        }
+      },
+      "ultDescTh": "ฟาดกระบองไปข้างหน้า: คลื่นกระแทกเพลิงพุ่งไป 300 px ศัตรูทุกตัวที่โดนรับ 55 ดาเมจ และถูกสตัน 3 วิ (บอส 1.5 วิ) (STR)",
+      "ultDesc": "Slams his club forward: a fiery shockwave rolls 300 px ahead, every foe hit takes 55 dmg and is STUNNED for 3 s (bosses 1.5 s) (STR)."
+    },
+    "xusheng": {
+      "stats": {
+        "basic": {
+          "dmg": 6
+        }
+      },
+      "ultDescTh": "หายตัว 10 วิ พร้อมคริติคอล +10 ทวีคูณยังทำงานอยู่ และทุกครั้งที่ทวีคูณจะแรงขึ้นอีก x2 (รวม x4)",
+      "ultDesc": "Vanishes for 10 s with Critical +10; DOUBLE stays on and every DOUBLE hit deals x2 more (x4 in all)."
+    },
+    "dingfeng": {
+      "stats": {
+        "basic": {
+          "dmg": 6
+        }
+      },
+      "ultDescTh": "หายตัว 10 วิ พร้อมคริติคอล +20 ทุกการโจมตีจากด้านหลังศัตรูสร้างดาเมจสองเท่า",
+      "ultDesc": "Vanishes for 10 s with Critical +20; every hit from BEHIND the foe deals double damage."
+    },
+    "chenwu": {
+      "stats": {
+        "basic": {
+          "dmg": 7
+        }
+      },
+      "basicDescTh": "กวาดง้าวเป็นวงกว้างไปด้านหน้า (170°, 190 px): 7 ดาเมจ",
+      "basicDesc": "A wide glaive sweep in front (170°, 190 px): 7 dmg.",
+      "ultDescTh": "ง้าววิญญาณเรืองแสง 3-10 เล่มตกลงมาทีละเล่มรอบจุดเล็ง: แต่ละเล่มแทงโดนศัตรูในระยะ 110 px 30 ดาเมจ และมีโอกาส 25% สตันนาน 2 วิ (STR)",
+      "ultDesc": "3-10 glowing spirit glaives fall one after another round the aim: each stab hits foes within 110 px for 30 dmg with a 25% chance to STUN for 2 s (STR).",
+      "scale": {
+        "ult": {
+          "STR": {
+            "mode": "flat",
+            "v": 1
+          }
+        }
+      },
+      "skillCd": 15
+    },
+    "luzhi": {
+      "stats": {
+        "basic": {
+          "dmg": 6
+        }
+      },
+      "basicDescTh": "กวาดง้าวเป็นวงกว้างไปด้านหน้า (170°, 190 px): 6 ดาเมจ",
+      "basicDesc": "A wide glaive sweep in front (170°, 190 px): 6 dmg.",
+      "skillDescTh": "ฟันง้าวส่งโลมาน้ำเรืองแสงกระโจนไปข้างหน้า 520 px: ศัตรูทุกตัวที่ขวางทางรับ 45 ดาเมจและติดเปียก (STR)",
+      "skillDesc": "A glaive slash sends a glowing water dolphin leaping 520 px forward: every foe in its path takes 45 dmg and gets WET (STR).",
+      "scale": {
+        "skill": {
+          "STR": {
+            "mode": "flat",
+            "v": 1
+          }
+        },
+        "ult": {
+          "STR": {
+            "mode": "flat",
+            "v": 1
+          }
+        }
+      },
+      "ultDescTh": "กระโดดทุบพื้น: หนวดหมึกยักษ์พุ่งขึ้นมาในระยะ 230 px - ศัตรูทุกตัวรับ 60 ดาเมจ ถูกเหวี่ยงขึ้นฟ้า ตกลงมาติดสตัน 3 วิ และติดเปียกเพิ่ม 3 ระดับ (STR)",
+      "ultDesc": "Leaps and slams the ground: giant octopus tentacles burst up within 230 px - every foe takes 60 dmg, is flung into the air, lands STUNNED for 3 s and gets WET +3 levels (STR)."
+    },
+    "zhujun": {
+      "stats": {
+        "basic": {
+          "dmg": 7
+        }
+      },
+      "basicDescTh": "ยิงธนูเร็วหนึ่งดอก (880 px): 7ดาเมจ",
+      "basicDesc": "A quick single arrow (880 px): 7 dmg."
+    },
+    "huangfusong": {
+      "stats": {
+        "basic": {
+          "dmg": 7
+        }
+      },
+      "basicDescTh": "กวาดทวนวงกว้าง (170°, 190 px): 7 ดาเมจ และกระเด็นถอยหลัง",
+      "basicDesc": "A wide spear sweep (170°, 190 px): 7 dmg and knockback.",
+      "ultDescTh": "หายตัว 12 วิ การโจมตีครั้งแรกติดคริติคอลแน่นอน และตลอด 12 วิ ได้รับคริติคอล +20",
+      "ultDesc": "He VANISHES for 12 s His first hit is a sure CRITICAL, and for 12 s he has +20 Critical."
+    },
+    "huaxiong": {
+      "skillCd": 14,
+      "basicDescTh": "กวาดทวนวงกว้างไปข้างหน้า (170°, 190 px): 6 ดาเมจ",
+      "basicDesc": "A wide spear sweep in front (170°, 190 px): 6 dmg.",
+      "stats": {
+        "basic": {
+          "dmg": 6
+        }
+      }
+    },
+    "mateng": {
+      "basicDescTh": "กวาดง้าววงกว้างไปข้างหน้า (170°, 190 px): 6 ดาเมจ",
+      "basicDesc": "A wide halberd sweep in front (170°, 190 px): 6 dmg.",
+      "stats": {
+        "basic": {
+          "dmg": 6
+        }
+      },
+      "skillDescTh": "พุ่งไปข้างหน้า 480 px โดยมีม้าวิญญาณเรืองแสงห่อหุ้ม: ศัตรูทุกตัวที่ขวางทางรับ 50 ดาเมจ และกระเด็นออกด้านข้าง (HP)",
+      "skillDesc": "Charges 480 px forward wrapped in a glowing spirit horse: every foe in the way takes 50 dmg and is knocked aside (HP).",
+      "scale": {
+        "skill": {
+          "HP": {
+            "mode": "flat",
+            "v": 1
+          }
+        }
+      }
+    },
+    "lijue": {
+      "stats": {
+        "basic": {
+          "dmg": 8
+        }
+      },
+      "basicDescTh": "ยิงกระสุนปืนคาบศิลาหนักหนึ่งนัด (720 px): 8 ดาเมจ ระหว่างกระสุนพิษ: เป็นกระสุนพิษ (พิษ +1 ทุกครั้งที่โดน)",
+      "basicDesc": "One heavy musket ball (720 px): 8 dmg. Under Venom Rounds: a poison bullet (+1 poison every hit).",
+      "ultDescTh": "ยิงกระสุนพิษเรืองแสงขนาดใหญ่ 3 นัดไปตามแนวเล็ง: แต่ละนัดสร้าง 55 ดาเมจ (x 1 + ความแม่นยำ/2 %) และเพิ่มพิษ 3 ชั้น",
+      "scale": {
+        "ult": {
+          "DEX": {
+            "mode": "flat",
+            "v": 1
+          }
+        }
+      }
+    },
+    "guosi": {
+      "stats": {
+        "basic": {
+          "dmg": 8
+        }
+      },
+      "basicDescTh": "กระสุนปืนคาบศิลาหนักหนึ่งนัด (720 px): 8 ดาเมจ ระหว่างกระสุนเพลิง: เป็นกระสุนไฟ (เผาไหม้ +1 ทุกครั้งที่โดน)",
+      "basicDesc": "One heavy musket ball (720 px): 8 dmg. Under Fire Rounds: a fire bullet (+1 burn every hit)."
+    },
+    "liru": {
+      "scale": {
+        "ult": {
+          "DEX": {
+            "mode": "flat",
+            "v": 1
+          }
+        }
+      },
+      "ultDescTh": "โยนระเบิดสายรุ้งเรืองแสงไปที่จุดเล็ง (ไกลสุด 560 px): หมุนเป็นวังวนดูดศัตรูทุกตัวในระยะ 260 px เข้าหาเป็นเวลา 3 วิ แล้วระเบิด 80 ดาเมจในระยะ 200 px (DEX)",
+      "ultDesc": "Lobs a glowing rainbow bomb at the aim (up to 560 px): it spins into a vortex that DRAGS every foe within 260 px toward it for 3 s, then BLOWS UP for 80 dmg within 200 px (DEX)."
+    },
+    "zhangliang": {
+      "skillCd": 14,
+      "stats": {
+        "basic": {
+          "dmg": 7
+        },
+        "ult": {
+          "dmg": 25
+        }
+      },
+      "basicDescTh": "ยิงธนูหนึ่งดอก (820 px): 7 ดาเมจ ระหว่างเปิดสกิลเล็ง: ระยะยิงไกลขึ้นสองเท่า",
+      "basicDesc": "One arrow (820 px): 7 dmg. While his Aim is on: twice the range.",
+      "ultDescTh": "วงหยินหยางเรืองแสงเปิดขึ้นบนพื้นที่จุดเล็ง (รัศมี 220) ห่าธนู 6 ระลอกโปรยลงมาห่างกัน 0.3 วิ: ระลอกละ 25 ดาเมจต่อศัตรูทุกตัวในวง และศัตรูที่โดนติดใบ้ 6 วิ (มอนสเตอร์ใช้ท่าพิเศษไม่ได้ ฮีโร่ใช้สกิลไม่ได้) (DEX)",
+      "ultDesc": "A glowing yin-yang opens on the ground at the aim point (r 220). 6 volleys of arrows rain into it, 0.3 s apart: 25 dmg each to every foe inside, and every foe hit is SILENCED for 6 s (monsters lose their special moves, heroes cannot use skills) (DEX).",
+      "scale": {
+        "ult": {
+          "DEX": {
+            "mode": "flat",
+            "v": 1
+          }
+        }
+      }
+    },
+    "zhangbao": {
+      "stats": {
+        "basic": {
+          "dmg": 8
+        },
+        "ult": {
+          "dmg": 25
+        }
+      },
+      "basicDescTh": "ฟันดาบใหญ่กวาดกว้างไปด้านหน้า (130°, 130 px): 8 ดาเมจ",
+      "basicDesc": "Wide great-sword slashes in front (130°, 130 px): 8 dmg.",
+      "ultDescTh": "หมุนตัวกลายเป็นพายุดาบเรืองแสงนาน 4 วิ ระหว่างนั้นยังเดินได้: ทุก 0.25 วิ ศัตรูทุกตัวในระยะ 170 px รอบตัวรับ 25 ดาเมจ (STR)",
+      "ultDesc": "Spins into a glowing storm of blades for 4 s. He can keep walking: every 0.25 s every foe within 170 px of him takes 25 dmg (STR).",
+      "scale": {
+        "ult": {
+          "STR": {
+            "mode": "flat",
+            "v": 1
+          }
+        }
+      }
+    },
+    "liaohua": {
+      "skillCd": 14,
+      "stats": {
+        "basic": {
+          "dmg": 7
+        }
+      },
+      "basicDescTh": "ยิงธนูหนึ่งดอก (840 px): 7 ดาเมจ ระหว่างเปิดสกิลธนูอาบพิษ: กลายเป็นธนูพิษ ระยะ +30% และติดพิษรุนแรง",
+      "basicDesc": "One arrow (840 px): 7 dmg. While Venom Arrows is on: a poison arrow with +30% range and a heavy poison.",
+      "skillDescTh": "นาน 12 วิ ธนูของเขากลายเป็นธนูพิษ: ระยะ +30% และทุกดอกที่โดนติดพิษรุนแรง",
+      "skillDesc": "For 12 s his arrows are poison arrows: +30% range and a heavy POISON on every hit.",
+      "ultDescTh": "ธนูพิษขนาดยักษ์ล็อกเป้าศัตรูที่ใกล้จุดเล็งที่สุด (ไกลสุด 950 px) แล้วเลี้ยวตามไป: 90 ดาเมจ เป้าหมายกระเด็นถอยหลังและติดสตันนาน 1.5 วิ และติดพิษรุนแรงมาก (DEX)",
+      "ultDesc": "A huge poison arrow locks onto the foe nearest the aim point (up to 950 px) and curves after it: 90 dmg, it is KNOCKED BACK and STUNNED for 1.5 s, and takes a very heavy poison (DEX).",
+      "scale": {
+        "ult": {
+          "DEX": {
+            "mode": "flat",
+            "v": 1
+          }
+        }
+      }
+    },
+    "mulu": {
+      "stats": {
+        "basic": {
+          "dmg": 7
+        }
+      },
+      "basicDescTh": "ยิงลูกเวทเล็ก ๆ จากพัด (760 px): 7 ดาเมจเวท",
+      "basicDesc": "A small bolt of magic from his fan (760 px): 7 magic dmg.",
+      "scale": {
+        "skill": {
+          "INT": {
+            "mode": "flat",
+            "v": 1
+          }
+        },
+        "ult": {
+          "INT": {
+            "mode": "flat",
+            "v": 1
+          }
+        }
+      }
+    },
+    "fazheng": {
+      "stats": {
+        "basic": {
+          "dmg": 7
+        },
+        "skill": {
+          "dmg": 35
+        },
+        "ult": {
+          "dmg": 50
+        }
+      },
+      "basicDescTh": "ลูกไฟเล็ก ๆ จากไม้เท้า (760 px): ดาเมจเวท 7",
+      "basicDesc": "A small bolt of fire from his staff (760 px): 7 magic dmg.",
+      "skillDescTh": "กำแพงเปลวไฟเรืองแสง (กว้าง 300 px) พุ่งไปข้างหน้า 540 px ตามพื้น: ศัตรูทุกตัวที่โดนได้รับดาเมจเวท 35 (x 1 + INT/2 %) และติดเผาไหม้ (2 ชั้น)",
+      "skillDesc": "A wide wall of glowing flame (300 px across) runs 540 px forward along the ground: every foe it reaches takes 35 magic dmg (x 1 + INT/2 %) and BURNS (2 stacks).",
+      "ultDescTh": "ลาวาสาดลงที่จุดเล็ง (ไกลสุด 600 px): ศัตรูทุกตัวในระยะ 210 px ได้รับดาเมจเวท 50 (x 1 + INT/2 %) และติดเผาไหม้รุนแรง (5 ชั้น) บ่อลาวาเดือดคงอยู่ 6 วิ และใครที่เดินเข้าไปมีโอกาส 50% ติดไฟทุกวินาที",
+      "ultDesc": "Lava splashes down at the aim (up to 600 px): every foe within 210 px takes 50 magic dmg (x 1 + INT/2 %) and BURNS HARD (5 stacks); the boiling pool stays 6 s and anyone walking in it has a 50% chance to catch fire every second.",
+      "scale": {
+        "skill": {
+          "INT": {
+            "mode": "flat",
+            "v": 1
+          }
+        },
+        "ult": {
+          "INT": {
+            "mode": "flat",
+            "v": 1
+          }
+        }
+      }
+    },
+    "chengyu": {
+      "basicDesc": "A small bolt of fire (760 px): 7 magic dmg.",
+      "basicDescTh": "ลูกไฟเล็ก ๆ (760 px): 7 ดาเมจเวท",
+      "stats": {
+        "basic": {
+          "dmg": 7
+        }
+      },
+      "skillDescTh": "อุกกาบาตเพลิงตกลงที่จุดเล็ง (ไกลสุด 620 px): ศัตรูทุกตัวในระยะ 150 px รับ 30 ดาเมจเวท (x 1 + INT/2 %) ติดสตัน 2 วิ และเผาไหม้",
+      "skillDesc": "A blazing meteor drops on the aim (up to 620 px): every foe within 150 px takes 30 magic dmg (x 1 + INT/2 %), is STUNNED 2 s and BURNS.",
+      "scale": {
+        "skill": {
+          "INT": {
+            "mode": "flat",
+            "v": 1
+          }
+        },
+        "ult": {
+          "INT": {
+            "mode": "flat",
+            "v": 1
+          }
+        }
+      }
+    },
+    "wangkuang": {
+      "stats": {
+        "basic": {
+          "dmg": 6
+        },
+        "ult": {
+          "dmg": 15
+        }
+      },
+      "basicDescTh": "กวาดง้าวเป็นวงกว้างไปด้านหน้า (170°, 190 px): 6 ดาเมจ",
+      "basicDesc": "A wide glaive sweep in front (170°, 190 px): 6 dmg.",
+      "scale": {
+        "skill": {
+          "STR": {
+            "mode": "flat",
+            "v": 1
+          }
+        },
+        "ult": {
+          "STR": {
+            "mode": "flat",
+            "v": 1
+          }
+        }
+      },
+      "skillDescTh": "พุ่งเข้าหาเป้าหมาย (ไกลสุด 420 px) และฟันใส่ จากนั้นกลุ่มควันแห่งความกลัวระเบิดออก: ศัตรูทุกตัวในระยะ 150 px ได้รับ 40 ดาเมจและความกลัว +2 ระดับ (STR)",
+      "skillDesc": "Dashes at the target (up to 420 px) and cuts it, then a cloud of fear smoke bursts: every foe within 150 px takes 40 dmg and gets FEAR +2 levels (STR).",
+      "ultDesc": "8 rapid glaive cuts on every foe in front of him over 1.2 s 15 dmg; the last cut STUNS for 2 s (100%) and adds FEAR +3 levels (STR).",
+      "ultDescTh": "ฟันง้าวรวดเร็ว 8 ครั้งใส่ศัตรูทุกตัวด้านหน้าภายใน 1.2 วิ 15 ดาเมจ ครั้งสุดท้ายทำให้สตัน 2 วิ (100%) และเพิ่มความกลัว +3 ระดับ (STR)"
+    },
+    "dongtuna": {
+      "skillCd": 14,
+      "stats": {
+        "basic": {
+          "dmg": 8
+        }
+      },
+      "basicDescTh": "ฟันขวานศึกหนักหน่วงไปข้างหน้า (140°, 150 px): 8 ดาเมจ",
+      "basicDesc": "A heavy battle-axe cleave in front (140°, 150 px): 8 dmg.",
+      "scale": {
+        "ult": {
+          "HP": {
+            "mode": "flat",
+            "v": 1
+          }
+        }
+      },
+      "ultDescTh": "คลื่นเสียงคำรามเรืองแสงขนาดมหึมาซัดไปข้างหน้า 600 px เป็นแนวกว้าง: ศัตรูทุกตัวที่โดนรับ 40 ดาเมจ และถูกสตัน 3 วิ (HP)",
+      "ultDesc": "A huge glowing roar shockwave rolls 600 px forward across a wide front: every foe it reaches takes 40 dmg and is STUNNED for 3 s (HP)."
+    },
+    "liubiao": {
+      "skillCd": 12,
+      "stats": {
+        "basic": {
+          "dmg": 6
+        }
+      },
+      "basicDescTh": "ยิงลูกศรเวทเล็ก ๆ (760 px): 6 ดาเมจเวท",
+      "basicDesc": "A small bolt of magic (760 px): 6 magic dmg.",
+      "scale": {
+        "skill": {
+          "INT": {
+            "mode": "flat",
+            "v": 1
+          }
+        },
+        "ult": {
+          "INT": {
+            "mode": "flat",
+            "v": 1
+          }
+        }
+      }
+    },
+    "dongmin": {
+      "basicDescTh": "ฟันดาบไปข้างหน้า (110°, 115 px): 6 ดาเมจ",
+      "basicDesc": "A sword slash in front (110°, 115 px): 6 dmg.",
+      "stats": {
+        "basic": {
+          "dmg": 6
+        }
+      }
+    },
+    "jiling": {
+      "stats": {
+        "basic": {
+          "dmg": 8
+        }
+      },
+      "basicDescTh": "กวาดง้าวเป็นวงกว้าง (170°, 190 px): ดาเมจ 8 และผลักกระเด็น",
+      "basicDesc": "A wide glaive sweep (170°, 190 px): 8 dmg and knockback."
+    },
+    "yushe": {
+      "stats": {
+        "basic": {
+          "dmg": 8
+        }
+      },
+      "basicDescTh": "กวาดง้าวเป็นวงกว้างไปด้านหน้า (170°, 190 px): 8 ดาเมจ",
+      "basicDesc": "A wide glaive sweep in front (170°, 190 px): 8 dmg.",
+      "scale": {
+        "skill": {
+          "AGI": {
+            "mode": "flat",
+            "v": 1
+          }
+        },
+        "ult": {
+          "STR": {
+            "mode": "flat",
+            "v": 1
+          }
+        }
+      },
+      "skillDescTh": "ล็อกเป้าศัตรูไกลสุด 750 px พุ่งเข้าไปฟันหนักหนึ่งครั้ง: 90 ดาเมจ และสตัน 2 วิ (AGI)",
+      "skillDesc": "Locks on to a foe up to 750 px away, rushes in and lands one heavy cut: 90 dmg and STUN for 2 s (AGI).",
+      "ultDescTh": "ฟันง้าวหมุนวนแล้วระเบิดเป็นเมฆพิษ: ศัตรูทุกตัวในระยะ 210 px โดน 55 ดาเมจ และติดพิษ 3 วิ (STR)",
+      "ultDesc": "A spinning glaive slash bursts into a poison cloud: every foe within 210 px takes 55 dmg and is POISONED for 3 s (STR)."
+    },
+    "dingyuan": {
+      "skillCd": 14,
+      "stats": {
+        "basic": {
+          "dmg": 7
+        }
+      },
+      "basicDescTh": "ยิงธนูเร็วหนึ่งดอก (880 px): 7 ดาเมจ",
+      "basicDesc": "A quick single arrow (880 px): 7 dmg.",
+      "scale": {
+        "ult": {
+          "DEX": {
+            "mode": "flat",
+            "v": 1
+          }
+        }
+      },
+      "ultDescTh": "ล็อกเป้าศัตรูที่ใกล้จุดเล็งที่สุด (ไกลสุด 900 px) และยิงศรสีม่วงเรืองแสง 5 ดอกต่อเนื่องอย่างรวดเร็ว ศรดอกสุดท้ายแรงเป็นสองเท่า (DEX)",
+      "ultDesc": "Locks on to the foe nearest the aim (up to 900 px) and fires 5 glowing violet arrows at it in a rapid chain; the last arrow hits twice as hard (DEX)."
+    },
+    "gaoshun": {
+      "skillCd": 14,
+      "stats": {
+        "basic": {
+          "dmg": 7
+        }
+      },
+      "basicDescTh": "กวาดง้าววงกว้างไปข้างหน้า (170°, 190 px): 7 ดาเมจ",
+      "basicDesc": "A wide halberd sweep in front (170°, 190 px): 7 dmg.",
+      "skillDescTh": "หายตัวนาน 8 วิ และเคลื่อนที่เร็วขึ้น 15%",
+      "skillDesc": "Vanishes for 8 s and moves 15% faster."
+    },
+    "hansui": {
+      "stats": {
+        "basic": {
+          "dmg": 7
+        }
+      },
+      "basicDescTh": "ยิงธนูเร็วหนึ่งดอก (880 px): 7 ดาเมจ",
+      "basicDesc": "A quick single arrow (880 px): 7 dmg.",
+      "skillDescTh": "ยิงลูกศรเรืองแสงดอกใหญ่ไปตามทิศเล็ง (1000 px): ทะลุผ่านศัตรูทุกตัวที่ขวางทาง - แต่ละตัวรับ 40 ดาเมจ ติดสตัน 2 วิ (DEX)",
+      "skillDesc": "One great glowing arrow along the aim (1000 px): it flies THROUGH every foe in its way - each one takes 40 dmg and is STUNNED for 2 s (DEX).",
+      "scale": {
+        "skill": {
+          "DEX": {
+            "mode": "flat",
+            "v": 1
+          }
+        },
+        "ult": {
+          "DEX": {
+            "mode": "flat",
+            "v": 1
+          }
+        }
+      },
+      "ultDescTh": "วงกลม (รัศมี 260) เปิดขึ้นที่จุดเล็ง (ไกลสุด 760 px) แล้วลูกศรเหล็กหนัก 32 ดอกโปรยลงมาภายใน 1.8 วิ 18 ดาเมจ: ศัตรูทุกตัวที่โดนติดหวาดกลัวระดับ 3 (DEX)",
+      "ultDesc": "A circle (r 260) opens at the aim point (up to 760 px away) and 32 heavy iron arrows rain into it over 1.8 s 18 dmg: every foe hit is struck with FEAR level 3 (DEX)."
+    },
+    "gongsunkang": {
+      "skillCd": 14,
+      "stats": {
+        "basic": {
+          "dmg": 10
+        }
+      },
+      "basicDescTh": "เหวี่ยงตะบองหนักไปด้านหน้า (120°, 125 px): 10 ดาเมจ",
+      "basicDesc": "Heavy mace swings in front (120°, 125 px): 10 dmg.",
+      "scale": {
+        "ult": {
+          "STR": {
+            "mode": "flat",
+            "v": 1
+          }
+        }
+      },
+      "ultDescTh": "กระโดดขึ้นแล้วทุบพื้น: ศัตรูทุกตัวในระยะ 320 px โดนดาเมจหนัก และมีโอกาส 50% ติดสตัน 3 วิ แรงระเบิดสีขาวเหลืองทำให้แผ่นดินแตกร้าว (STR)",
+      "ultDesc": "He leaps and smashes the ground: every foe within 320 px takes heavy damage and has a 50% chance to be STUNNED for 3 s. A white-yellow blast cracks the earth (STR)."
+    },
+    "yuantan": {
+      "stats": {
+        "basic": {
+          "dmg": 7
+        }
+      },
+      "basicDescTh": "ยิงธนูเร็วหนึ่งดอก (880 px): 7 ดาเมจ",
+      "basicDesc": "A quick single arrow (880 px): 7 dmg.",
+      "skillDescTh": "ศรน้ำแข็งเรืองแสงหนึ่งดอกพุ่งไล่ตามศัตรูที่ใกล้จุดเล็งที่สุด (ไกลสุด 900 px): 45 ดาเมจและศัตรูถูกแช่แข็ง 3 วิ (DEX)",
+      "skillDesc": "One glowing ice arrow flies after the foe nearest the aim point (up to 900 px): 45 dmg and the foe is FROZEN for 3 s (DEX).",
+      "scale": {
+        "skill": {
+          "DEX": {
+            "mode": "flat",
+            "v": 1
+          }
+        },
+        "ult": {
+          "DEX": {
+            "mode": "flat",
+            "v": 1
+          }
+        }
+      },
+      "ultDescTh": "วงเวทน้ำแข็ง (รัศมี 250) เปิดขึ้นที่จุดเล็ง (ไกลสุด 760 px) และศรน้ำแข็ง 34 ดอกโปรยลงมาภายใน 1.8 วิ 16 ดาเมจ: ศัตรูทุกตัวที่โดนได้รับดาเมจและมีโอกาส 30% ถูกแช่แข็ง 2 วิ (DEX)",
+      "ultDesc": "A frost circle (r 250) opens at the aim point (up to 760 px away) and 34 ice arrows rain into it over 1.8 s 16 dmg: every foe hit takes damage and has a 30% chance to be FROZEN for 2 s (DEX)."
+    },
+    "yuanxi": {
+      "stats": {
+        "basic": {
+          "dmg": 7
+        }
+      },
+      "basicDescTh": "ฟันดาบไปด้านหน้า (110°, 115 px): 7 ดาเมจ",
+      "basicDesc": "A sword slash in front (110°, 115 px): 7 dmg."
+    },
+    "yuanshang": {
+      "skillCd": 15,
+      "basicDesc": "A wide glaive sweep in front (170°, 190 px): 6 dmg.",
+      "basicDescTh": "กวาดง้าวเป็นวงกว้างไปด้านหน้า (170°, 190 px): 6 ดาเมจ",
+      "stats": {
+        "basic": {
+          "dmg": 6
+        }
+      },
+      "skillDescTh": "นาน 12 วิ: ดาเมจ +15% และความเร็วโจมตี +15% ทุกครั้งที่โจมตีโดนมีโอกาส 30% ทำให้ศัตรูติดไฟ",
+      "skillDesc": "For 12 s: +15% damage and +15% attack speed, and every hit has a 30% chance to set the foe on FIRE.",
+      "ultDescTh": "หายตัวนาน 10 วิ ทุกครั้งที่โจมตีโดนจะทำให้ศัตรูติดใบ้ 3 วิ - ฟันต่อเนื่องไว้ ศัตรูก็จะใบ้ต่อไป",
+      "ultDesc": "Vanishes for 10 s; every hit he lands SILENCES the foe for 3 s - keep cutting and they stay silenced."
+    },
+    "zangba": {
+      "skillCd": 14,
+      "basicDescTh": "กวาดทวนวงกว้างไปข้างหน้า (170°, 190 px): 6 ดาเมจ",
+      "basicDesc": "A wide spear sweep in front (170°, 190 px): 6 dmg.",
+      "stats": {
+        "basic": {
+          "dmg": 6
+        }
+      },
+      "scale": {
+        "ult": {
+          "STR": {
+            "mode": "flat",
+            "v": 1
+          }
+        }
+      },
+      "ultDescTh": "เขี้ยวอสูรยักษ์เรืองแสงพุ่งขึ้นจากพื้น ณ จุดที่เล็ง (ไกลสุด 550 px): ศัตรูทุกตัวในระยะ 200 px รับ 55 ดาเมจ ถูกสตัน 2 วิ และติดเลือดไหล +3 ระดับ (STR)",
+      "ultDesc": "Giant glowing demon fangs burst out of the ground at the aim (up to 550 px): every foe within 200 px takes 55 dmg, is STUNNED for 2 s and gets BLEED +3 levels (STR)."
+    },
+    "taoqian": {
+      "scale": {
+        "skill": {
+          "INT": {
+            "mode": "flat",
+            "v": 1
+          }
+        },
+        "ult": {
+          "INT": {
+            "mode": "flat",
+            "v": 1
+          }
+        }
+      },
+      "skillDescTh": "รากไม้เรืองแสงพุ่งขึ้นรอบศัตรูที่ใกล้จุดเล็งที่สุด (ไกลสุด 520 px) และตรึงไว้ 5 วิ (บอส 2 วิ): ขยับหรือโจมตีไม่ได้ และรับ 8 ดาเมจทุกวินาที (INT)",
+      "skillDesc": "Glowing tree roots burst up round the foe nearest the aim (up to 520 px) and HOLD it for 5 s (bosses 2 s): it cannot move or attack and takes 8 dmg every second (INT).",
+      "ultDescTh": "โยนระเบิดเมล็ดพันธุ์เรืองแสงไปที่จุดเล็ง (ไกลสุด 560 px): ระเบิด 50 ดาเมจในระยะ 190 px จากนั้นรากไม้ทะลักขึ้นจากพื้นนาน 3 วิ ฟาดศัตรูทุกตัวข้างใน 16 ดาเมจทุก 0.5 วิ (INT)",
+      "ultDesc": "Lobs a glowing seed bomb at the aim (up to 560 px): it bursts for 50 dmg within 190 px, then roots tear out of the ground for 3 s, lashing every foe inside for 16 dmg every 0.5 s (INT)."
+    },
+    "caimao": {
+      "ultDescTh": "ขว้างระเบิดสายฟ้าลูกใหญ่ไปที่จุดเล็ง (รัศมี 180 ไกลสุด 650 px) หลังระเบิด สายฟ้าอีก 2 สายฟาดลงจุดเดิม โดนศัตรูทุกตัวในวงซ้ำอีกครั้ง (INT)",
+      "ultDesc": "Hurls a big lightning bomb at the aim point (r 180, up to 650 px away). After the blast, 2 more lightning bolts crash down on the same spot, hitting every foe inside again (INT).",
+      "scale": {
+        "ult": {
+          "INT": {
+            "mode": "flat",
+            "v": 1
+          }
+        }
+      }
+    },
+    "zhonghui": {
+      "scale": {
+        "ult": {
+          "DEX": {
+            "mode": "flat",
+            "v": 1
+          }
+        }
+      },
+      "ultDescTh": "ยิงกระสุนลมเรืองแสง 3 ชุด แต่ละชุดกระจาย 3 ทางจากปืนพกทั้งสองกระบอก: กระสุนทุกนัดทะลุศัตรูได้ 1 ตัว สร้าง 22 ดาเมจ และเพิ่มเลือดไหล 1 ระดับ (DEX)",
+      "ultDesc": "Fires 3 volleys of glowing wind bullets, each a 3-way spread from both pistols: every bullet pierces 1 foe, deals 22 dmg and adds 1 bleed (DEX)."
+    },
+    "gongsungong": {
+      "skillCd": 11,
+      "stats": {
+        "basic": {
+          "dmg": 7
+        },
+        "ult": {
+          "dmg": 30
+        }
+      },
+      "basicDescTh": "ยิงลูกเวทเล็ก ๆ จากพัด (760 px): 7 ดาเมจเวท",
+      "basicDesc": "A small bolt of magic from his fan (760 px): 7 magic dmg.",
+      "skillDescTh": "ขว้างก้อนน้ำแข็งเรืองแสงหมุนติ้วไปข้างหน้า (800 px): ศัตรูตัวแรกที่โดนรับ 40 ดาเมจเวท และมีโอกาส 20% ติดแช่แข็ง 2 วิ (INT)",
+      "skillDesc": "Hurls a spinning, glowing chunk of ice forward (800 px): the first foe it hits takes 40 magic damage and has a 20% chance to be FROZEN for 2 s (INT).",
+      "scale": {
+        "skill": {
+          "INT": {
+            "mode": "flat",
+            "v": 1
+          }
+        },
+        "ult": {
+          "INT": {
+            "mode": "flat",
+            "v": 1
+          }
+        }
+      },
+      "ultDescTh": "พายุน้ำแข็งเรืองแสงหมุนอยู่ที่จุดเล็ง (รัศมี 230 ไกลสุด 720 px) นาน 5 วิ ดูดศัตรูเข้าหา: ทุก 0.5 วิ ศัตรูทุกตัวข้างในรับ 30 ดาเมจเวท และแต่ละตัวมีโอกาส 50% ติดแช่แข็ง 2 วิ (INT)",
+      "ultDesc": "A glowing ice cyclone spins at the aim point (r 230, up to 720 px away) for 5 s, pulling foes in: every 0.5 s every foe inside takes magic damage, and each one has a 50% chance to be FROZEN for 2 s (INT)."
+    },
+    "gongsunyuan": {
+      "stats": {
+        "basic": {
+          "dmg": 7
+        }
+      },
+      "basicDescTh": "ฟันดาบไปด้านหน้า (110°, 115 px): 7 ดาเมจ",
+      "basicDesc": "A sword slash in front (110°, 115 px): 7 dmg."
+    },
+    "gongsundu": {
+      "skillCd": 11,
+      "basicDesc": "A wide glaive sweep (170°, 190 px): 6 dmg and knockback.",
+      "basicDescTh": "กวาดง้าวเป็นวงกว้าง (170°, 190 px): ดาเมจ 6 และผลักกระเด็น",
+      "stats": {
+        "basic": {
+          "dmg": 6
+        },
+        "skill": {
+          "dmg": 50,
+          "cd": 11
+        },
+        "ult": {
+          "dmg": 20
+        }
+      },
+      "skillDescTh": "พุ่งไปข้างหน้า 360 px พร้อมยื่นง้าวเรืองแสงแทงออกไป 50 ดาเมจ: ศัตรูทุกตัวที่ขวางทางถูกเสียบ และถูกดันไปข้างหน้า (STR)",
+      "skillDesc": "Dashes 360 px forward with his glowing glaive thrust out 50 dmg: every foe on the way is skewered and knocked forward (STR).",
+      "scale": {
+        "skill": {
+          "STR": {
+            "mode": "flat",
+            "v": 1
+          }
+        }
+      },
+      "ultDescTh": "แทง 8 ครั้งรวดเร็วจนเห็นเป็นแสงเรืองรองเข้าไปในพื้นที่รูปกรวยด้านหน้า 20 ดาเมจ (260 px, 70°): ทุกการแทงโดนศัตรูทุกตัวในพื้นที่ ครั้งสุดท้ายแรงกว่าและกระแทกถอยหลัง",
+      "ultDesc": "Stabs 8 times in a blur of glowing thrusts into the cone in front of him 20 dmg (260 px, 70°): every thrust hits every foe there, the last one hits harder and knocks back."
+    },
+    "gongsunfan": {
+      "stats": {
+        "basic": {
+          "dmg": 6
+        }
+      }
+    },
+    "gongsunxi": {
+      "stats": {
+        "basic": {
+          "dmg": 7
+        }
+      },
+      "basicDescTh": "โยนระเบิดใส่ศัตรู (420 px): 7 ดาเมจ + แรงระเบิดกระจาย",
+      "basicDesc": "Lob a bomb at a foe (420 px): 7 dmg + splash.",
+      "ultDescTh": "ขว้างระเบิดแสงไปยังจุดเล็ง 45 ดาเมจ (รัศมี 220 ไกลสุด 700 px): แสงจ้าระเบิดออกโดนศัตรูทุกตัวในวง และทำให้ตาบอดระดับ 3 (DEX)",
+      "ultDesc": "Hurls a flash bomb at the aim point 45 dmg (r 220, up to 700 px away): a dazzling burst of light hits every foe inside and BLINDS them to level 3 (DEX).",
+      "scale": {
+        "ult": {
+          "DEX": {
+            "mode": "flat",
+            "v": 1
+          }
+        }
+      }
+    },
+    "mengyou": {
+      "basicDesc": "A sword slash in front (110°, 115 px): 7 dmg.",
+      "basicDescTh": "ฟันดาบไปด้านหน้า (110°, 115 px): 7 ดาเมจ",
+      "stats": {
+        "basic": {
+          "dmg": 7
+        }
+      },
+      "scale": {
+        "ult": {
+          "DEF": {
+            "mode": "flat",
+            "v": 1
+          }
+        }
+      }
+    },
+    "wangyun": {
+      "skillCd": 11,
+      "basicDescTh": "ยิงลูกศรเวทเล็ก ๆ (760 px): 7 ดาเมจเวท",
+      "basicDesc": "A small bolt of magic (760 px): 7 magic dmg.",
+      "stats": {
+        "basic": {
+          "dmg": 7
+        }
+      },
+      "scale": {
+        "skill": {
+          "INT": {
+            "mode": "flat",
+            "v": 1
+          }
+        },
+        "ult": {
+          "INT": {
+            "mode": "flat",
+            "v": 1
+          }
+        }
+      }
+    },
+    "zoujing": {
+      "basicDesc": "A heavy great-sword cleave in front (140°, 150 px): 8 dmg.",
+      "basicDescTh": "ฟันดาบใหญ่หนักหน่วงไปข้างหน้า (140°, 150 px): 8 ดาเมจ",
+      "stats": {
+        "basic": {
+          "dmg": 8
+        },
+        "skill": {
+          "dmg": 40
+        }
+      },
+      "skillDescTh": "เอาไหล่พุ่งชนศัตรูที่ใกล้จุดเล็งที่สุด (ไกลสุด 420 px): เป้าหมายรับ 40 ดาเมจ และกระเด็นถอยไปไกล ศัตรูที่เขาพุ่งฝ่าไปรับ 50% และถูกผลักออกด้านข้าง (STR)",
+      "skillDesc": "Charges shoulder-first at the foe nearest the aim (up to 420 px): it takes 40 dmg and is KNOCKED far back; foes he barrels through take 50% and are shoved aside (STR).",
+      "scale": {
+        "skill": {
+          "STR": {
+            "mode": "flat",
+            "v": 1
+          }
+        },
+        "ult": {
+          "STR": {
+            "mode": "flat",
+            "v": 1
+          }
+        }
+      },
+      "ultDescTh": "ยกดาบใหญ่ขึ้นแล้วฟาดลงข้างหน้าเต็มแรง: ศัตรูทุกตัวในระยะ 190 px รับ 70 ดาเมจ และติดสตันนาน 2 วิ (STR)",
+      "ultDesc": "Raises his great sword and SLAMS it down in front of him: every foe within 190 px takes 70 dmg and is STUNNED for 2 s (STR)."
+    },
+    "peiyuanshao": {
+      "stats": {
+        "basic": {
+          "dmg": 6
+        }
+      },
+      "ultDescTh": "หายตัวเป็นเวลา 10 วิ พร้อมดาเมจ +15% ความเร็วโจมตี +15% และคริติคอล +15",
+      "ultDesc": "Vanishes for 10 s with +15% damage, +15% attack speed and Critical +15."
+    },
+    "mawan": {
+      "stats": {
+        "basic": {
+          "dmg": 6
+        }
+      },
+      "ultDescTh": "หายตัวไป 10 วิ พร้อมคริติคอล +20 และความเร็วเคลื่อนที่ +20%",
+      "ultDesc": "Vanishes for 10 s with Critical +20 and +20% move speed."
+    },
+    "maxiu": {
+      "basicDescTh": "ลูกไฟเล็ก ๆ (760 px): 7 ดาเมจเวท",
+      "basicDesc": "A small bolt of fire (760 px): 7 magic dmg.",
+      "stats": {
+        "basic": {
+          "dmg": 7
+        }
+      },
+      "scale": {
+        "skill": {
+          "INT": {
+            "mode": "flat",
+            "v": 1
+          }
+        },
+        "ult": {
+          "INT": {
+            "mode": "flat",
+            "v": 1
+          }
+        }
+      }
+    },
+    "yangang": {
+      "skillCd": 14,
+      "basicDescTh": "กวาดง้าวเป็นวงกว้าง (170°, 190 px): ดาเมจ 8 และผลักกระเด็น",
+      "basicDesc": "A wide glaive sweep (170°, 190 px): 8 dmg and knockback.",
+      "stats": {
+        "basic": {
+          "dmg": 8
+        },
+        "ult": {
+          "dmg": 30
+        }
+      },
+      "ultDescTh": "พุ่งเข้าหาศัตรูที่ใกล้จุดเล็งที่สุด 30 ดาเมจ (ไกลสุด 600 px) และแทงใส่ 5 ครั้งจนเห็นเป็นแสงเรืองรอง ครั้งสุดท้ายแรงเป็นสองเท่าและกระแทกกระเด็นถอยหลัง (STR)",
+      "ultDesc": "Dashes to the foe nearest the aim 30 dmg (up to 600 px) and thrusts 5 times at it in a blur of glowing light; the last thrust hits twice as hard and knocks it back (STR).",
+      "scale": {
+        "ult": {
+          "STR": {
+            "mode": "flat",
+            "v": 1
+          }
+        }
+      }
+    },
+    "shenpei": {
+      "basicDescTh": "ยิงลูกศรเวทเล็ก ๆ (760 px): 7 ดาเมจเวท",
+      "basicDesc": "A small bolt of magic (760 px): 7 magic dmg.",
+      "stats": {
+        "basic": {
+          "dmg": 7
+        },
+        "ult": {
+          "dmg": 25
+        }
+      },
+      "ultDescTh": "พายุหมุนเรืองแสงขนาดใหญ่หมุนที่จุดเล็ง (ไกลสุด 600 px) เป็นเวลา 6 วิ เคลื่อนตามศัตรูที่ใกล้ที่สุดและดูดศัตรูเข้าหา: ทุก 0.5 วิ ศัตรูแต่ละตัวในระยะ 170 px โดน 25 ดาเมจเวท (x 1 + INT/2 %)",
+      "ultDesc": "A huge glowing tornado spins at the aim (up to 600 px) for 6 s, drifting after the nearest foe and pulling foes in: every 0.5 s each foe within 170 px takes 25 magic dmg (x 1 + INT/2 %).",
+      "scale": {
+        "skill": {
+          "INT": {
+            "mode": "flat",
+            "v": 1
+          }
+        },
+        "ult": {
+          "INT": {
+            "mode": "flat",
+            "v": 1
+          }
+        }
+      }
+    },
+    "sunqian": {
+      "basicDesc": "A small bolt of magic (760 px): 7 magic dmg.",
+      "basicDescTh": "ยิงลูกศรเวทเล็ก ๆ (760 px): 7 ดาเมจเวท",
+      "stats": {
+        "basic": {
+          "dmg": 7
+        }
+      }
+    },
+    "mengjie": {
+      "basicDesc": "A small bolt of magic from his fan (760 px): 7 magic dmg.",
+      "basicDescTh": "ยิงลูกเวทเล็ก ๆ จากพัด (760 px): 7 ดาเมจเวท",
+      "stats": {
+        "basic": {
+          "dmg": 7
+        }
+      }
+    },
+    "chendeng": {
+      "basicDesc": "A small bolt of magic from his fan (760 px): 7 magic dmg.",
+      "basicDescTh": "ยิงลูกเวทเล็ก ๆ จากพัด (760 px): 7 ดาเมจเวท",
+      "stats": {
+        "basic": {
+          "dmg": 7
+        },
+        "ult": {
+          "dmg": 20
+        }
+      },
+      "ultDescTh": "น้ำพุเรืองแสงหมุนวนที่จุดเล็ง 20 ดาเมจ(รัศมี 230 ไกลสุด 720 px) นาน 5 วิ: ทุก 0.5 วิ ศัตรูทุกตัวในวงรับดาเมจเวทและเปียกโชกถึงระดับ 3 (INT)",
+      "ultDesc": "A glowing water fountain whirls round and round at the aim point 20 dmg(r 230, up to 720 px away) for 5 s: every 0.5 s every foe inside takes magic damage and is soaked to WET level 3 (INT).",
+      "scale": {
+        "ult": {
+          "INT": {
+            "mode": "flat",
+            "v": 1
+          }
+        }
+      }
+    },
+    "guanhai": {
+      "skillCd": 13,
+      "basicDesc": "Alternating sabre slashes in front (120°, 120 px): 7 dmg.",
+      "basicDescTh": "ฟันกระบี่สลับซ้ายขวาไปข้างหน้า (120°, 120 px): 7 ดาเมจ",
+      "stats": {
+        "basic": {
+          "dmg": 7
+        }
+      },
+      "scale": {
+        "ult": {
+          "STR": {
+            "mode": "flat",
+            "v": 1
+          }
+        }
+      }
+    },
+    "heyi": {
+      "skillCd": 11,
+      "basicDesc": "A sword slash in front (110°, 115 px): 6 dmg.",
+      "basicDescTh": "ฟันดาบไปข้างหน้า (110°, 115 px): 6 ดาเมจ",
+      "stats": {
+        "basic": {
+          "dmg": 6
+        }
+      },
+      "scale": {
+        "skill": {
+          "DEF": {
+            "mode": "flat",
+            "v": 1
+          }
+        }
+      }
+    },
+    "zhugeke": {
+      "skillCd": 14,
+      "ultDescTh": "ล็อกเป้าศัตรูที่ใกล้จุดเล็งที่สุด (ไกลสุด 700 px) และขว้างระเบิดเรืองแสง 3 ลูกใส่ทีละลูก: แรงระเบิดแต่ละครั้ง (รัศมี 110) โดนศัตรูทุกตัวรอบเป้าหมาย 40 ดาเมจ (DEX)",
+      "stats": {
+        "ult": {
+          "dmg": 40
+        }
+      },
+      "ultDesc": "Locks on the foe nearest the aim (up to 700 px) and hurls 3 glowing bombs at it one after another: each blast (r 110) hits every foe around the target for 40 dmg (DEX).",
+      "scale": {
+        "ult": {
+          "DEX": {
+            "mode": "flat",
+            "v": 1
+          }
+        }
+      }
+    },
+    "zhangmiao": {
+      "basicDescTh": "ยิงกระสุนปืนคาบศิลาหนักหนึ่งนัด (720 px): 8 ดาเมจ ขณะใช้ตาเหยี่ยวจะยิงได้ไกลขึ้น 60%",
+      "basicDesc": "One heavy musket ball (720 px): 8 dmg. Under Eagle Sight it flies 60% farther.",
+      "stats": {
+        "basic": {
+          "dmg": 8
+        }
+      },
+      "scale": {
+        "ult": {
+          "DEX": {
+            "mode": "flat",
+            "v": 1
+          }
+        }
+      },
+      "ultDescTh": "ล็อกเป้าที่ศีรษะของศัตรูที่ใกล้จุดเล็งที่สุด (ไกลสุด 1100 px) นาน 0.8 วิ แล้วยิง: ติดคริติคอลแน่นอน 110 ดาเมจ และศัตรูติดสตัน 2 วิ (DEX)",
+      "ultDesc": "Locks a reticle on the head of the foe nearest the aim (up to 1100 px) for 0.8 s, then fires: a sure CRITICAL for 110 dmg, and the foe is STUNNED for 2 s (DEX)."
+    },
+    "dengmao": {
+      "skillCd": 14,
+      "basicDescTh": "ยิงลูกธนูหนึ่งดอก (880 px): 7 ดาเมจ ระหว่างศรเพลิง จะเป็นธนูไฟที่ทำให้เผาไหม้",
+      "basicDesc": "One arrow (880 px): 7 dmg. While Fire Arrows is on it is a fire arrow that burns.",
+      "stats": {
+        "basic": {
+          "dmg": 7
+        }
+      },
+      "ultDescTh": "ลูกธนูเพลิงยักษ์ล็อกเป้าศัตรูที่ใกล้จุดเล็งที่สุด (ไกลสุด 950 px) แล้วเลี้ยวตามไป: 85 ดาเมจ และเผาไหม้หนัก (DEX)",
+      "ultDesc": "A huge flaming arrow locks onto the foe nearest the aim point (up to 950 px) and curves after it: 85 dmg and a heavy burn (DEX).",
+      "scale": {
+        "ult": {
+          "DEX": {
+            "mode": "flat",
+            "v": 1
+          }
+        }
+      }
+    },
+    "lidian": {
+      "skillCd": 14,
+      "basicDesc": "A wide spear sweep in front (170°, 190 px): 8 dmg.",
+      "basicDescTh": "กวาดทวนวงกว้างไปข้างหน้า (170°, 190 px): 8 ดาเมจ",
+      "stats": {
+        "basic": {
+          "dmg": 8
+        }
+      },
+      "ultDescTh": "พุ่งเข้าหาเป้าหมาย (ไกลสุด 450 px) และแทงสองครั้ง (ครั้งละ 40 ดาเมจ) การแทงครั้งที่สองส่งเป้าหมายกระเด็นตรงไปข้างหน้า ไถลไปอย่างไร้ทางสู้ 2 วิ (AGI)",
+      "ultDesc": "Lunges at the target (up to 450 px) and thrusts twice (40 dmg each); the second thrust hurls it straight ahead, sliding helpless for 2 s (AGI).",
+      "scale": {
+        "ult": {
+          "AGI": {
+            "mode": "flat",
+            "v": 1
+          }
+        }
+      }
+    },
+    "zhangji": {
+      "basicDesc": "A heavy great-sword cleave in front (140°, 150 px): 8 dmg.",
+      "basicDescTh": "ฟันดาบใหญ่หนักหน่วงไปข้างหน้า (140°, 150 px): 8 ดาเมจ",
+      "stats": {
+        "basic": {
+          "dmg": 8
+        },
+        "ult": {
+          "dmg": 20
+        }
+      },
+      "scale": {
+        "skill": {
+          "STR": {
+            "mode": "flat",
+            "v": 1
+          }
+        },
+        "ult": {
+          "STR": {
+            "mode": "flat",
+            "v": 1
+          }
+        }
+      },
+      "skillDescTh": "ก้าวเข้าหาเป้าหมาย (ไกลสุด 400 px) แล้วฟัน 3 ครั้ง (30 / 30 / 45 ดาเมจ) แต่ละครั้งมีโอกาส 40% ทำให้เลือดไหล (STR)",
+      "skillDesc": "Steps in on the target (up to 400 px) and cuts it 3 times (30 / 30 / 45 dmg); each cut has a 40% chance to cause BLEED (STR).",
+      "ultDescTh": "หมุนดาบใหญ่กลางพายุทรายนาน 5 วิ: ทุก 0.4 วิ ศัตรูแต่ละตัวในระยะ 200 px รับ 20 ดาเมจ (STR)",
+      "ultDesc": "Spins his great sword in a sandstorm for 5 s: every 0.4 s each foe within 200 px takes 20 dmg (STR)."
+    },
+    "yushe2": {
+      "skillCd": 14,
+      "basicDesc": "A wide glaive sweep in front (170°, 190 px): 6 dmg.",
+      "basicDescTh": "กวาดง้าวเป็นวงกว้างไปด้านหน้า (170°, 190 px): 6 ดาเมจ",
+      "stats": {
+        "basic": {
+          "dmg": 6
+        }
+      },
+      "ultDescTh": "หมุนง้าวที่อัดพลังสายฟ้าไว้: สายฟ้าฟาดศัตรูทุกตัวในระยะ 220 px สร้าง 60 ดาเมจและทำให้ติดชา (STR)",
+      "ultDesc": "Whirls a lightning-charged glaive: thunderbolts strike every foe within 220 px for 60 dmg and PARALYSE them (STR).",
+      "scale": {
+        "ult": {
+          "STR": {
+            "mode": "flat",
+            "v": 1
+          }
+        }
+      }
+    },
+    "liupi": {
+      "stats": {
+        "basic": {
+          "dmg": 6
+        }
+      },
+      "ultDescTh": "หายตัวนาน 10 วิ ทุกการโจมตีที่เข้าเป้าทำให้ศัตรูติดพิษ",
+      "ultDesc": "Vanishes for 10 s; every hit he lands POISONS the foe."
+    },
+    "xiahouba": {
+      "skillCd": 13,
+      "basicDesc": "A wide spear sweep in front (170°, 190 px): 6 dmg.",
+      "basicDescTh": "กวาดทวนวงกว้างไปข้างหน้า (170°, 190 px): 6 ดาเมจ",
+      "stats": {
+        "basic": {
+          "dmg": 6
+        }
+      }
+    },
+    "kongrong": {
+      "basicDesc": "One heavy musket ball (720 px): 8 dmg. Under Frost Rounds: a frost bullet with a 25% chance to FREEZE for 1.5 s.",
+      "basicDescTh": "กระสุนปืนคาบศิลาหนักหนึ่งนัด (720 px): 8 ดาเมจ ระหว่างกระสุนน้ำแข็ง: เป็นกระสุนเยือกแข็งมีโอกาส 25% แช่แข็ง 1.5 วิ",
+      "stats": {
+        "basic": {
+          "dmg": 8
+        }
+      },
+      "ultDescTh": "ยิงกระสุนลมขนาดใหญ่ 5 นัดกระจายเป็นรูปพัด: แต่ละนัดทะลุทะลวง สร้าง 40 ดาเมจ และแช่แข็งศัตรูทุกตัวที่โดน 2 วิ (DEX)",
+      "ultDesc": "Fires 5 big wind bullets in a fan: each pierces, deals 40 dmg and FREEZES every foe it hits for 2 s (DEX).",
+      "scale": {
+        "ult": {
+          "DEX": {
+            "mode": "flat",
+            "v": 1
+          }
+        }
+      }
+    },
+    "huojun": {
+      "basicDesc": "A quick single arrow (880 px): 7 dmg. Under Tide Quiver it is a glowing water arrow.",
+      "basicDescTh": "ยิงลูกธนูเร็วหนึ่งดอก (880 px): 7 ดาเมจ ระหว่างกระบอกธนูกระแสน้ำ จะกลายเป็นธนูน้ำเรืองแสง",
+      "stats": {
+        "basic": {
+          "dmg": 7
+        }
+      },
+      "ultDescTh": "ธนูน้ำยักษ์กลายเป็นคลื่นซัดไปตามแนวยาว (1100 x 160 px): ศัตรูทุกตัวในแนวรับ 55ดาเมจและติดสถานะเปียก 2 ระดับ (DEX)",
+      "ultDesc": "A giant water arrow becomes a rushing wave down a long line (1100 x 160 px): every foe in it takes 55 dmg and gets 2 WET levels (DEX).",
+      "scale": {
+        "ult": {
+          "DEX": {
+            "mode": "flat",
+            "v": 1
+          }
+        }
+      }
+    }
+  },
+  "drops": {},
+  "shops": {
+    "star": [
+      {
+        "item": "stamina_refill",
+        "price": 20,
+        "n": 1
+      },
+      {
+        "item": "ap_reset_scroll",
+        "price": 20,
+        "n": 1
+      },
+      {
+        "item": "exp_scroll",
+        "price": 30,
+        "n": 3
+      },
+      {
+        "item": "bp_xp_ticket_gold",
+        "price": 50,
+        "n": 1
+      },
+      {
+        "item": "starter_box_sw",
+        "price": 80,
+        "n": 1
+      },
+      {
+        "item": "starter_box_sp",
+        "price": 80,
+        "n": 1
+      },
+      {
+        "item": "starter_box_sh",
+        "price": 80,
+        "n": 1
+      },
+      {
+        "item": "starter_box_mc",
+        "price": 80,
+        "n": 1
+      },
+      {
+        "item": "starter_box_ac",
+        "price": 80,
+        "n": 1
+      },
+      {
+        "item": "starter_box_as",
+        "price": 80,
+        "n": 1
+      },
+      {
+        "item": "starter_box_gu",
+        "price": 80,
+        "n": 1
+      },
+      {
+        "item": "starter_box_bm",
+        "price": 80,
+        "n": 1
+      },
+      {
+        "item": "starter_box_ad",
+        "price": 80,
+        "n": 1
+      },
+      {
+        "item": "pet:mochi",
+        "price": 200,
+        "n": 1
+      },
+      {
+        "item": "pet:sparky",
+        "price": 200,
+        "n": 1
+      },
+      {
+        "item": "pet:hoot",
+        "price": 200,
+        "n": 1
+      },
+      {
+        "item": "pet:kumo",
+        "price": 500,
+        "n": 1
+      },
+      {
+        "item": "pet:bubbles",
+        "price": 500,
+        "n": 1
+      },
+      {
+        "item": "pet:taro",
+        "price": 500,
+        "n": 1
+      },
+      {
+        "item": "pet:pomchi",
+        "price": 100,
+        "n": 1
+      },
+      {
+        "item": "pet:nibbles",
+        "price": 100,
+        "n": 1
+      },
+      {
+        "item": "pet:sprout",
+        "price": 100,
+        "n": 1
+      }
+    ],
+    "daily": [
+      {
+        "item": "elixir_might",
+        "price": 1500,
+        "weight": 3
+      },
+      {
+        "item": "elixir_guard",
+        "price": 1500,
+        "weight": 3
+      },
+      {
+        "item": "elixir_swift",
+        "price": 1500,
+        "weight": 3
+      },
+      {
+        "item": "elixir_luck",
+        "price": 1500,
+        "weight": 2
+      },
+      {
+        "item": "elixir_wisdom",
+        "price": 1500,
+        "weight": 3
+      },
+      {
+        "item": "lucky_coin",
+        "price": 4500,
+        "weight": 2
+      },
+      {
+        "item": "camp_lantern",
+        "price": 1500,
+        "weight": 2
+      },
+      {
+        "item": "bubbling_tonic",
+        "price": 3500,
+        "weight": 2
+      },
+      {
+        "item": "stamina_cookie",
+        "price": 1500,
+        "weight": 2
+      },
+      {
+        "item": "exp_scroll_small",
+        "price": 3000,
+        "weight": 2
+      },
+      {
+        "item": "exp_scroll_large",
+        "price": 10000,
+        "weight": 1.5
+      }
+    ],
+    "specials": [
+      {
+        "item": "key_bronze",
+        "price": 3250
+      },
+      {
+        "item": "key_silver",
+        "price": 9000
+      },
+      {
+        "item": "material_crate",
+        "price": 6000
+      },
+      {
+        "item": "pet_food_bowl",
+        "price": 5500
+      },
+      {
+        "item": "firework",
+        "price": 3000
+      },
+      {
+        "item": "moon_cake",
+        "price": 5500
+      },
+      {
+        "item": "sk_scroll",
+        "price": 6000
+      }
+    ],
+    "supplies": [
+      {
+        "item": "stamina_potion",
+        "price": 5000
+      },
+      {
+        "item": "grand_stamina_potion",
+        "price": 9000
+      },
+      {
+        "item": "exp_scroll",
+        "price": 4500
+      },
+      {
+        "item": "pet_treat",
+        "price": 2500
+      }
+    ]
+  },
+  "books": {
+    "book1": {
+      "title": "Chronicle of Heroes",
+      "sub": "Heroes of the Campfire",
+      "blurb": "The six friends who lit the very first campfire in the Chronicle of Heroes.",
+      "art": "book1",
+      "currency": "moon",
+      "unlock": null,
+      "heroes": [
+        {
+          "id": "bram",
+          "price": 1000
+        },
+        {
+          "id": "mira",
+          "price": 1000
+        },
+        {
+          "id": "fen",
+          "price": 1000
+        },
+        {
+          "id": "rosa",
+          "price": 1000
+        },
+        {
+          "id": "gus",
+          "price": 1000
+        },
+        {
+          "id": "garrick",
+          "price": 1000
+        }
+      ]
+    },
+    "book2": {
+      "title": "Oath of the Peach Garden",
+      "sub": "Three Kingdoms",
+      "blurb": "Sworn brothers, a sleeping dragon and the young phoenix ride out of an old war chronicle.",
+      "art": "book2",
+      "currency": "star",
+      "unlock": {
+        "cost": 1000,
+        "currency": "moon"
+      },
+      "heroes": [
+        {
+          "id": "guanyu",
+          "price": 300
+        },
+        {
+          "id": "zhangfei",
+          "price": 300
+        },
+        {
+          "id": "zhaoyun",
+          "price": 300
+        },
+        {
+          "id": "zhugeliang",
+          "price": 300
+        },
+        {
+          "id": "machao",
+          "price": 300
+        },
+        {
+          "id": "pangtong",
+          "price": 300
+        },
+        {
+          "id": "huangzhong",
+          "price": 300
+        },
+        {
+          "id": "lubu",
+          "price": 60
+        }
+      ]
+    },
+    "book3": {
+      "title": "The Starlit Grimoire",
+      "sub": "Mages and Elves",
+      "blurb": "Witches, star mages and elf archmages whose spells still glow between the pages.",
+      "art": "book3",
+      "currency": "star",
+      "unlock": {
+        "cost": 1000,
+        "currency": "moon"
+      },
+      "heroes": [
+        {
+          "id": "yuki",
+          "price": 300
+        },
+        {
+          "id": "sera",
+          "price": 300
+        },
+        {
+          "id": "sora",
+          "price": 300
+        },
+        {
+          "id": "sumi",
+          "price": 300
+        },
+        {
+          "id": "solenne",
+          "price": 300
+        },
+        {
+          "id": "invo",
+          "price": 300
+        },
+        {
+          "id": "raija",
+          "price": 300
+        },
+        {
+          "id": "zenvoker",
+          "price": 300
+        },
+        {
+          "id": "brakka",
+          "price": 300
+        }
+      ]
+    },
+    "book4": {
+      "title": "Wanderers' Almanac",
+      "sub": "Tales from the Road",
+      "blurb": "Travellers, tinkers, peddlers and holy friars met on the long roads between the chapters.",
+      "art": "book4",
+      "currency": "star",
+      "unlock": {
+        "cost": 1000,
+        "currency": "moon"
+      },
+      "heroes": [
+        {
+          "id": "thorgar",
+          "price": 300
+        },
+        {
+          "id": "rei",
+          "price": 300
+        },
+        {
+          "id": "brynn",
+          "price": 300
+        },
+        {
+          "id": "ayame",
+          "price": 300
+        },
+        {
+          "id": "tobin",
+          "price": 300
+        },
+        {
+          "id": "barley",
+          "price": 300
+        },
+        {
+          "id": "nils",
+          "price": 300
+        },
+        {
+          "id": "oren",
+          "price": 300
+        },
+        {
+          "id": "aurel",
+          "price": 300
+        },
+        {
+          "id": "corin",
+          "price": 300
+        },
+        {
+          "id": "celine",
+          "price": 300
+        }
+      ]
+    }
+  },
+  "rules": {},
+  "pets": {
+    "sprout": {
+      "price": 1000000,
+      "stats": {
+        "mdef": 5,
+        "def": 5
+      }
+    },
+    "nibbles": {
+      "price": 1000000,
+      "stats": {
+        "hp": 10
+      }
+    },
+    "sparky": {
+      "price": 2000000,
+      "stats": {
+        "atk": 20,
+        "matk": 20
+      }
+    },
+    "mochi": {
+      "price": 2000000,
+      "stats": {
+        "hp": 15,
+        "def": 5
+      }
+    },
+    "hoot": {
+      "price": 2000000,
+      "stats": {
+        "mdef": 15,
+        "def": 15
+      }
+    },
+    "taro": {
+      "price": 5000000,
+      "stats": {
+        "summons": 1,
+        "def": 10
+      }
+    },
+    "bubbles": {
+      "price": 5000000,
+      "stats": {
+        "summons": 1,
+        "mdef": 10
+      }
+    },
+    "kumo": {
+      "price": 5000000
+    },
+    "pomchi": {
+      "price": 1000000,
+      "stats": {
+        "def": 10
+      }
+    },
+    "nbp_1": {
+      "stats": {
+        "matk": 50,
+        "int": 10
+      }
+    },
+    "nbp_2": {
+      "stats": {
+        "hp": 50,
+        "atk": 30
+      }
+    },
+    "nbp_3": {
+      "stats": {
+        "hp": 10,
+        "def": 50
+      }
+    },
+    "nbp_5": {
+      "stats": {
+        "atk": 50,
+        "crit": 5
+      }
+    },
+    "nbp_10": {
+      "stats": {
+        "hp": 150
+      }
+    },
+    "nbp_12": {
+      "stats": {
+        "def": 100,
+        "mdef": 50
+      }
+    },
+    "nbp_13": {
+      "stats": {
+        "atk": 30,
+        "hit": 30,
+        "spd": 15
+      }
+    },
+    "nbp_14": {
+      "stats": {
+        "matk": 30,
+        "mdef": 50
+      }
+    },
+    "nbp_26": {
+      "stats": {
+        "hp": 80,
+        "mdef": 50
+      }
+    },
+    "nbp_28": {
+      "stats": {
+        "hp": 30,
+        "matk": 30,
+        "spd": 10
+      }
+    },
+    "nbp_29": {
+      "stats": {
+        "crit": 5,
+        "lucky": 5,
+        "atk": 30
+      }
+    },
+    "nbp_39": {
+      "stats": {
+        "atk": 50,
+        "def": 30,
+        "hp": 30
+      }
+    },
+    "nbp_52": {
+      "stats": {
+        "def": 20,
+        "mdef": 20,
+        "hp": 80
+      }
+    },
+    "nbp_55": {
+      "stats": {
+        "crit": 3,
+        "flee": 50,
+        "atk": 20
+      }
+    },
+    "nbp_61": {
+      "stats": {
+        "atk": 20,
+        "spd": 30,
+        "crit": 10
+      }
+    },
+    "nbp_64": {
+      "stats": {
+        "hp": 50,
+        "mdef": 100
+      }
+    },
+    "nbp_66": {
+      "stats": {
+        "atk": 20,
+        "hit": 50,
+        "spd": 15
+      }
+    },
+    "nbp_83": {
+      "stats": {
+        "atk": 50,
+        "matk": 50
+      }
+    },
+    "nbp_85": {
+      "stats": {
+        "atk": 20,
+        "crit": 5,
+        "luk": 10
+      }
+    },
+    "nbp_102": {
+      "stats": {
+        "hp": 50,
+        "lucky": 10
+      }
+    },
+    "nbp_123": {
+      "stats": {
+        "hp": 120,
+        "atk": 20
+      }
+    },
+    "nbp_125": {
+      "stats": {
+        "atk": 100,
+        "hp": 30
+      }
+    },
+    "nbp_140": {
+      "stats": {
+        "atk": 50,
+        "def": 30,
+        "spd": 10
+      }
+    },
+    "nbp_151": {
+      "stats": {
+        "hp": 30,
+        "atk": 30,
+        "def": 20,
+        "lucky": 3
+      }
+    },
+    "wbp_thunder_qilin": {
+      "stats": {
+        "matk": 300,
+        "int": 20
+      }
+    },
+    "wbp_jade_dragon": {
+      "stats": {
+        "hp": 500
+      }
+    },
+    "wbp_black_tortoise": {
+      "stats": {
+        "hp": 300,
+        "def": 150,
+        "mdef": 150
+      }
+    },
+    "wbp_vermilion_phoenix": {
+      "stats": {
+        "atk": 150,
+        "matk": 150,
+        "str": 10,
+        "int": 10
+      }
+    },
+    "wbp_dream_baku": {
+      "stats": {
+        "matk": 300,
+        "mdef": 150
+      }
+    },
+    "wbp_lion_dog": {
+      "stats": {
+        "hp": 100,
+        "spd": 30,
+        "crit": 10
+      }
+    },
+    "wbp_scarab_pharaoh": {
+      "stats": {
+        "def": 300,
+        "atk": 50
+      }
+    },
+    "wbp_white_tiger": {
+      "stats": {
+        "atk": 100,
+        "crit": 15,
+        "spd": 30
+      }
+    },
+    "wbp_panda_sage": {
+      "stats": {
+        "hp": 150,
+        "matk": 100,
+        "def": 100,
+        "lucky": 10
+      }
+    }
+  },
+  "battlepass": {
+    "premiumPrice": 100,
+    "levels": {
+      "9": {
+        "premium": [
+          {
+            "pet": "nibbles"
+          }
+        ]
+      },
+      "18": {
+        "premium": [
+          {
+            "id": "dumpling",
+            "n": 3
+          }
+        ]
+      },
+      "25": {
+        "premium": [
+          {
+            "id": "exp_tome",
+            "n": 1
+          }
+        ]
+      },
+      "30": {
+        "premium": [
+          {
+            "pet": "sprout"
+          }
+        ]
+      },
+      "35": {
+        "premium": [
+          {
+            "id": "firework",
+            "n": 3
+          }
+        ]
+      },
+      "38": {
+        "premium": [
+          {
+            "id": "lucky_coin",
+            "n": 3
+          }
+        ]
+      },
+      "50": {
+        "premium": [
+          {
+            "id": "gingerbread",
+            "n": 3
+          }
+        ],
+        "free": [
+          {
+            "id": "star_token",
+            "n": 1
+          }
+        ]
+      },
+      "55": {
+        "premium": [
+          {
+            "id": "pet_food_bowl",
+            "n": 3
+          }
+        ],
+        "free": [
+          {
+            "id": "material_crate",
+            "n": 2
+          }
+        ]
+      },
+      "58": {
+        "premium": [
+          {
+            "id": "rice_ball",
+            "n": 3
+          }
+        ]
+      },
+      "60": {
+        "premium": [
+          {
+            "id": "gem_pouch",
+            "n": 1
+          }
+        ]
+      },
+      "65": {
+        "premium": [
+          {
+            "pet": "pomchi"
+          }
+        ]
+      },
+      "69": {
+        "premium": [
+          {
+            "id": "material_crate",
+            "n": 3
+          }
+        ]
+      },
+      "70": {
+        "premium": [
+          {
+            "id": "star_token",
+            "n": 10
+          }
+        ]
+      },
+      "71": {
+        "premium": [
+          {
+            "id": "gold_coin",
+            "n": 5000
+          }
+        ]
+      },
+      "75": {
+        "premium": [
+          {
+            "id": "star_token",
+            "n": 10
+          }
+        ]
+      },
+      "78": {
+        "premium": [
+          {
+            "id": "gold_coin",
+            "n": 10000
+          }
+        ]
+      },
+      "80": {
+        "premium": [
+          {
+            "id": "bp_xp_ticket_gold",
+            "n": 1
+          }
+        ],
+        "free": [
+          {
+            "id": "pet_treat",
+            "n": 3
+          }
+        ]
+      },
+      "81": {
+        "premium": [
+          {
+            "id": "gold_coin",
+            "n": 5500
+          }
+        ]
+      },
+      "85": {
+        "premium": [
+          {
+            "id": "star_token",
+            "n": 10
+          }
+        ]
+      },
+      "90": {
+        "premium": [
+          {
+            "id": "miners_pickaxe",
+            "n": 3
+          }
+        ]
+      },
+      "91": {
+        "premium": [
+          {
+            "id": "gold_coin",
+            "n": 10000
+          }
+        ]
+      },
+      "98": {
+        "premium": [
+          {
+            "id": "star_shard",
+            "n": 30
+          }
+        ]
+      },
+      "100": {
+        "premium": [
+          {
+            "id": "pet_egg",
+            "n": 1
+          }
+        ],
+        "free": [
+          {
+            "id": "star_token",
+            "n": 1
+          }
+        ]
+      }
+    }
+  },
+  "boxes": {
+    "silver_box": {
+      "groups": [
+        {
+          "mode": "pick",
+          "chance": 100,
+          "label": "Treat",
+          "rolls": [
+            1,
+            1
+          ],
+          "entries": [
+            {
+              "item": "exp_scroll",
+              "n": [
+                1,
+                2
+              ]
+            },
+            {
+              "item": "stamina_potion",
+              "n": [
+                1,
+                2
+              ]
+            },
+            {
+              "item": "star_shard",
+              "n": [
+                1,
+                2
+              ]
+            },
+            {
+              "item": "pet_treat",
+              "n": [
+                1,
+                2
+              ]
+            },
+            {
+              "item": "bubbling_tonic",
+              "n": [
+                1,
+                2
+              ]
+            }
+          ]
+        },
+        {
+          "mode": "all",
+          "chance": 100,
+          "label": "Blue gear + materials",
+          "entries": [
+            {
+              "gear": "rare"
+            },
+            {
+              "gear": "rare",
+              "p": 35
+            },
+            {
+              "mats": [
+                3,
+                5
+              ],
+              "act": 2
+            }
+          ]
+        },
+        {
+          "mode": "all",
+          "chance": 100,
+          "label": "Sun Tokens",
+          "entries": [
+            {
+              "item": "gold_coin",
+              "n": [
+                150,
+                320
+              ],
+              "step": 5
+            }
+          ]
+        }
+      ]
+    },
+    "gem_pouch": {
+      "groups": [
+        {
+          "mode": "pick",
+          "chance": 100,
+          "label": "Gem",
+          "rolls": [
+            1,
+            1
+          ],
+          "entries": [
+            {
+              "gear": "rare",
+              "slot": "gem",
+              "w": 95
+            }
+          ]
+        },
+        {
+          "mode": "all",
+          "chance": 100,
+          "label": "Gem shards",
+          "entries": [
+            {
+              "item": "ruby_shard",
+              "n": [
+                1,
+                3
+              ],
+              "p": 45
+            },
+            {
+              "item": "sapphire_shard",
+              "n": [
+                1,
+                3
+              ],
+              "p": 45
+            },
+            {
+              "item": "emerald_shard",
+              "n": [
+                1,
+                3
+              ],
+              "p": 45
+            },
+            {
+              "item": "amethyst_shard",
+              "n": [
+                1,
+                3
+              ],
+              "p": 45
+            },
+            {
+              "item": "topaz_shard",
+              "n": [
+                1,
+                3
+              ],
+              "p": 45
+            },
+            {
+              "item": "diamond",
+              "n": [
+                1,
+                1
+              ],
+              "p": 1
+            }
+          ]
+        }
+      ]
+    },
+    "snow_globe": {
+      "groups": [
+        {
+          "mode": "pick",
+          "chance": 100,
+          "label": "Winter treat",
+          "rolls": [
+            1,
+            1
+          ],
+          "entries": [
+            {
+              "item": "candy_cane",
+              "n": [
+                2,
+                3
+              ]
+            },
+            {
+              "item": "gingerbread",
+              "n": [
+                2,
+                3
+              ]
+            },
+            {
+              "item": "hot_cocoa",
+              "n": [
+                2,
+                3
+              ]
+            },
+            {
+              "item": "stamina_cookie",
+              "n": [
+                2,
+                3
+              ]
+            }
+          ]
+        },
+        {
+          "mode": "all",
+          "chance": 100,
+          "label": "Frost materials",
+          "entries": [
+            {
+              "item": "frost_crystal",
+              "n": [
+                1,
+                3
+              ]
+            },
+            {
+              "item": "moon_stone",
+              "n": [
+                1,
+                1
+              ],
+              "p": 40
+            }
+          ]
+        },
+        {
+          "mode": "all",
+          "chance": 100,
+          "label": "Sun Tokens",
+          "entries": [
+            {
+              "item": "gold_coin",
+              "n": [
+                60,
+                160
+              ],
+              "step": 5
+            }
+          ]
+        }
+      ]
+    },
+    "present_box": {
+      "groups": [
+        {
+          "mode": "pick",
+          "chance": 100,
+          "label": "Goodies",
+          "rolls": [
+            3,
+            5
+          ],
+          "entries": [
+            {
+              "item": "stamina_potion",
+              "n": [
+                1,
+                1
+              ],
+              "w": 3
+            },
+            {
+              "item": "exp_scroll",
+              "n": [
+                1,
+                1
+              ],
+              "w": 3
+            },
+            {
+              "item": "exp_scroll_large",
+              "n": [
+                1,
+                1
+              ]
+            },
+            {
+              "item": "elixir_might",
+              "n": [
+                1,
+                1
+              ]
+            },
+            {
+              "item": "elixir_guard",
+              "n": [
+                1,
+                1
+              ]
+            },
+            {
+              "item": "elixir_swift",
+              "n": [
+                1,
+                1
+              ]
+            },
+            {
+              "item": "elixir_luck",
+              "n": [
+                1,
+                1
+              ]
+            },
+            {
+              "item": "elixir_wisdom",
+              "n": [
+                1,
+                1
+              ]
+            },
+            {
+              "item": "lucky_coin",
+              "n": [
+                1,
+                1
+              ]
+            },
+            {
+              "item": "star_shard",
+              "n": [
+                1,
+                1
+              ],
+              "w": 2
+            },
+            {
+              "item": "key_bronze",
+              "n": [
+                1,
+                1
+              ],
+              "w": 1.5
+            },
+            {
+              "item": "key_silver",
+              "n": [
+                1,
+                1
+              ]
+            },
+            {
+              "item": "bp_xp_ticket",
+              "n": [
+                1,
+                1
+              ],
+              "w": 1.5
+            },
+            {
+              "item": "pet_food_bowl",
+              "n": [
+                1,
+                1
+              ]
+            },
+            {
+              "item": "cake_slice",
+              "n": [
+                1,
+                1
+              ],
+              "w": 2
+            },
+            {
+              "item": "firework",
+              "n": [
+                1,
+                1
+              ]
+            },
+            {
+              "item": "moon_cake",
+              "n": [
+                1,
+                1
+              ]
+            },
+            {
+              "item": "phoenix_feather",
+              "n": [
+                1,
+                1
+              ],
+              "w": 0.3
+            }
+          ]
+        },
+        {
+          "mode": "all",
+          "chance": 100,
+          "label": "Sun Tokens",
+          "entries": [
+            {
+              "item": "gold_coin",
+              "n": [
+                100,
+                300
+              ],
+              "step": 5
+            }
+          ]
+        }
+      ]
+    },
+    "gold_pouch": {
+      "groups": [
+        {
+          "mode": "all",
+          "chance": 100,
+          "label": "Sun Tokens",
+          "entries": [
+            {
+              "item": "gold_coin",
+              "n": [
+                100,
+                300
+              ],
+              "step": 10
+            }
+          ]
+        }
+      ]
+    },
+    "gold_chest_small": {
+      "groups": [
+        {
+          "mode": "all",
+          "chance": 100,
+          "label": "Sun Tokens",
+          "entries": [
+            {
+              "item": "gold_coin",
+              "n": [
+                500,
+                1500
+              ],
+              "step": 10
+            }
+          ]
+        }
+      ]
+    },
+    "legendary_box": {
+      "groups": [
+        {
+          "mode": "all",
+          "chance": 100,
+          "label": "Guaranteed",
+          "entries": [
+            {
+              "gear": "common"
+            }
+          ]
+        }
+      ]
+    },
+    "golden_box": {
+      "groups": [
+        {
+          "mode": "all",
+          "chance": 100,
+          "label": "Blue gear + materials",
+          "entries": [
+            {
+              "gear": "common",
+              "p": 40
+            },
+            {
+              "mats": [
+                3,
+                5
+              ],
+              "act": 1
+            }
+          ]
+        },
+        {
+          "mode": "pick",
+          "chance": 35,
+          "label": "Potion or scroll",
+          "rolls": [
+            1,
+            1
+          ],
+          "entries": [
+            {
+              "item": "grand_stamina_potion",
+              "n": [
+                1,
+                1
+              ],
+              "w": 20
+            },
+            {
+              "item": "exp_scroll",
+              "n": [
+                1,
+                1
+              ],
+              "w": 40
+            },
+            {
+              "item": "stamina_potion",
+              "n": [
+                1,
+                1
+              ],
+              "w": 40
+            }
+          ]
+        },
+        {
+          "mode": "pick",
+          "chance": 25,
+          "label": "Shard or key",
+          "rolls": [
+            1,
+            1
+          ],
+          "entries": [
+            {
+              "item": "star_shard",
+              "n": [
+                1,
+                2
+              ]
+            },
+            {
+              "item": "key_bronze",
+              "n": [
+                1,
+                2
+              ]
+            }
+          ]
+        },
+        {
+          "mode": "all",
+          "chance": 100,
+          "label": "Sun Tokens",
+          "entries": [
+            {
+              "item": "gold_coin",
+              "n": [
+                120,
+                260
+              ],
+              "step": 5
+            }
+          ]
+        }
+      ]
+    },
+    "wooden_box": {
+      "groups": [
+        {
+          "mode": "pick",
+          "chance": 100,
+          "label": "Gear or a snack",
+          "rolls": [
+            1,
+            1
+          ],
+          "entries": [
+            {
+              "gear": "common",
+              "w": 41.25
+            },
+            {
+              "item": "cake_slice",
+              "n": [
+                1,
+                2
+              ],
+              "w": 4.5
+            },
+            {
+              "item": "hot_cocoa",
+              "n": [
+                1,
+                2
+              ],
+              "w": 4.5
+            },
+            {
+              "item": "apple_pie",
+              "n": [
+                1,
+                2
+              ],
+              "w": 4.5
+            },
+            {
+              "item": "rice_ball",
+              "n": [
+                1,
+                2
+              ],
+              "w": 4.5
+            },
+            {
+              "item": "dumpling",
+              "n": [
+                1,
+                2
+              ],
+              "w": 4.5
+            },
+            {
+              "item": "tea_cup",
+              "n": [
+                1,
+                2
+              ],
+              "w": 4.5
+            },
+            {
+              "item": "candy_cane",
+              "n": [
+                1,
+                2
+              ],
+              "w": 4.5
+            },
+            {
+              "item": "gingerbread",
+              "n": [
+                1,
+                2
+              ],
+              "w": 4.5
+            },
+            {
+              "item": "moon_cake",
+              "n": [
+                1,
+                2
+              ],
+              "w": 4.5
+            },
+            {
+              "item": "stamina_cookie",
+              "n": [
+                1,
+                2
+              ],
+              "w": 4.5
+            }
+          ]
+        },
+        {
+          "mode": "all",
+          "chance": 100,
+          "label": "Materials + Sun Tokens",
+          "entries": [
+            {
+              "mats": [
+                1,
+                3
+              ]
+            },
+            {
+              "item": "gold_coin",
+              "n": [
+                20,
+                60
+              ],
+              "step": 5
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "keys": {},
+  "story": {
+    "s7": {
+      "firstReward": {
+        "items": [
+          {
+            "id": "gold_coin",
+            "n": 300
+          },
+          {
+            "id": "troll_hide",
+            "n": 2
+          },
+          {
+            "id": "monster_fang",
+            "n": 2
+          }
+        ]
+      }
+    },
+    "s11": {
+      "firstReward": {
+        "items": [
+          {
+            "id": "gold_coin",
+            "n": 500
+          },
+          {
+            "id": "beast_horn",
+            "n": 3
+          },
+          {
+            "id": "star_token",
+            "n": 1
+          },
+          {
+            "id": "blackback_fang",
+            "n": 1
+          }
+        ]
+      }
+    }
+  },
+  "costumes": {},
+  "items": {
+    "gingerbread": {
+      "stamina": 3
+    },
+    "moon_cake": {
+      "stamina": 3
+    },
+    "candy_cane": {
+      "stamina": 2
+    },
+    "rice_ball": {
+      "stamina": 2
+    },
+    "apple_pie": {
+      "stamina": 5
+    },
+    "hot_cocoa": {
+      "stamina": 3
+    },
+    "cake_slice": {
+      "stamina": 4
+    },
+    "stamina_cookie": {
+      "stamina": 3
+    },
+    "minor_stamina_potion": {
+      "stamina": 2
+    },
+    "mega_stamina_potion": {
+      "desc": "+20 ATpower",
+      "descTh": "+20 ATpower",
+      "amount": 20,
+      "stamina": 20
+    },
+    "grand_stamina_potion": {
+      "amount": 10,
+      "stamina": 10,
+      "descTh": "+10 ATpower (พลังประลอง PvP) เติมเกิน 20 ได้ (สูงสุด 99)",
+      "desc": "+10 ATpower (PvP energy). Can go above 20 (max 99)."
+    },
+    "hunt:iron_sword": {
+      "stats": {},
+      "sheetStats": {
+        "STR": 5,
+        "Damage": 20
+      }
+    },
+    "hunt:wooden_spear": {
+      "stats": {},
+      "sheetStats": {
+        "AGI": 5,
+        "Damage": 18
+      }
+    },
+    "hunt:hunting_bow": {
+      "stats": {},
+      "sheetStats": {
+        "DEX": 5,
+        "Damage": 12
+      }
+    },
+    "hunt:twin_knives": {
+      "stats": {},
+      "sheetStats": {
+        "AGI": 2,
+        "SPD": 2,
+        "LUK": 1,
+        "Critical": 3,
+        "Damage": 10
+      }
+    },
+    "hunt:peach_staff": {
+      "stats": {
+        "matk": 20
+      },
+      "sheetStats": {
+        "INT": 5
+      }
+    },
+    "hunt:buckler_sabre": {
+      "stats": {},
+      "sheetStats": {
+        "Armor": 20,
+        "DEF": 5,
+        "Damage": 15
+      }
+    },
+    "hunt:iron_hammer": {
+      "stats": {},
+      "sheetStats": {
+        "HP": 5,
+        "STR": 2,
+        "Damage": 17
+      }
+    },
+    "hunt:clay_bomb": {
+      "stats": {},
+      "sheetStats": {
+        "Damage": 50
+      }
+    },
+    "hunt:bamboo_gun": {
+      "stats": {},
+      "sheetStats": {
+        "DEX": 5,
+        "Damage": 15
+      }
+    },
+    "hunt:padded_coat": {
+      "stats": {},
+      "sheetStats": {
+        "HP": 5,
+        "DEF": 3,
+        "Armor": 30
+      }
+    },
+    "hunt:straw_cape": {
+      "stats": {
+        "mdef": 15
+      },
+      "sheetStats": {
+        "Armor": 10,
+        "SPD": 3,
+        "AGI": 2
+      }
+    },
+    "hunt:copper_ring": {
+      "stats": {
+        "matk": 10
+      },
+      "sheetStats": {
+        "HP": 3,
+        "DEF": 2,
+        "Damage": 10
+      }
+    },
+    "hunt:wood_charm": {
+      "stats": {},
+      "sheetStats": {
+        "MaxHP": 30,
+        "HP": 3,
+        "Armor": 5
+      }
+    },
+    "hunt:plain_jade": {
+      "stats": {},
+      "sheetStats": {
+        "Critical": 3,
+        "Armor": 5,
+        "HP": 2,
+        "DEF": 2
+      }
+    },
+    "hunt:yt_blade": {
+      "stats": {
+        "atk": 50
+      },
+      "sheetStats": {
+        "HP": 5,
+        "STR": 5
+      }
+    },
+    "hunt:yt_spear": {
+      "stats": {
+        "atk": 45
+      },
+      "sheetStats": {
+        "AGI": 5,
+        "SPD": 5
+      }
+    },
+    "hunt:yt_bow": {
+      "stats": {
+        "atk": 40
+      },
+      "sheetStats": {
+        "DEX": 5,
+        "SPD": 5
+      }
+    },
+    "hunt:yt_knives": {
+      "stats": {
+        "atk": 25
+      },
+      "sheetStats": {
+        "LUK": 5,
+        "AGI": 5
+      }
+    },
+    "hunt:yt_staff": {
+      "stats": {
+        "matk": 50
+      },
+      "sheetStats": {
+        "INT": 5,
+        "SPD": 5
+      }
+    },
+    "hunt:yt_guard": {
+      "stats": {
+        "atk": 40
+      },
+      "sheetStats": {
+        "HP": 5,
+        "DEF": 5
+      }
+    },
+    "hunt:yt_hammer": {
+      "stats": {
+        "atk": 45
+      },
+      "sheetStats": {
+        "HP": 5,
+        "STR": 5
+      }
+    },
+    "hunt:yt_bomb": {
+      "stats": {
+        "atk": 120
+      }
+    },
+    "hunt:yt_cannon": {
+      "stats": {
+        "atk": 40
+      },
+      "sheetStats": {
+        "AGI": 5,
+        "LUK": 5
+      }
+    },
+    "hunt:yt_armor": {
+      "stats": {},
+      "sheetStats": {
+        "HP": 10,
+        "DEF": 3,
+        "INT": 3,
+        "Armor": 50,
+        "M.Def": 15
+      }
+    },
+    "hunt:yt_cloak": {
+      "stats": {
+        "mdef": 50
+      },
+      "sheetStats": {
+        "HP": 5,
+        "AGI": 5,
+        "SPD": 5,
+        "Armor": 15
+      }
+    },
+    "hunt:yt_ring": {
+      "stats": {
+        "atk": 20,
+        "matk": 20
+      },
+      "sheetStats": {
+        "Hit": 15,
+        "Critical": 3
+      }
+    },
+    "hunt:yt_amulet": {
+      "stats": {},
+      "sheetStats": {
+        "HP": 10,
+        "MaxHP": 50,
+        "Armor": 15
+      }
+    },
+    "hunt:yt_jewel": {
+      "stats": {},
+      "sheetStats": {
+        "HP": 10,
+        "INT": 3,
+        "DEF": 3,
+        "Armor": 15,
+        "M.Def": 15
+      }
+    },
+    "hunt:zm_jade_plate": {
+      "stats": {},
+      "sheetStats": {
+        "Armor": 150,
+        "HP": 15,
+        "M.Def": 50
+      }
+    },
+    "hunt:zm_jade_scale": {
+      "stats": {},
+      "sheetStats": {
+        "Armor": 100,
+        "HP": 5,
+        "AGI": 5,
+        "SPD": 5,
+        "M.Def": 65
+      }
+    },
+    "hunt:zm_jade_robe": {
+      "stats": {},
+      "sheetStats": {
+        "Armor": 50,
+        "M.Def": 150,
+        "INT": 10,
+        "HP": 5
+      },
+      "jobs": [
+        "AC",
+        "AD",
+        "GU"
+      ]
+    },
+    "hunt:zm_dead_plate": {
+      "recipe": {
+        "ex_ghost_jade": 18,
+        "ex_cursed_bone": 7,
+        "iron_ore": 17,
+        "leather": 9,
+        "ex_ghostfire": 5
+      },
+      "stats": {},
+      "sheetStats": {
+        "HP": 20,
+        "Armor": 200,
+        "M.Def": 80
+      }
+    },
+    "hunt:zm_dead_brig": {
+      "stats": {},
+      "sheetStats": {
+        "HP": 10,
+        "AGI": 5,
+        "SPD": 5,
+        "Armor": 125,
+        "M.Def": 80
+      },
+      "recipe": {
+        "ex_rotten_cloth": 13,
+        "ex_cursed_bone": 6,
+        "leather": 13,
+        "iron_ore": 10,
+        "ex_ghostfire": 4
+      }
+    },
+    "hunt:zm_dead_robe": {
+      "stats": {},
+      "sheetStats": {
+        "INT": 20,
+        "HP": 10,
+        "M.Def": 200,
+        "Armor": 80
+      },
+      "recipe": {
+        "ex_rotten_cloth": 17,
+        "ex_cursed_bone": 5,
+        "silk_thread": 9,
+        "cloth": 7,
+        "ex_ghostfire": 8
+      }
+    },
+    "hunt:mk_king_ring": {
+      "stats": {
+        "atk": 10
+      },
+      "sheetStats": {
+        "STR": 5
+      }
+    },
+    "hunt:mk_pearl_ring": {
+      "stats": {
+        "matk": 10
+      },
+      "sheetStats": {
+        "INT": 5
+      }
+    },
+    "hunt:mk_vine_ring": {
+      "stats": {},
+      "sheetStats": {
+        "AGI": 5,
+        "Flee": 10,
+        "Speed": 2
+      }
+    },
+    "hunt:mk_fang_lace": {
+      "stats": {},
+      "sheetStats": {
+        "DEF": 3,
+        "INT": 3,
+        "Armor": 10,
+        "M.Def": 10
+      }
+    },
+    "hunt:mk_tail_band": {
+      "stats": {},
+      "sheetStats": {
+        "HP": 10,
+        "MaxHP": 30,
+        "Armor": 10,
+        "M.Def": 5
+      }
+    },
+    "hunt:mk_king_jade": {
+      "stats": {},
+      "sheetStats": {
+        "AGI": 5,
+        "Critical": 2,
+        "Speed": 3,
+        "Armor": 10,
+        "M.Def": 5
+      }
+    },
+    "hunt:mk_drop_ring": {
+      "stats": {},
+      "sheetStats": {
+        "HP": 10,
+        "MaxHP": 30
+      },
+      "recipe": {
+        "ex_fall_pearl": 17,
+        "ex_spirit_vine": 5,
+        "silver_ore": 10,
+        "ex_golden_hair": 5
+      }
+    },
+    "hunt:mk_hug_ring": {
+      "stats": {},
+      "sheetStats": {
+        "Damage": 25,
+        "M.Def": 15,
+        "Armor": 15,
+        "M.Dmg": 25
+      }
+    },
+    "hunt:mk_stone_ring": {
+      "stats": {},
+      "sheetStats": {
+        "Lucky": 5,
+        "Flee": 20,
+        "Counter": 5,
+        "Block": 5
+      },
+      "recipe": {
+        "ex_spirit_vine": 8,
+        "ex_fall_pearl": 12,
+        "sapphire_shard": 7,
+        "ex_golden_hair": 8
+      }
+    },
+    "hunt:mk_cloud_amulet": {
+      "stats": {},
+      "sheetStats": {
+        "HP": 10,
+        "DEF": 3,
+        "INT": 3,
+        "Armor": 25,
+        "M.Def": 25,
+        "MaxHP": 10
+      }
+    },
+    "hunt:mk_bead_band": {
+      "stats": {},
+      "sheetStats": {
+        "SPD": 10,
+        "AGI": 5,
+        "Armor": 10,
+        "M.Def": 10,
+        "Flee": 10,
+        "Speed": 10
+      }
+    },
+    "hunt:mk_wind_gourd": {
+      "stats": {},
+      "sheetStats": {
+        "HP": 10,
+        "MaxHP": 50,
+        "Armor": 10,
+        "M.Def": 10
+      },
+      "recipe": {
+        "ex_spirit_vine": 15,
+        "ex_monkey_fur": 8,
+        "sapphire_shard": 4,
+        "ex_golden_hair": 4
+      }
+    },
+    "hunt:bb_cloak": {
+      "sheetStats": {
+        "LUK": 5,
+        "Armor": 10,
+        "M.Def": 10
+      }
+    },
+    "hunt:bb_ring": {
+      "sheetStats": {
+        "Damage": 15
+      }
+    }
+  },
+  "worldboss": {},
+  "boardRewards": {},
+  "crafts": {},
+  "savedAt": "2026-11-06T15:15:18.572Z"
+}
