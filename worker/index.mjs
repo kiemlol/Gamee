@@ -96,6 +96,25 @@ function connectSocket(request, api) {
 export default {
   async fetch(request,env) {
     const path = new URL(request.url).pathname;
+    const uploadPrefix = '/_assets-upload/';
+    if (path.startsWith(uploadPrefix)) {
+      if (request.method !== 'PUT' || !env.ASSET_UPLOAD_KEY || request.headers.get('X-Asset-Upload-Key') !== env.ASSET_UPLOAD_KEY) return new Response('Forbidden',{status:403});
+      if (!env.BUCKET) return new Response('Asset storage unavailable',{status:503});
+      const key = decodeURIComponent(path.slice(uploadPrefix.length));
+      if (!key.startsWith('assets/') || key.includes('..') || Number(request.headers.get('Content-Length') || 0) > 8*1024*1024) return new Response('Invalid asset',{status:400});
+      await env.BUCKET.put(key,request.body,{httpMetadata:{contentType:request.headers.get('Content-Type') || 'application/octet-stream'}});
+      return Response.json({ok:true,key});
+    }
+    if (path.startsWith('/assets/') && env.BUCKET && ['GET','HEAD'].includes(request.method)) {
+      const key = decodeURIComponent(path.slice(1));
+      const object = request.method === 'HEAD' ? await env.BUCKET.head(key) : await env.BUCKET.get(key);
+      if (object) {
+        const headers = new Headers();object.writeHttpMetadata(headers);
+        headers.set('ETag',object.httpEtag);
+        headers.set('Cache-Control',key.endsWith('.json') ? 'no-cache' : 'public, max-age=86400');
+        return new Response(request.method === 'HEAD' ? null : object.body,{headers});
+      }
+    }
     if (path.startsWith('/api/') || path.startsWith('/auth/') || path === '/ws') {
       if (!env.DB) return Response.json({ok:false,error:'Database binding DB is unavailable'},{status:503});
       const api = getApi(env.DB);

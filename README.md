@@ -17,7 +17,7 @@ Game assets are included locally; the original game host is not required at runt
 The Node backend uses a local SQLite database. See `server/README.md` for its
 implemented API contracts, persistence, configuration, and limitations.
 
-No npm dependencies are needed to run the Node server. Run `npm ci` before building the hosted Worker.
+No npm dependencies are needed to run the Node server. Run `npm ci` before tests or building the hosted Worker. Hosted builds store large game assets in the private R2 binding `BUCKET`; the portable Node server continues to use the included local assets.
 
 ## Source layout
 

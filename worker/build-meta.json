@@ -2133,7 +2133,7 @@
           "bytesInOutput": 743
         },
         "worker/index.mjs": {
-          "bytesInOutput": 2991
+          "bytesInOutput": 3981
         },
         "dist/src/game/gacha.js": {
           "bytesInOutput": 2221
@@ -2142,7 +2142,7 @@
           "bytesInOutput": 969
         }
       },
-      "bytes": 9547774
+      "bytes": 9548764
     }
   }
 }

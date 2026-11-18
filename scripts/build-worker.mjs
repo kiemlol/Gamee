@@ -6,11 +6,12 @@ import path from 'node:path';
 const root = fileURLToPath(new URL('../',import.meta.url));
 const dist = path.join(root,'dist');
 const client = path.join(dist,'client');
+const manifest = JSON.parse(await readFile(path.join(root,'.openai/hosting.json'),'utf8'));
 await mkdir(path.join(dist,'server'),{recursive:true});
 await rm(client,{recursive:true,force:true});
 await mkdir(client,{recursive:true});
 for (const entry of await readdir(dist,{withFileTypes:true})) {
-  if (['client','server','.openai'].includes(entry.name)) continue;
+  if (['client','server','.openai'].includes(entry.name) || (entry.name === 'assets' && manifest.r2)) continue;
   await cp(path.join(dist,entry.name),path.join(client,entry.name),{recursive:true});
 }
 const result = await build({
@@ -35,12 +36,12 @@ await writeFile(path.join(dist,'server/wrangler.json'),JSON.stringify({
   main: './index.js',
   compatibility_date: '2026-11-01',
   assets:{directory:'../client',binding:'ASSETS',run_worker_first:true},
+  r2_buckets:[{binding:'BUCKET',bucket_name:'samkok-independent-assets'}],
   d1_databases:[{binding:'DB',database_name:'samkok-independent-server',migrations_dir:'../../drizzle'}]
 },null,2)+'\n');
 await writeFile(path.join(root,'worker/build-meta.json'),JSON.stringify({
   inputs:Object.keys(result.metafile.inputs),
   outputs:result.metafile.outputs
 },null,2)+'\n');
-const manifest = JSON.parse(await readFile(path.join(root,'.openai/hosting.json'),'utf8'));
 if (!manifest.project_id) throw new Error('Hosting manifest has no project_id');
 console.log('Built Worker API with static client and D1 binding DB.');

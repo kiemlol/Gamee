@@ -46,3 +46,7 @@ node --test server/*.test.mjs
 ```
 
 Tests cover account/session isolation, persistent SQLite reopen, save conflicts and duplicate delivery, actual shared-rule gacha charging/idempotency, actual action tapes, HTTP asset MIME types and live WebSocket auth/chat/ping/PvP forwarding. Separate PvP and world-event tests exercise the portable services. `scripts/smoke-worker.mjs` checks the built Worker with a SQLite-backed D1 fixture; it is not proof of a live Cloudflare deployment.
+
+## Hosted asset storage
+
+The hosted Worker serves `/assets/` from R2 `BUCKET`, keeping the deployment bundle small. An administrative PUT route at `/_assets-upload/assets/...` requires the secret `ASSET_UPLOAD_KEY` through `X-Asset-Upload-Key`. The secret is stored only in the hosting environment; it is absent from client code and the source archive. Remove that environment key after asset import to disable upload. The portable Node server serves the same assets directly from disk.
