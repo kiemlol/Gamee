@@ -1,0 +1,107 @@
+{
+  "old_version": "eb72336e322b",
+  "current_version": "1e1bb17917d1",
+  "observed_at": "2026-12-02",
+  "downloaded_files": 731,
+  "changes": [
+    {
+      "path": "data/balance_overrides.json",
+      "status": "changed",
+      "bytes": 184748
+    },
+    {
+      "path": "data/explore_story.js",
+      "status": "changed",
+      "bytes": 86207
+    },
+    {
+      "path": "data/heroes.js",
+      "status": "changed",
+      "bytes": 579167
+    },
+    {
+      "path": "data/heroes_bitmon.js",
+      "status": "added",
+      "bytes": 26200
+    },
+    {
+      "path": "game/abilities.js",
+      "status": "changed",
+      "bytes": 53280
+    },
+    {
+      "path": "game/abilities_bitmon.js",
+      "status": "added",
+      "bytes": 179166
+    },
+    {
+      "path": "game/boss_signatures.js",
+      "status": "changed",
+      "bytes": 13284
+    },
+    {
+      "path": "game/cloud_save.js",
+      "status": "changed",
+      "bytes": 16130
+    },
+    {
+      "path": "game/gacha_net.js",
+      "status": "local-adaptation-only",
+      "bytes": 2920
+    },
+    {
+      "path": "game/hud.js",
+      "status": "changed",
+      "bytes": 18531
+    },
+    {
+      "path": "game/mail.js",
+      "status": "changed",
+      "bytes": 14668
+    },
+    {
+      "path": "game/online.js",
+      "status": "changed",
+      "bytes": 31408
+    },
+    {
+      "path": "game/player.js",
+      "status": "changed",
+      "bytes": 72859
+    },
+    {
+      "path": "game/profile.js",
+      "status": "changed",
+      "bytes": 89617
+    },
+    {
+      "path": "game/training.js",
+      "status": "changed",
+      "bytes": 16477
+    },
+    {
+      "path": "scenes/hub.js",
+      "status": "changed",
+      "bytes": 86302
+    },
+    {
+      "path": "scenes/hub_npc.js",
+      "status": "changed",
+      "bytes": 67896
+    },
+    {
+      "path": "scenes/mailbox.js",
+      "status": "changed",
+      "bytes": 22458
+    }
+  ],
+  "api_added": [
+    "/api/guest"
+  ],
+  "api_removed": [],
+  "limits": [
+    "Static source inspection only. No production login or account mutations.",
+    "Only declared preload plus recursive literal import dependencies and known override/rig JSON were retrieved. Unreferenced prototype pages were not treated as shipped main game updates.",
+    "No automatic CBT compensation campaign should be granted on the independent server; only ticket-mail support is upstream client behavior."
+  ]
+}

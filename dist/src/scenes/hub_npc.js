@@ -12,6 +12,8 @@ import { HEROES } from '../data/heroes.js';
 import { heroInfo } from './hub_ui.js';
 import { speechBubble } from './hub_ui.js';
 import { SEATS, DUMMY, FIRE, clampWalk, randomPoint } from './hub_layout.js';
+import { bitmonDirOf, bitmonWalkFrame } from '../data/heroes_bitmon.js';   // Bitmon b001..b020: their own 8-direction walk
+import { assets } from '../core/assets.js';
 import { drawPip } from '../game/companion.js';
 import { drawKuri } from '../game/abilities_barley.js';
 import { drawTofu } from '../game/abilities_nils.js';
@@ -440,7 +442,13 @@ export class HubActor {
     else if (this.hop > 4) F = animFrame(this.heroId, 'dash', 0, { u: 0.3 });
     else F = animFrame(this.heroId, 'idle', t * (this.sitting ? 0.7 : 1) + this.bob);
     const rot = this.moving ? this.facing * 0.06 : 0;
-    drawActor(ctx, this._rigSt || (this._rigSt = {}), this.heroId, { F, action: F.action, now: t, speed: this.moving ? Math.hypot(this.vx || 0, this.vy || 0) : 0 },
+    // BITMON (b001..b020, user 2026-11-17 "ให้เดิน 8 ทิศ"): while they walk they are drawn from their OWN direction set
+    // (4 drawn views + their mirrors = 8 ways), so they really turn instead of only flipping left / right.
+    const bdir = this.hero && this.hero.kitId === 'bitmon' && this.moving && !this.act
+      ? bitmonWalkFrame(this.heroId, bitmonDirOf(Math.atan2(this.vy || 0, this.vx || 0)), Math.floor(this.animT * 9)) : null;
+    if (bdir && assets.has(bdir)) {
+      drawSprite(ctx, bdir, this.x, this.y + oy - this.hop, { h: HERO_H * heroDrawScale(this.heroId), sx, sy, rot: 0 });
+    } else drawActor(ctx, this._rigSt || (this._rigSt = {}), this.heroId, { F, action: F.action, now: t, speed: this.moving ? Math.hypot(this.vx || 0, this.vy || 0) : 0 },
       this.x, this.y + oy - this.hop, { h: HERO_H * heroDrawScale(this.heroId), flip: this.facing < 0, sx, sy, rot, ghosts: false, flash: this.flashT > 0 ? this.flashT * 3 : 0 });
     // V5: Milo's bird Pip circles over his shoulder (pecks along when he trains on the dummy)
     if (this.hero && this.hero.pip) {

@@ -107,7 +107,10 @@ export default {
     }
     if (path.startsWith('/assets/') && env.BUCKET && ['GET','HEAD'].includes(request.method)) {
       const key = decodeURIComponent(path.slice(1));
-      const object = request.method === 'HEAD' ? await env.BUCKET.head(key) : await env.BUCKET.get(key);
+      const version = new URL(request.url).searchParams.get('v');
+      const read = candidate => request.method === 'HEAD' ? env.BUCKET.head(candidate) : env.BUCKET.get(candidate);
+      const versioned = key.endsWith('.bin') && /^[a-f0-9]{8,64}$/.test(version || '') ? await read(`${key}.v-${version}`) : null;
+      const object = versioned || await read(key);
       if (object) {
         const headers = new Headers();object.writeHttpMetadata(headers);
         headers.set('ETag',object.httpEtag);

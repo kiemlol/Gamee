@@ -35,7 +35,8 @@ npm run build
 
 ## Provenance
 
-Client snapshot: `v/eb72336e322b`, acquired 2026-11-18.
+Client snapshot: `v/1e1bb17917d1`, checked 2026-12-02 (previous `v/eb72336e322b`).
+See [upstream analysis](docs/UPSTREAM_UPDATE_2026-12-02.md) for changes and compatibility details.
 REA 6.9.0 inspected the shipped JavaScript statically. Full Evidence, source
 inventory, and asset SHA-256 records are retained in `/workspace/samkok-research`
 in the build workspace. REA parent Evidence:

@@ -574,6 +574,9 @@ export default class HubScene {
     if (Math.hypot(mx, my) > 0.2) {
       this.moveTarget = null; this.pending = null;
       P.x += mx * P.speed * mul * dt; P.y += my * P.speed * mul * dt * 0.9;
+      // keep the real heading on the actor: art with its own 8 directions (the Bitmon, hub_npc.js draw) reads vx / vy,
+      // and walking with the keys only moved x / y, so a Bitmon could only ever face left or right (user 2026-11-17).
+      P.vx = mx * P.speed * mul; P.vy = my * P.speed * mul * 0.9;
       if (Math.abs(mx) > 0.15) P.facing = mx > 0 ? 1 : -1;
       P.moving = true;
     } else if (this.moveTarget) {

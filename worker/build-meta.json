@@ -32,6 +32,7 @@
     "dist/src/data/heroes_v8/nature.js",
     "dist/src/data/heroes_v8/index.js",
     "dist/src/data/heroes_ak.js",
+    "dist/src/data/heroes_bitmon.js",
     "dist/src/data/heroes.js",
     "dist/src/data/pets.js",
     "dist/src/data/config.js",
@@ -307,6 +308,9 @@
     "dist/src/game/abilities_v4.js",
     "dist/src/game/abilities_v5.js",
     "dist/src/game/abilities_v51.js",
+    "dist/src/game/abilities_acolyte_job.js",
+    "dist/src/game/weather.js",
+    "dist/src/game/abilities_bitmon.js",
     "dist/src/game/beast_sprites.js",
     "dist/src/game/abilities_v7.js",
     "dist/src/game/abilities_v8/sword.js",
@@ -316,7 +320,6 @@
     "dist/src/game/companion.js",
     "dist/src/game/abilities_v8/nature.js",
     "dist/src/game/abilities_v8/index.js",
-    "dist/src/game/weather.js",
     "dist/src/game/abilities_v10.js",
     "dist/src/game/abilities_elves.js",
     "dist/src/game/abilities_invo_zen.js",
@@ -334,7 +337,6 @@
     "dist/src/game/abilities_swordman.js",
     "dist/src/game/abilities_thief.js",
     "dist/src/game/abilities_mage.js",
-    "dist/src/game/abilities_acolyte_job.js",
     "dist/src/game/abilities_archer_job.js",
     "dist/src/game/abilities_gunner_job.js",
     "dist/src/game/abilities_bomber_job.js",
@@ -635,8 +637,11 @@
         "dist/src/data/heroes_ak.js": {
           "bytesInOutput": 2587
         },
+        "dist/src/data/heroes_bitmon.js": {
+          "bytesInOutput": 31936
+        },
         "dist/src/data/heroes.js": {
-          "bytesInOutput": 433647
+          "bytesInOutput": 433679
         },
         "dist/src/data/pets.js": {
           "bytesInOutput": 10236
@@ -1134,7 +1139,7 @@
           "bytesInOutput": 598
         },
         "dist/src/game/profile.js": {
-          "bytesInOutput": 22491
+          "bytesInOutput": 22924
         },
         "dist/src/game/ws.js": {
           "bytesInOutput": 17
@@ -1170,7 +1175,7 @@
           "bytesInOutput": 16571
         },
         "dist/src/core/render.js": {
-          "bytesInOutput": 21125
+          "bytesInOutput": 21124
         },
         "dist/src/game/kit_tune.js": {
           "bytesInOutput": 288
@@ -1194,7 +1199,7 @@
           "bytesInOutput": 290
         },
         "dist/src/game/pickups.js": {
-          "bytesInOutput": 4085
+          "bytesInOutput": 4084
         },
         "dist/src/game/trait_fx.js": {
           "bytesInOutput": 7643
@@ -1239,7 +1244,7 @@
           "bytesInOutput": 50
         },
         "dist/src/game/qilin_hunt.js": {
-          "bytesInOutput": 1974
+          "bytesInOutput": 1975
         },
         "dist/src/data/explore_heroes.js": {
           "bytesInOutput": 82362
@@ -1248,7 +1253,7 @@
           "bytesInOutput": 59722
         },
         "dist/src/game/mail.js": {
-          "bytesInOutput": 2805
+          "bytesInOutput": 3104
         },
         "dist/src/game/explore_bonds.js": {
           "bytesInOutput": 2739
@@ -1266,22 +1271,22 @@
           "bytesInOutput": 3254
         },
         "dist/src/game/expedition.js": {
-          "bytesInOutput": 15967
+          "bytesInOutput": 15993
         },
         "dist/src/data/trade.js": {
           "bytesInOutput": 517
         },
         "dist/src/game/online.js": {
-          "bytesInOutput": 228
+          "bytesInOutput": 231
         },
         "dist/src/game/gacha_rules.js": {
-          "bytesInOutput": 1725
+          "bytesInOutput": 1738
         },
         "dist/src/data/market.js": {
-          "bytesInOutput": 10434
+          "bytesInOutput": 10463
         },
         "dist/src/game/market_heroes.js": {
-          "bytesInOutput": 2690
+          "bytesInOutput": 2698
         },
         "dist/src/game/forge.js": {
           "bytesInOutput": 9008
@@ -1305,7 +1310,7 @@
           "bytesInOutput": 158
         },
         "dist/src/game/arena_props.js": {
-          "bytesInOutput": 30
+          "bytesInOutput": 31
         },
         "dist/src/game/arena.js": {
           "bytesInOutput": 516
@@ -1356,13 +1361,13 @@
           "bytesInOutput": 8824
         },
         "dist/src/game/modes/closing_dark.js": {
-          "bytesInOutput": 7937
+          "bytesInOutput": 7938
         },
         "dist/src/game/modes/hold_hearth.js": {
-          "bytesInOutput": 12007
+          "bytesInOutput": 12006
         },
         "dist/src/game/modes/treasure_dig.js": {
-          "bytesInOutput": 9400
+          "bytesInOutput": 9399
         },
         "dist/src/game/modes/heat_gauntlet.js": {
           "bytesInOutput": 9411
@@ -1389,49 +1394,58 @@
           "bytesInOutput": 1157
         },
         "dist/src/game/farm.js": {
-          "bytesInOutput": 15784
+          "bytesInOutput": 15780
         },
         "dist/src/game/gate.js": {
-          "bytesInOutput": 5555
+          "bytesInOutput": 5556
         },
         "dist/src/game/projectile.js": {
           "bytesInOutput": 7002
         },
         "dist/src/game/abilities_fx.js": {
-          "bytesInOutput": 16232
+          "bytesInOutput": 16233
         },
         "dist/src/game/abilities_v2.js": {
-          "bytesInOutput": 24315
+          "bytesInOutput": 24316
         },
         "dist/src/game/abilities_v4.js": {
-          "bytesInOutput": 12170
+          "bytesInOutput": 12171
         },
         "dist/src/game/abilities_v5.js": {
-          "bytesInOutput": 22694
+          "bytesInOutput": 22695
         },
         "dist/src/game/abilities_v51.js": {
-          "bytesInOutput": 12101
+          "bytesInOutput": 12100
+        },
+        "dist/src/game/abilities_acolyte_job.js": {
+          "bytesInOutput": 5059
+        },
+        "dist/src/game/weather.js": {
+          "bytesInOutput": 16118
+        },
+        "dist/src/game/abilities_bitmon.js": {
+          "bytesInOutput": 93259
         },
         "dist/src/game/beast_sprites.js": {
-          "bytesInOutput": 929
+          "bytesInOutput": 926
         },
         "dist/src/game/abilities_v7.js": {
-          "bytesInOutput": 24348
+          "bytesInOutput": 24349
         },
         "dist/src/game/abilities_v8/sword.js": {
-          "bytesInOutput": 49890
+          "bytesInOutput": 49891
         },
         "dist/src/game/abilities_v8/mage.js": {
-          "bytesInOutput": 45442
+          "bytesInOutput": 45443
         },
         "dist/src/game/abilities_v8/gunner.js": {
-          "bytesInOutput": 37282
+          "bytesInOutput": 37279
         },
         "dist/src/game/abilities_v8/thief.js": {
           "bytesInOutput": 67136
         },
         "dist/src/game/companion.js": {
-          "bytesInOutput": 5155
+          "bytesInOutput": 5154
         },
         "dist/src/game/abilities_v8/nature.js": {
           "bytesInOutput": 33850
@@ -1439,32 +1453,29 @@
         "dist/src/game/abilities_v8/index.js": {
           "bytesInOutput": 93
         },
-        "dist/src/game/weather.js": {
-          "bytesInOutput": 16118
-        },
         "dist/src/game/abilities_v10.js": {
-          "bytesInOutput": 49982
+          "bytesInOutput": 49978
         },
         "dist/src/game/abilities_elves.js": {
-          "bytesInOutput": 20555
+          "bytesInOutput": 20556
         },
         "dist/src/game/abilities_invo_zen.js": {
-          "bytesInOutput": 19745
+          "bytesInOutput": 19746
         },
         "dist/src/game/abilities_brynn.js": {
-          "bytesInOutput": 6109
+          "bytesInOutput": 6110
         },
         "dist/src/game/abilities_raija.js": {
-          "bytesInOutput": 5561
+          "bytesInOutput": 5562
         },
         "dist/src/game/abilities_ayame.js": {
-          "bytesInOutput": 7077
+          "bytesInOutput": 7078
         },
         "dist/src/game/hud_hpbar.js": {
           "bytesInOutput": 9609
         },
         "dist/src/game/abilities_tobin.js": {
-          "bytesInOutput": 13064
+          "bytesInOutput": 13062
         },
         "dist/src/game/abilities_barley.js": {
           "bytesInOutput": 13403
@@ -1473,319 +1484,316 @@
           "bytesInOutput": 9548
         },
         "dist/src/game/abilities_oren.js": {
-          "bytesInOutput": 4652
+          "bytesInOutput": 4653
         },
         "dist/src/game/abilities_aurel.js": {
-          "bytesInOutput": 5055
+          "bytesInOutput": 5056
         },
         "dist/src/game/abilities_corin.js": {
-          "bytesInOutput": 4848
+          "bytesInOutput": 4849
         },
         "dist/src/game/abilities_celine.js": {
-          "bytesInOutput": 4927
+          "bytesInOutput": 4928
         },
         "dist/src/game/abilities_swordman.js": {
-          "bytesInOutput": 5281
+          "bytesInOutput": 5282
         },
         "dist/src/game/abilities_thief.js": {
-          "bytesInOutput": 2985
+          "bytesInOutput": 2986
         },
         "dist/src/game/abilities_mage.js": {
-          "bytesInOutput": 9266
-        },
-        "dist/src/game/abilities_acolyte_job.js": {
-          "bytesInOutput": 5061
+          "bytesInOutput": 9267
         },
         "dist/src/game/abilities_archer_job.js": {
-          "bytesInOutput": 4803
+          "bytesInOutput": 4804
         },
         "dist/src/game/abilities_gunner_job.js": {
-          "bytesInOutput": 3382
+          "bytesInOutput": 3383
         },
         "dist/src/game/abilities_bomber_job.js": {
-          "bytesInOutput": 6038
+          "bytesInOutput": 6039
         },
         "dist/src/game/abilities_jiangwei.js": {
-          "bytesInOutput": 4274
+          "bytesInOutput": 4275
         },
         "dist/src/game/abilities_dianwei.js": {
-          "bytesInOutput": 7546
+          "bytesInOutput": 7547
         },
         "dist/src/game/abilities_xuzhu.js": {
           "bytesInOutput": 12229
         },
         "dist/src/game/abilities_gongsunkang.js": {
-          "bytesInOutput": 6393
+          "bytesInOutput": 6394
         },
         "dist/src/game/abilities_xiahouyuan.js": {
-          "bytesInOutput": 8745
+          "bytesInOutput": 8746
         },
         "dist/src/game/abilities_hansui.js": {
-          "bytesInOutput": 8603
+          "bytesInOutput": 8604
         },
         "dist/src/game/abilities_yuantan.js": {
-          "bytesInOutput": 8383
+          "bytesInOutput": 8384
         },
         "dist/src/game/abilities_huojun.js": {
-          "bytesInOutput": 7460
+          "bytesInOutput": 7461
         },
         "dist/src/game/abilities_xuhuang.js": {
-          "bytesInOutput": 5299
+          "bytesInOutput": 5298
         },
         "dist/src/game/abilities_zhangliao.js": {
-          "bytesInOutput": 5240
+          "bytesInOutput": 5241
         },
         "dist/src/game/abilities_jiling.js": {
-          "bytesInOutput": 2362
+          "bytesInOutput": 2363
         },
         "dist/src/game/abilities_gongsundu.js": {
-          "bytesInOutput": 3902
+          "bytesInOutput": 3903
         },
         "dist/src/game/abilities_guojia.js": {
-          "bytesInOutput": 9344
+          "bytesInOutput": 9345
         },
         "dist/src/game/abilities_xiahoudun.js": {
-          "bytesInOutput": 6434
+          "bytesInOutput": 6435
         },
         "dist/src/game/abilities_gongsungong.js": {
-          "bytesInOutput": 6294
+          "bytesInOutput": 6295
         },
         "dist/src/game/abilities_chendeng.js": {
-          "bytesInOutput": 5929
+          "bytesInOutput": 5930
         },
         "dist/src/game/abilities_zhangliang.js": {
-          "bytesInOutput": 7509
+          "bytesInOutput": 7510
         },
         "dist/src/game/abilities_simayi.js": {
           "bytesInOutput": 6555
         },
         "dist/src/game/abilities_zhugejin.js": {
-          "bytesInOutput": 6532
+          "bytesInOutput": 6533
         },
         "dist/src/game/abilities_merchant_job.js": {
           "bytesInOutput": 6767
         },
         "dist/src/game/abilities_sunquan.js": {
-          "bytesInOutput": 6670
+          "bytesInOutput": 6666
         },
         "dist/src/game/abilities_zhoutai.js": {
-          "bytesInOutput": 4712
+          "bytesInOutput": 4713
         },
         "dist/src/game/abilities_ganning.js": {
-          "bytesInOutput": 5378
+          "bytesInOutput": 5379
         },
         "dist/src/game/abilities_taishici.js": {
-          "bytesInOutput": 5915
+          "bytesInOutput": 5916
         },
         "dist/src/game/abilities_sunce.js": {
           "bytesInOutput": 4923
         },
         "dist/src/game/abilities_caohong.js": {
-          "bytesInOutput": 6094
+          "bytesInOutput": 6095
         },
         "dist/src/game/abilities_lumeng.js": {
-          "bytesInOutput": 5830
+          "bytesInOutput": 5831
         },
         "dist/src/game/abilities_caimao.js": {
-          "bytesInOutput": 4570
+          "bytesInOutput": 4571
         },
         "dist/src/game/abilities_gongsunxi.js": {
-          "bytesInOutput": 5129
+          "bytesInOutput": 5130
         },
         "dist/src/game/abilities_sunjian.js": {
-          "bytesInOutput": 6085
+          "bytesInOutput": 6084
         },
         "dist/src/game/abilities_luxun.js": {
-          "bytesInOutput": 4395
+          "bytesInOutput": 4396
         },
         "dist/src/game/abilities_lingtong.js": {
-          "bytesInOutput": 4106
+          "bytesInOutput": 4107
         },
         "dist/src/game/abilities_zhouyu.js": {
-          "bytesInOutput": 5499
+          "bytesInOutput": 5497
         },
         "dist/src/game/abilities_zhujun.js": {
-          "bytesInOutput": 4233
+          "bytesInOutput": 4234
         },
         "dist/src/game/abilities_dingyuan.js": {
-          "bytesInOutput": 3821
+          "bytesInOutput": 3822
         },
         "dist/src/game/abilities_lubu.js": {
-          "bytesInOutput": 15818
+          "bytesInOutput": 15815
         },
         "dist/src/game/abilities_lubu2.js": {
-          "bytesInOutput": 11288
+          "bytesInOutput": 11285
         },
         "dist/src/game/abilities_yuanshu.js": {
-          "bytesInOutput": 7244
+          "bytesInOutput": 7245
         },
         "dist/src/game/abilities_yuanshao.js": {
           "bytesInOutput": 7233
         },
         "dist/src/game/abilities_yuejin.js": {
-          "bytesInOutput": 7057
+          "bytesInOutput": 7058
         },
         "dist/src/game/abilities_zhugeke.js": {
-          "bytesInOutput": 4138
+          "bytesInOutput": 4139
         },
         "dist/src/game/abilities_dongzhuo.js": {
-          "bytesInOutput": 6319
+          "bytesInOutput": 6320
         },
         "dist/src/game/abilities_zhanghe.js": {
-          "bytesInOutput": 6054
-        },
-        "dist/src/game/abilities_yangang.js": {
-          "bytesInOutput": 3608
-        },
-        "dist/src/game/abilities_gongsunzan.js": {
-          "bytesInOutput": 7107
-        },
-        "dist/src/game/abilities_yanliang.js": {
-          "bytesInOutput": 4390
-        },
-        "dist/src/game/abilities_gongsunfan.js": {
-          "bytesInOutput": 1963
-        },
-        "dist/src/game/abilities_zhangbao2.js": {
-          "bytesInOutput": 2312
-        },
-        "dist/src/game/abilities_guanxing.js": {
-          "bytesInOutput": 4010
-        },
-        "dist/src/game/abilities_wenchou.js": {
-          "bytesInOutput": 6491
-        },
-        "dist/src/game/abilities_handang.js": {
-          "bytesInOutput": 2264
-        },
-        "dist/src/game/abilities_menghuo.js": {
-          "bytesInOutput": 6332
-        },
-        "dist/src/game/abilities_chengong.js": {
-          "bytesInOutput": 5827
-        },
-        "dist/src/game/abilities_xushu.js": {
           "bytesInOutput": 6055
         },
+        "dist/src/game/abilities_yangang.js": {
+          "bytesInOutput": 3609
+        },
+        "dist/src/game/abilities_gongsunzan.js": {
+          "bytesInOutput": 7106
+        },
+        "dist/src/game/abilities_yanliang.js": {
+          "bytesInOutput": 4389
+        },
+        "dist/src/game/abilities_gongsunfan.js": {
+          "bytesInOutput": 1964
+        },
+        "dist/src/game/abilities_zhangbao2.js": {
+          "bytesInOutput": 2313
+        },
+        "dist/src/game/abilities_guanxing.js": {
+          "bytesInOutput": 4011
+        },
+        "dist/src/game/abilities_wenchou.js": {
+          "bytesInOutput": 6492
+        },
+        "dist/src/game/abilities_handang.js": {
+          "bytesInOutput": 2265
+        },
+        "dist/src/game/abilities_menghuo.js": {
+          "bytesInOutput": 6330
+        },
+        "dist/src/game/abilities_chengong.js": {
+          "bytesInOutput": 5828
+        },
+        "dist/src/game/abilities_xushu.js": {
+          "bytesInOutput": 6056
+        },
         "dist/src/game/abilities_masu.js": {
-          "bytesInOutput": 5871
+          "bytesInOutput": 5872
         },
         "dist/src/game/abilities_maliang.js": {
-          "bytesInOutput": 7660
+          "bytesInOutput": 7661
         },
         "dist/src/game/abilities_zhoucang.js": {
-          "bytesInOutput": 5825
+          "bytesInOutput": 5826
         },
         "dist/src/game/abilities_guanping.js": {
-          "bytesInOutput": 4729
+          "bytesInOutput": 4730
         },
         "dist/src/game/abilities_shamoke.js": {
-          "bytesInOutput": 5666
+          "bytesInOutput": 5667
         },
         "dist/src/game/abilities_madai.js": {
-          "bytesInOutput": 6622
+          "bytesInOutput": 6621
         },
         "dist/src/game/abilities_yanyan.js": {
-          "bytesInOutput": 6053
+          "bytesInOutput": 6054
         },
         "dist/src/game/abilities_caopi.js": {
-          "bytesInOutput": 5979
+          "bytesInOutput": 5980
         },
         "dist/src/game/abilities_caozhi.js": {
-          "bytesInOutput": 7822
+          "bytesInOutput": 7823
         },
         "dist/src/game/abilities_jiaxu.js": {
-          "bytesInOutput": 7280
+          "bytesInOutput": 7281
         },
         "dist/src/game/abilities_pangde.js": {
-          "bytesInOutput": 2530
+          "bytesInOutput": 2531
         },
         "dist/src/game/abilities_zumao.js": {
-          "bytesInOutput": 7738
+          "bytesInOutput": 7739
         },
         "dist/src/game/abilities_xusheng.js": {
-          "bytesInOutput": 3040
+          "bytesInOutput": 3041
         },
         "dist/src/game/abilities_chengpu.js": {
-          "bytesInOutput": 5575
+          "bytesInOutput": 5576
         },
         "dist/src/game/abilities_huanggai.js": {
-          "bytesInOutput": 6928
+          "bytesInOutput": 6929
         },
         "dist/src/game/abilities_chenwu.js": {
-          "bytesInOutput": 5685
+          "bytesInOutput": 5683
         },
         "dist/src/game/abilities_wangkuang.js": {
-          "bytesInOutput": 6166
+          "bytesInOutput": 6167
         },
         "dist/src/game/abilities_luzhi.js": {
-          "bytesInOutput": 6732
+          "bytesInOutput": 6731
         },
         "dist/src/game/abilities_yushe.js": {
-          "bytesInOutput": 6785
+          "bytesInOutput": 6786
         },
         "dist/src/game/abilities_yuanshang.js": {
-          "bytesInOutput": 2725
+          "bytesInOutput": 2726
         },
         "dist/src/game/abilities_yushe2.js": {
-          "bytesInOutput": 4640
+          "bytesInOutput": 4641
         },
         "dist/src/game/abilities_dingfeng.js": {
-          "bytesInOutput": 3040
+          "bytesInOutput": 3041
         },
         "dist/src/game/abilities_mawan.js": {
-          "bytesInOutput": 2601
+          "bytesInOutput": 2602
         },
         "dist/src/game/abilities_dengai.js": {
-          "bytesInOutput": 5653
+          "bytesInOutput": 5654
         },
         "dist/src/game/abilities_huaxiong.js": {
-          "bytesInOutput": 5492
+          "bytesInOutput": 5493
         },
         "dist/src/game/abilities_zangba.js": {
-          "bytesInOutput": 6168
+          "bytesInOutput": 6166
         },
         "dist/src/game/abilities_lidian.js": {
-          "bytesInOutput": 5523
+          "bytesInOutput": 5524
         },
         "dist/src/game/abilities_xiahouba.js": {
-          "bytesInOutput": 5145
+          "bytesInOutput": 5144
         },
         "dist/src/game/abilities_liupi.js": {
-          "bytesInOutput": 2906
+          "bytesInOutput": 2907
         },
         "dist/src/game/abilities_peiyuanshao.js": {
-          "bytesInOutput": 2507
+          "bytesInOutput": 2508
         },
         "dist/src/game/abilities_mateng.js": {
-          "bytesInOutput": 6301
+          "bytesInOutput": 6298
         },
         "dist/src/game/abilities_gaoshun.js": {
           "bytesInOutput": 968
         },
         "dist/src/game/abilities_zhangji.js": {
-          "bytesInOutput": 4980
+          "bytesInOutput": 4981
         },
         "dist/src/game/abilities_xunyu.js": {
-          "bytesInOutput": 7784
+          "bytesInOutput": 7782
         },
         "dist/src/game/abilities_fazheng.js": {
-          "bytesInOutput": 7183
+          "bytesInOutput": 7184
         },
         "dist/src/game/abilities_lusu.js": {
-          "bytesInOutput": 7633
+          "bytesInOutput": 7631
         },
         "dist/src/game/abilities_chengyu.js": {
-          "bytesInOutput": 7183
+          "bytesInOutput": 7182
         },
         "dist/src/game/abilities_maxiu.js": {
-          "bytesInOutput": 7699
+          "bytesInOutput": 7697
         },
         "dist/src/game/abilities_huangfusong.js": {
-          "bytesInOutput": 5172
+          "bytesInOutput": 5173
         },
         "dist/src/game/abilities_lijue.js": {
-          "bytesInOutput": 3953
+          "bytesInOutput": 3954
         },
         "dist/src/game/abilities_guosi.js": {
           "bytesInOutput": 6356
@@ -1794,154 +1802,154 @@
           "bytesInOutput": 1446
         },
         "dist/src/game/abilities_ironbloom.js": {
-          "bytesInOutput": 2953
+          "bytesInOutput": 2954
         },
         "dist/src/game/abilities_shield_job.js": {
-          "bytesInOutput": 4818
+          "bytesInOutput": 4819
         },
         "dist/src/game/abilities_tp_xm.js": {
-          "bytesInOutput": 17332
+          "bytesInOutput": 17333
         },
         "dist/src/game/abilities_gyp.js": {
-          "bytesInOutput": 8747
+          "bytesInOutput": 8744
         },
         "dist/src/game/abilities_zhenji.js": {
-          "bytesInOutput": 8537
+          "bytesInOutput": 8538
         },
         "dist/src/game/abilities_zhurong.js": {
-          "bytesInOutput": 8567
+          "bytesInOutput": 8568
         },
         "dist/src/game/abilities_hyy.js": {
-          "bytesInOutput": 10250
+          "bytesInOutput": 10251
         },
         "dist/src/game/abilities_caiwenji.js": {
-          "bytesInOutput": 20797
+          "bytesInOutput": 20798
         },
         "dist/src/game/abilities_daqiao.js": {
-          "bytesInOutput": 24089
+          "bytesInOutput": 24090
         },
         "dist/src/game/abilities_ssx.js": {
-          "bytesInOutput": 20474
+          "bytesInOutput": 20475
         },
         "dist/src/game/abilities_xiaoqiao.js": {
-          "bytesInOutput": 17204
+          "bytesInOutput": 17205
         },
         "dist/src/game/abilities_diaochan.js": {
-          "bytesInOutput": 14257
+          "bytesInOutput": 14258
         },
         "dist/src/game/abilities_huatuo.js": {
-          "bytesInOutput": 14862
+          "bytesInOutput": 14863
         },
         "dist/src/game/abilities_lulingqi.js": {
-          "bytesInOutput": 13195
+          "bytesInOutput": 13196
         },
         "dist/src/game/abilities_ladymi.js": {
-          "bytesInOutput": 18805
+          "bytesInOutput": 18806
         },
         "dist/src/game/abilities_wuguotai.js": {
-          "bytesInOutput": 19799
+          "bytesInOutput": 19800
         },
         "dist/src/game/abilities_dufuren.js": {
-          "bytesInOutput": 18301
+          "bytesInOutput": 18302
         },
         "dist/src/game/abilities_caifuren.js": {
-          "bytesInOutput": 16681
+          "bytesInOutput": 16682
         },
         "dist/src/game/abilities_bianshi.js": {
-          "bytesInOutput": 18724
+          "bytesInOutput": 18725
         },
         "dist/src/game/abilities_zhangshiping.js": {
-          "bytesInOutput": 17540
+          "bytesInOutput": 17541
         },
         "dist/src/game/abilities_xingcai.js": {
-          "bytesInOutput": 16753
+          "bytesInOutput": 16754
         },
         "dist/src/game/abilities_simahui.js": {
-          "bytesInOutput": 26297
+          "bytesInOutput": 26298
         },
         "dist/src/game/abilities_cuizhouping.js": {
-          "bytesInOutput": 23131
+          "bytesInOutput": 23132
         },
         "dist/src/game/abilities_campnpc.js": {
-          "bytesInOutput": 4376
+          "bytesInOutput": 4377
         },
         "dist/src/game/bosses_v4_fx.js": {
-          "bytesInOutput": 1239
+          "bytesInOutput": 1240
         },
         "dist/src/game/enemy_nb_glow.js": {
-          "bytesInOutput": 6501
+          "bytesInOutput": 6502
         },
         "dist/src/game/abilities_pip.js": {
-          "bytesInOutput": 5529
+          "bytesInOutput": 5525
         },
         "dist/src/game/abilities_seera.js": {
           "bytesInOutput": 4625
         },
         "dist/src/game/abilities_liru.js": {
-          "bytesInOutput": 6109
+          "bytesInOutput": 6110
         },
         "dist/src/game/abilities_zoujing.js": {
-          "bytesInOutput": 6689
+          "bytesInOutput": 6690
         },
         "dist/src/game/abilities_taoqian.js": {
-          "bytesInOutput": 6665
+          "bytesInOutput": 6662
         },
         "dist/src/game/abilities_dongtuna.js": {
           "bytesInOutput": 6987
         },
         "dist/src/game/abilities_mulu.js": {
-          "bytesInOutput": 6767
+          "bytesInOutput": 6764
         },
         "dist/src/game/abilities_mengjie.js": {
-          "bytesInOutput": 7100
+          "bytesInOutput": 7099
         },
         "dist/src/game/abilities_liubiao.js": {
-          "bytesInOutput": 6198
+          "bytesInOutput": 6199
         },
         "dist/src/game/abilities_wangyun.js": {
-          "bytesInOutput": 5907
+          "bytesInOutput": 5908
         },
         "dist/src/game/abilities_shenpei.js": {
-          "bytesInOutput": 5889
+          "bytesInOutput": 5890
         },
         "dist/src/game/abilities_sunqian.js": {
-          "bytesInOutput": 6042
+          "bytesInOutput": 6043
         },
         "dist/src/game/abilities_zhonghui.js": {
-          "bytesInOutput": 3283
+          "bytesInOutput": 3284
         },
         "dist/src/game/abilities_hejin.js": {
-          "bytesInOutput": 4117
+          "bytesInOutput": 4118
         },
         "dist/src/game/abilities_zhangmiao.js": {
-          "bytesInOutput": 4683
+          "bytesInOutput": 4684
         },
         "dist/src/game/abilities_kongrong.js": {
-          "bytesInOutput": 4063
+          "bytesInOutput": 4064
         },
         "dist/src/game/abilities_akrifle.js": {
-          "bytesInOutput": 3169
+          "bytesInOutput": 3170
         },
         "dist/src/game/abilities_guanhai.js": {
-          "bytesInOutput": 5964
+          "bytesInOutput": 5965
         },
         "dist/src/game/abilities_dengmao.js": {
-          "bytesInOutput": 3445
+          "bytesInOutput": 3446
         },
         "dist/src/game/abilities_zhangjiao.js": {
-          "bytesInOutput": 7247
+          "bytesInOutput": 7248
         },
         "dist/src/game/abilities_zhangbao.js": {
-          "bytesInOutput": 5092
+          "bytesInOutput": 5093
         },
         "dist/src/game/abilities_liaohua.js": {
-          "bytesInOutput": 4740
+          "bytesInOutput": 4741
         },
         "dist/src/game/abilities_yujin.js": {
-          "bytesInOutput": 6880
+          "bytesInOutput": 6881
         },
         "dist/src/game/abilities_jiangqin.js": {
-          "bytesInOutput": 5454
+          "bytesInOutput": 5452
         },
         "dist/src/game/abilities_dongmin.js": {
           "bytesInOutput": 4021
@@ -1950,34 +1958,34 @@
           "bytesInOutput": 5437
         },
         "dist/src/game/abilities_heyi.js": {
-          "bytesInOutput": 5089
+          "bytesInOutput": 5090
         },
         "dist/src/game/abilities_gongsunyuan.js": {
-          "bytesInOutput": 4100
+          "bytesInOutput": 4101
         },
         "dist/src/game/abilities_mengyou.js": {
-          "bytesInOutput": 6611
+          "bytesInOutput": 6612
         },
         "dist/src/game/abilities_yuanxi.js": {
-          "bytesInOutput": 4451
+          "bytesInOutput": 4452
         },
         "dist/src/game/abilities_caocao.js": {
-          "bytesInOutput": 8946
+          "bytesInOutput": 8947
         },
         "dist/src/game/abilities_weiyan.js": {
-          "bytesInOutput": 2649
+          "bytesInOutput": 2650
         },
         "dist/src/game/abilities_spear_job.js": {
-          "bytesInOutput": 5931
+          "bytesInOutput": 5932
         },
         "dist/src/game/abilities_story_heroes.js": {
-          "bytesInOutput": 28957
+          "bytesInOutput": 28958
         },
         "dist/src/game/abilities_bram.js": {
-          "bytesInOutput": 10142
+          "bytesInOutput": 10143
         },
         "dist/src/game/abilities.js": {
-          "bytesInOutput": 18204
+          "bytesInOutput": 18232
         },
         "dist/src/game/command.js": {
           "bytesInOutput": 4207
@@ -1992,16 +2000,16 @@
           "bytesInOutput": 9129
         },
         "dist/src/game/boss_sig_fx.js": {
-          "bytesInOutput": 4514
+          "bytesInOutput": 4515
         },
         "dist/src/game/bamboo_fx.js": {
-          "bytesInOutput": 857
+          "bytesInOutput": 856
         },
         "dist/src/data/pet_skills.js": {
           "bytesInOutput": 16278
         },
         "dist/src/game/pet_skills.js": {
-          "bytesInOutput": 13609
+          "bytesInOutput": 13610
         },
         "dist/src/game/autoplay.js": {
           "bytesInOutput": 361
@@ -2013,7 +2021,7 @@
           "bytesInOutput": 3554
         },
         "dist/src/core/anim.js": {
-          "bytesInOutput": 5613
+          "bytesInOutput": 5612
         },
         "dist/src/data/rigs.js": {
           "bytesInOutput": 1078
@@ -2034,22 +2042,22 @@
           "bytesInOutput": 715
         },
         "dist/src/game/player.js": {
-          "bytesInOutput": 37503
+          "bytesInOutput": 38653
         },
         "dist/src/scenes/hub_ui.js": {
-          "bytesInOutput": 1101
+          "bytesInOutput": 1099
         },
         "dist/src/game/battle_board.js": {
           "bytesInOutput": 5432
         },
         "dist/src/game/spirit.js": {
-          "bytesInOutput": 3998
+          "bytesInOutput": 3997
         },
         "dist/src/game/bot_battle.js": {
           "bytesInOutput": 21661
         },
         "dist/src/game/training.js": {
-          "bytesInOutput": 7060
+          "bytesInOutput": 7086
         },
         "dist/src/game/tutorial.js": {
           "bytesInOutput": 9785
@@ -2061,7 +2069,7 @@
           "bytesInOutput": 2201
         },
         "dist/src/data/balance_overrides.json": {
-          "bytesInOutput": 186019
+          "bytesInOutput": 188465
         },
         "dist/src/data/sheet_stats.js": {
           "bytesInOutput": 496
@@ -2106,7 +2114,7 @@
           "bytesInOutput": 20
         },
         "server/core.mjs": {
-          "bytesInOutput": 15973
+          "bytesInOutput": 16694
         },
         "server/pvp.mjs": {
           "bytesInOutput": 10664
@@ -2115,10 +2123,10 @@
           "bytesInOutput": 691
         },
         "server/world-events.mjs": {
-          "bytesInOutput": 10009
+          "bytesInOutput": 10019
         },
         "dist/src/game/market.js": {
-          "bytesInOutput": 19368
+          "bytesInOutput": 19387
         },
         "server/market-service.mjs": {
           "bytesInOutput": 5242
@@ -2133,16 +2141,16 @@
           "bytesInOutput": 743
         },
         "worker/index.mjs": {
-          "bytesInOutput": 3981
+          "bytesInOutput": 4107
         },
         "dist/src/game/gacha.js": {
-          "bytesInOutput": 2221
+          "bytesInOutput": 2225
         },
         "worker/d1-store.mjs": {
           "bytesInOutput": 969
         }
       },
-      "bytes": 9548764
+      "bytes": 9679400
     }
   }
 }

@@ -13,6 +13,7 @@ import { ABILITIES_V2 } from './abilities_v2.js';
 import { ABILITIES_V4 } from './abilities_v4.js';
 import { ABILITIES_V5 } from './abilities_v5.js';
 import { ABILITIES_V51 } from './abilities_v51.js';
+import { ABILITIES_BITMON } from './abilities_bitmon.js';   // b001..b020 Bitmon monsters (abilities_bitmon.js)
 import { ABILITIES_V7 } from './abilities_v7.js';
 import { ABILITIES_V8 } from './abilities_v8/index.js';
 import { ABILITIES_V10 } from './abilities_v10.js';
@@ -694,6 +695,7 @@ Object.assign(ABILITIES, ABILITIES_CUIZHOUPING);   // C100 Cui Zhouping (abiliti
 Object.assign(ABILITIES, ABILITIES_DUFUREN);   // C093 Lady Du (abilities_dufuren.js)
 Object.assign(ABILITIES, ABILITIES_BIANSHI);   // C094 Lady Bian (abilities_bianshi.js)
 Object.assign(ABILITIES, ABILITIES_CAIFUREN);   // C095 Lady Cai (abilities_caifuren.js)
+Object.assign(ABILITIES, ABILITIES_BITMON);   // b001..b020 Bitmon (abilities_bitmon.js)
 
 /** Area radius of a hero's targeted ult (for wind-up telegraphs / bots). */
 export function ultArea(hero) {

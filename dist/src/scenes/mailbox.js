@@ -15,12 +15,12 @@ import { HEROES as DB } from '../data/heroes_db.js';
 import { DB_ROW } from '../mtw/db_battle.js';
 import { EYE_K } from '../data/eyes.js';
 import { PETS } from '../data/pets.js';
-import { tierOf } from '../game/gacha.js';
+import { tierOf, TICKET_COST, RARITY } from '../game/gacha.js';
 import { icon, hintRow, anyTok } from './screens_ui.js';
 import { wrapLines } from './hub_ui.js';
 import { wheel } from './hub_items.js';
 import { activeProfile } from '../game/profile.js';
-import { mailOf, markRead, claimMail, claimAllMail, unreadCount, unclaimedCount, hasRewards, fetchServerMail } from '../game/mail.js';
+import { mailOf, markRead, claimMail, claimAllMail, unreadCount, unclaimedCount, hasRewards, ticketTotal, fetchServerMail } from '../game/mail.js';
 import { online, blockCode, errText } from '../game/online.js';
 import { overlayCard, closeButton, pillButton, rewardRow, inRect, fmtDate } from './camp_overlay_ui.js';
 
@@ -217,6 +217,21 @@ export default class MailboxScene {
         if (m.pets && m.pets.length) {   // pet attachments: "Pets x1" + the pets' pictures and names
           text(ctx, `${tr('Pets')} x${m.pets.reduce((a, e) => a + (e.n || 1), 0)}`, dx + dw, iy - 4, { size: 24, font: 'body', weight: 900, color: '#6a4a2a', sw: 0, align: 'right' });
           iy += petGrid(ctx, m.pets, dx, iy + 6, t, { faded: m.claimed }) + 12;
+        }
+        if (ticketTotal(m) > 0) {   // gacha pick tickets (2026-11-20): "ตั๋วเลือกขุนพล SS x2" - 3 raw tickets = 1 pick (game/gacha_rules.js TICKET_COST)
+          const parts = Object.keys(m.tickets).filter((k) => m.tickets[k] > 0).map((k) => {
+            const need = TICKET_COST[k] || 1, pick = Math.floor(m.tickets[k] / need);
+            return { k, n: m.tickets[k], pick, col: (RARITY[k] && RARITY[k].col) || '#6a4a2a' };
+          });
+          let tx = dx;
+          for (const q of parts) {
+            const label = (isThai() ? `ตั๋วเลือกขุนพล ${q.k}` : `${q.k} Pick Ticket`) + ` x${q.pick || q.n}`;
+            text(ctx, label, tx, iy + 14, { size: 26, font: 'body', weight: 900, color: m.claimed ? '#9a8a7a' : q.col, sw: 0, align: 'left' });
+            tx += ctx.measureText(label).width + 40;
+          }
+          text(ctx, isThai() ? `(ตั๋ว ${parts.map((q) => q.k + ' x' + q.n).join(', ')} - แลกที่หน้าอัญเชิญ)` : `(${parts.map((q) => q.k + ' x' + q.n).join(', ')} raw tickets - exchange in the summon screen)`,
+            dx, iy + 46, { size: 20, font: 'body', weight: 700, color: '#7a5a3a', sw: 0, align: 'left' });
+          iy += 74;
         }
         rewardRow(ctx, partial ? { items: m.left } : m, dx, iy, 96, { t, faded: m.claimed });
       }

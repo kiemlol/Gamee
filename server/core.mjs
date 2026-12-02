@@ -15,7 +15,7 @@ async function passwordHash(password, salt, iterations = 100000) {
   return hex(new Uint8Array(await crypto.subtle.deriveBits({ name: 'PBKDF2', salt: encoder.encode(salt), iterations, hash: 'SHA-256' }, key, 256)));
 }
 function same(a, b) { if (typeof a !== 'string' || typeof b !== 'string' || a.length !== b.length) return false; let n = 0; for (let i = 0; i < a.length; i++) n |= a.charCodeAt(i) ^ b.charCodeAt(i); return n === 0; }
-function userView(u) { return { id: u.id, level: 'player', code: u.code, createdAt: u.createdAt, charges: u.charges || [], atCharges: u.atCharges || [], blocked: u.blocked || [] }; }
+function userView(u) { return { id: u.id, level: 'player', guest: !!u.guest, code: u.code, createdAt: u.createdAt, charges: u.charges || [], atCharges: u.atCharges || [], blocked: u.blocked || [] }; }
 function pvpView(record) { return { score: record?.score || 0, wins: record?.wins || 0, losses: record?.losses || 0, shieldUntil: 0, penalties: [], unseen: 0, searching: null, bp: false }; }
 function cookie(token, request, maxAge = SESSION_MS / 1000) { return `samkok_session=${token}; Path=/; HttpOnly; SameSite=Lax; Max-Age=${maxAge}${new URL(request.url).protocol === 'https:' ? '; Secure' : ''}`; }
 function cleanSave(input, userId) {
@@ -96,6 +96,22 @@ export function createApiHandler({ store, runAct, runEconomy, runMarket, prepare
       if (raw.length > 8 * 1024 * 1024) return fail('Request is too large', 413);
       try { body = raw ? JSON.parse(raw) : {}; } catch { return fail('Invalid JSON'); }
       if (!body || typeof body !== 'object' || Array.isArray(body)) return fail('JSON object required');
+    }
+    if (path === '/api/guest') {
+      if (method !== 'POST') return fail('POST required', 405);
+      const existing = await authenticate(request);
+      if (existing) {
+        const pv = pvpService ? await pvpService.publicState(existing.user) : pvpView(await store.get(`pvp:${existing.user.key}`));
+        return json({ ok: true, token: existing.token, user: userView(existing.user), pvp: pv, googleLogin: false });
+      }
+      if (authLimited(request, 'guest')) return fail('Too many attempts. Try again in one minute.', 429);
+      const id = 'Guest_' + random(5), key = id.toLowerCase(), alphabet = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+      let code;
+      do { code = Array.from(crypto.getRandomValues(new Uint8Array(6)), (n) => alphabet[n % alphabet.length]).join(''); } while (await store.get(`code:${code}`));
+      const user = { key, id, guest: true, code, createdAt: Date.now(), charges: [], blocked: [] };
+      if (!await store.compareAndSet(`user:${key}`, null, user)) return fail('Please retry guest creation', 409);
+      await store.set(`code:${code}`, key);
+      return sessionResult(user, request);
     }
     if (path === '/api/register' || path === '/api/login') {
       if (method !== 'POST') return fail('POST required', 405);

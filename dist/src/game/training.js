@@ -1,7 +1,7 @@
 // TRAINING ARENA — a practice room to test hero skills. Entered from the camp's wooden dummy (station 'arena', key Y).
 // A normal room (scenes/room.js) whose node type is 'training': the TrainingObjective below never completes, spawns
 // three wooden Training Dummies (enemy 'training_dummy': no AI, no attacks, pinned in place, big HP that refills 3 s
-// after the last hit, respawn when broken) and every tick refills the hero: skill / dash cooldown 0, ult energy full,
+// after the last hit, respawn when broken) and every tick refills the hero: skill / E / R / dash cooldown 0, ult energy full,
 // HP / sanity full. The quest panel shows DPS / last hit / total. Keys: [ / ] switch hero (restarts the arena with the
 // next / previous unlocked hero), R reset dummies + meter, Esc -> pause "Leave Arena" (pause.js calls trainingExit()).
 // No rewards, no stamina, does not count as a run, dummies never enter the Book.
@@ -108,6 +108,7 @@ class TrainingObjective extends Objective {
     // the hero: everything ready, always
     for (const p of w.players) {
       p.skillCd = 0; p.dashCd = 0; p.energy = COMBAT.ultMax;
+      p.skill3Cd = 0; p.skill4Cd = 0;   // the extra skills on E and R are free here too (user 2026-11-17 "กดให้รัวได้")
       if (!p.downed && !p.dead) { p.hp = p.maxHp; p.sanity = Math.max(p.sanity, 100); }
     }
     // dummies: damage meter, pin in place, regen, respawn

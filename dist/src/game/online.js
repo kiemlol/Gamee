@@ -136,6 +136,12 @@ export async function register(game, id, password) {
   if (r.ok) { online.token = r.data.token || null; setMe(r.data); linkProfile(game); keepSession(game, online.token); }
   return r;
 }
+/** เข้าเล่นทันทีด้วยบัญชีชั่วคราวของเซิร์ฟเวอร์ (ไม่ต้องกรอกอะไร) - ใช้ตอนเปิดเกมครั้งแรก */
+export async function guestStart(game) {
+  const r = await api('/api/guest', { body: {} });
+  if (r.ok) { online.token = r.data.token || null; setMe(r.data); linkProfile(game); keepSession(game, online.token); }
+  return r;
+}
 // SIGN IN WITH GOOGLE (user 2026-11-06, server/google_auth.mjs): the button opens /auth/google; Google sends the browser back
 // to /#glogin=<one-time code> (swapped here for the normal session, POST /auth/google/claim) or /#gerr=<why>.
 export function googleStart() { if (globalThis.location) globalThis.location.href = base() + '/auth/google'; }

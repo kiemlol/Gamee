@@ -608,6 +608,18 @@ function fixInventory(inv) {
  *  or items (game/tutorial.js) - the old item system is out; gold still comes. */
 export const NO_START_ITEMS = true;
 /** Make a (possibly V2) profile V3-ready: heroes, inventory, stamina, starter kit once. */
+/** BITMON TEST (user 2026-11-17 "เอาตัวมาเทสก่อน"): on a LOCAL server every adventurer owns b001..b020, so any character can
+ *  try them. Never on the test or the live server - there the monsters stay unowned until they are given out for real. */
+const localGame = () => { try { const h = globalThis.location && globalThis.location.hostname; return h === 'localhost' || h === '127.0.0.1' || h === '[::1]'; } catch (e) { return false; } };
+export const BITMON_IDS = Object.keys(HEROES).filter((id) => HEROES[id] && HEROES[id].kitId === 'bitmon');
+function giveBitmon(p) {
+  if (!localGame() || !p) return;
+  p.unlockedHeroes = Array.isArray(p.unlockedHeroes) ? p.unlockedHeroes : [];
+  for (const id of BITMON_IDS) {
+    if (!p.heroes[id]) p.heroes[id] = fixHero({ level: 20 });
+    if (!p.unlockedHeroes.includes(id)) p.unlockedHeroes.push(id);
+  }
+}
 function fixV3(p) {
   const heroes = {};
   const src = p.heroes && typeof p.heroes === 'object' ? p.heroes : {};
@@ -616,6 +628,7 @@ function fixV3(p) {
   for (const id in heroes) if (!isJobHero(id) && !heroes[id].mtwTraits) heroes[id].mtwTraits = rollTraits();
   for (const id in heroes) if (src[id] && typeof src[id].copyUid === 'string') heroes[id].copyUid = src[id].copyUid;   // hero copies
   p.heroes = heroes;
+  giveBitmon(p);   // local test: the 20 Bitmon are there for every character
   const cs = p.heroCopies && typeof p.heroCopies === 'object' ? p.heroCopies : {}, copies = {};   // HERO COPIES: spare copies per hero
   for (const id in cs) if (HEROES[id] && Array.isArray(cs[id]) && cs[id].length) copies[id] = cs[id].slice(0, 99).map(fixCopy);
   p.heroCopies = copies;

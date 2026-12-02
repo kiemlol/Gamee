@@ -970,7 +970,7 @@ export const STORY_FOES = {
 };
 Object.assign(STORY_FOES, ARC_FOES);   // V8 Hero Tale battle foes
 /** Reward for a won story battle (on top of the trip loot). */
-export const STORY_BATTLE_REWARD = { gold: 150, perChapter: 150, star: 1 };
+export const STORY_BATTLE_REWARD = { gold: 150, perChapter: 150, star: 0 };   // star 0 ก่อนเปิด OBT (user 2026-12-01 "เอาดาวจากการสำรวจออก"); เดิมด่านละ 1 ดาว
 /** V9 Vol 2 reward (optional system, docs/STORY_V9.md §3.2): after `v2_oath`, an Explore party with Liu Bei + Guan Yu +
  *  Zhang Fei together gets +15 % party power (trip power, auto-resolve) and a "Sworn Brothers" badge on the party card. */
 export const OATH_BONUS = { heroes: ['liubei', 'guanyu', 'zhangfei'], need: 3, power: 0.15, after: 'v2_oath', badge: 'Sworn Brothers' };

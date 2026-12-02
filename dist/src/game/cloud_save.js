@@ -2,7 +2,7 @@
 // The client still decides its own numbers until step 3 (money + bags on the server): this step moves the storage, the server only clamps totals.
 // Which copy wins at login: the server's, unless this browser holds changes made on top of that same revision and not sent yet (closed the tab, lost the net). A browser save never used with an account goes to the first account that logs in; after that it is that account's alone.
 // Tests and tools: headless runs and ?scene= links on this computer skip all of this, and their saves are never sent.
-import { online, api, restoreToken, noteBan, refreshMe, startLive, stopLive, googlePickup } from './online.js';
+import { online, api, restoreToken, noteBan, refreshMe, startLive, stopLive, googlePickup, guestStart } from './online.js';
 import { defaultSave, mergeDeep, SAVE_KEY } from '../core/engine.js';
 import { storage } from '../core/env.js';
 import { loadProfiles, activeProfile } from './profile.js';
@@ -148,7 +148,12 @@ export async function cloudGate(game) {
   if (cloudSkipped(game)) return 'ok';
   if (await googlePickup(game) === 'banned') return 'banned';   // back from Sign in with Google (#glogin=<one-time code>)
   restoreToken(game);
-  if (!online.token) return 'login';
+  // เปิดเกมครั้งแรก: ขอบัญชีชั่วคราวจากเซิร์ฟเวอร์ให้เลย แอปจะได้เข้าเกมได้เสมอ ไม่ค้างหน้าบังคับกรอก
+  // (Google Play ตีตก 2026-11-26 "แอปไม่เปิดหรือโหลด" เพราะคนรีวิวค้างที่หน้าล็อกอิน) ผูกบัญชีถาวรทีหลังได้
+  if (!online.token) {
+    const g = await guestStart(game).catch(() => null);
+    if (!g || !g.ok || !online.token) return g && g.offline ? 'down' : 'login';
+  }
   const r = await api('/api/me');
   if (r.data && r.data.banned) { noteBan(game, r.data); return 'banned'; }
   if (r.offline) return 'down';

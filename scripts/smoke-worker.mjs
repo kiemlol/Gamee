@@ -30,6 +30,8 @@ try {
   assert.equal(staticResponse.status,200);
   assert.equal(await staticResponse.text(),'static client');
   assert.equal((await call('/api/save')).status,401);
+  const guest=await call('/api/guest',{body:{}});
+  assert.equal(guest.status,200);assert.equal(guest.data.user.guest,true);
   const account=await call('/api/register',{body:{id:'WorkerTest',password:'synthetic-test-password'}});
   assert.equal(account.status,200);
   assert.equal(account.data.user.id,'WorkerTest');

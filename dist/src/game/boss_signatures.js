@@ -27,7 +27,13 @@ const burst = (w, e, S, x, y, r, k = 1) => {
 const seq = (w, e, n, gap, fn) => { spawnEffect(w, { x: e.x, y: e.y, life: n * gap + 0.2, update(ef) { const i = Math.floor(ef.t / gap); while ((ef.done || 0) <= i && (ef.done || 0) < n && !e._killed) { fn(ef.done || 0); ef.done = (ef.done || 0) + 1; } } }); };
 const circle = (w, e, S, x, y, r, time, k) => { glowZone(w, x, y, r, time, S.color); if (S.fall) meteor(w, x, y, time, S.color); w.fx.telegraphCircle(x, y, r, time, { color: S.color, alpha: 0.3, light: false, onDone: (w2) => burst(w2, e, S, x, y, r, k) }); };
 
-const SHAPES = {
+/**
+ * The seven shapes, exported since 2026-11-17 so another PAGE can cast a signature move from its own
+ * fighter (bitmon/duel/fighters.js does, through a shim). Nothing about them changes: they still read
+ * `e.x/e.y`, `e.dmg()`, `e.def.dmg`, `e.target`, `e._killed` and `w.alivePlayers()`, so a caller that
+ * is not an enemy must hand them a world and a caster of that shape.
+ */
+export const SHAPES = {
   chase(w, e, S) {
     for (const t of heroes(w).slice(0, more(e, S.n))) {
       const tel = w.fx.telegraphCircle(t.x, t.y, S.r, S.follow + S.lock, { color: S.color, alpha: 0.3, light: false });

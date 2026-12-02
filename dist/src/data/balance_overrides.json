@@ -4802,10 +4802,345 @@
       "sheetStats": {
         "Damage": 15
       }
+    },
+    "hunt:rl_nb_102": {
+      "stats": {
+        "hp": 300,
+        "mdef": 100
+      }
+    },
+    "hunt:rl_nb_123": {
+      "stats": {
+        "hp": 300,
+        "atk": 100
+      }
+    },
+    "hunt:rl_nb_125": {
+      "stats": {
+        "atk": 80,
+        "hp": 350
+      }
+    },
+    "hunt:rl_nb_140": {
+      "stats": {
+        "atk": 100,
+        "def": 150
+      }
+    },
+    "hunt:rl_nb_151": {
+      "stats": {
+        "hp": 200,
+        "atk": 50,
+        "def": 50,
+        "crit": 0.05
+      }
+    },
+    "hunt:rl_thunder_qilin": {
+      "stats": {
+        "matk": 250,
+        "mdef": 50
+      }
+    },
+    "hunt:rl_jade_dragon": {
+      "stats": {
+        "hp": 300,
+        "matk": 120
+      }
+    },
+    "hunt:rl_black_tortoise": {
+      "stats": {
+        "hp": 500,
+        "def": 50
+      }
+    },
+    "hunt:rl_vermilion_phoenix": {
+      "stats": {
+        "atk": 150,
+        "matk": 150
+      }
+    },
+    "hunt:rl_dream_baku": {
+      "stats": {
+        "matk": 80,
+        "mdef": 120
+      }
+    },
+    "hunt:rl_lion_dog": {
+      "stats": {
+        "hp": 400,
+        "def": 50,
+        "crit": 0.05
+      }
+    },
+    "hunt:rl_scarab_pharaoh": {
+      "stats": {
+        "atk": 80,
+        "matk": 80,
+        "def": 100
+      }
+    },
+    "hunt:rl_exm_b1": {
+      "stats": {
+        "atk": 50,
+        "matk": 50,
+        "crit": 0.1
+      }
+    },
+    "hunt:rl_exm_b2": {
+      "stats": {
+        "hp": 450,
+        "atk": 80
+      }
+    },
+    "hunt:rl_exm_b3": {
+      "stats": {
+        "atk": 200,
+        "crit": 0.03
+      }
+    },
+    "hunt:rl_exm_b4": {
+      "stats": {
+        "hp": 500,
+        "def": 80
+      }
+    },
+    "hunt:rl_exm_b5": {
+      "stats": {
+        "matk": 300,
+        "mdef": 50
+      }
+    },
+    "hunt:rl_nb_85": {
+      "stats": {
+        "atk": 100,
+        "crit": 0.05
+      }
+    },
+    "hunt:rl_nb_83": {
+      "stats": {
+        "atk": 80,
+        "matk": 80,
+        "crit": 0.05
+      }
+    },
+    "hunt:rl_nb_66": {
+      "stats": {
+        "atk": 60,
+        "crit": 0.1
+      }
+    },
+    "hunt:rl_nb_64": {
+      "stats": {
+        "hp": 300,
+        "mdef": 150
+      }
+    },
+    "hunt:rl_nb_61": {
+      "stats": {
+        "atk": 50,
+        "crit": 0.2
+      }
+    },
+    "hunt:rl_nb_55": {
+      "stats": {
+        "atk": 150,
+        "crit": 0.05
+      }
+    },
+    "hunt:rl_nb_52": {
+      "stats": {
+        "def": 150,
+        "mdef": 200
+      }
+    },
+    "hunt:rl_nb_39": {
+      "stats": {
+        "atk": 120,
+        "def": 80
+      }
+    },
+    "hunt:rl_nb_29": {
+      "stats": {
+        "hp": 300,
+        "crit": 0.05
+      }
+    },
+    "hunt:rl_nb_28": {
+      "stats": {
+        "hp": 350,
+        "matk": 80
+      }
+    },
+    "hunt:rl_nb_26": {
+      "stats": {
+        "hp": 555,
+        "mdef": 80
+      }
+    },
+    "hunt:rl_nb_14": {
+      "stats": {
+        "matk": 120,
+        "mdef": 85
+      }
+    },
+    "hunt:rl_nb_13": {
+      "stats": {
+        "atk": 95,
+        "crit": 0.05
+      }
+    },
+    "hunt:rl_nb_12": {
+      "stats": {
+        "hp": 650
+      }
+    },
+    "hunt:rl_nb_10": {
+      "stats": {
+        "hp": 450,
+        "mdef": 100
+      }
+    },
+    "hunt:rl_nb_5": {
+      "stats": {
+        "atk": 200,
+        "crit": 0.03
+      }
+    },
+    "hunt:rl_nb_3": {
+      "stats": {
+        "hp": 350,
+        "def": 120
+      }
+    },
+    "hunt:rl_nb_2": {
+      "stats": {
+        "hp": 450,
+        "atk": 60
+      }
+    },
+    "hunt:rl_nb_1": {
+      "stats": {
+        "matk": 200
+      }
+    },
+    "hunt:rl_dr_boss5": {
+      "stats": {
+        "def": 120,
+        "mdef": 150
+      }
+    },
+    "hunt:rl_dr_boss4": {
+      "stats": {
+        "atk": 210,
+        "crit": 0.03
+      }
+    },
+    "hunt:rl_dr_boss3": {
+      "stats": {
+        "mdef": 170,
+        "hp": 140
+      }
+    },
+    "hunt:rl_dr_boss2": {
+      "stats": {
+        "atk": 150,
+        "matk": 150
+      }
+    },
+    "hunt:rl_dr_boss": {
+      "stats": {
+        "hp": 550,
+        "matk": 65
+      }
+    },
+    "hunt:rl_ev_jelly": {
+      "stats": {
+        "matk": 125,
+        "mdef": 80
+      }
+    },
+    "hunt:rl_ev_whale": {
+      "stats": {
+        "hp": 400
+      }
+    },
+    "hunt:rl_ev_koi": {
+      "stats": {
+        "mdef": 60,
+        "hp": 350
+      }
+    },
+    "hunt:rl_ev_tiger": {
+      "stats": {
+        "atk": 150,
+        "matk": 150,
+        "crit": 0.05
+      }
+    },
+    "hunt:rl_ev_panda": {
+      "stats": {
+        "hp": 350,
+        "spd": 100
+      }
+    },
+    "hunt:rl_ql_star": {
+      "stats": {
+        "hp": 140,
+        "matk": 150
+      }
+    },
+    "hunt:rl_ql_silver": {
+      "stats": {
+        "def": 200,
+        "mdef": 50
+      }
+    },
+    "hunt:rl_ql_crimson": {
+      "stats": {
+        "atk": 200,
+        "crit": 0.05
+      }
+    },
+    "hunt:rl_ql_azure": {
+      "stats": {
+        "matk": 200,
+        "crit": 0.05
+      }
+    },
+    "hunt:rl_ql_gold": {
+      "stats": {
+        "atk": 160,
+        "matk": 160
+      }
+    },
+    "hunt:rl_ql_jade": {
+      "stats": {
+        "hp": 250,
+        "mdef": 200
+      }
+    },
+    "hunt:tg_gem": {
+      "stats": {
+        "crit": 0.05,
+        "atk": 100,
+        "matk": 100
+      }
+    },
+    "hunt:tg_charm": {
+      "stats": {
+        "hp": 200,
+        "mdef": 50
+      }
+    },
+    "hunt:tg_ring": {
+      "stats": {
+        "atk": 200,
+        "matk": 200
+      }
     }
   },
   "worldboss": {},
   "boardRewards": {},
   "crafts": {},
-  "savedAt": "2026-11-06T15:15:18.572Z"
+  "savedAt": "2026-11-09T07:53:14.224Z"
 }

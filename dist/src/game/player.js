@@ -8,6 +8,7 @@ import { namedHero } from './hero_names.js';
 import { tr } from '../core/i18n.js';
 import { Entity, statusTint, drawStatusFx, spawnEffect } from './entity.js';
 import { HEROES } from '../data/heroes.js';
+import { bitmonDirOf, bitmonWalkFrame } from '../data/heroes_bitmon.js';   // Bitmon b001..b020: 8-direction walk art
 import { baseHeroId } from './hero_copies.js';
 import { DASH, REVIVE, ALTAR, AUTO_AIM, TOUCH_LOCK, SANITY, TRAITS, COMBAT, partyColor } from '../data/config.js';
 import { input } from '../core/input.js';
@@ -95,13 +96,14 @@ export class Player extends Entity {
     this.ultReady = this.energy >= COMBAT.ultMax;
     this.radiant = false; this.dread = false; this.fear = false; this.inLight = false;
     this.attackCd = 0; this.skillCd = 0; this.dashCd = 0; this.ultCd = 0;
+    this.skill3Cd = 0; this.skill4Cd = 0;   // extra skills (hero.skill3 / hero.skill4, e.g. the Bitmon on E and R)
     this.invuln = 0.6; this.dashing = false; this.dashT = 0; this.dashDir = { x: 1, y: 0 };
     this.downed = false; this.downedT = 0; this.reviveProgress = 0; this.beingRevived = 0;
     this.praying = false; this.reviving = null; this.casting = 0; this.whirl = 0; this.bashing = 0;
     this.aimAngle = 0; this.aimX = x + 200; this.aimY = y; this.moveDir = { x: 1, y: 0 }; this.aimMode = 'auto';
     this.cursorX = x; this.cursorY = y; this.autoTarget = null;
     this.act = { on: false, slot: null, id: null, t: 0, wind: 0, hold: 0, fired: false };
-    this.buffer = { skill: 0, ult: 0 };
+    this.buffer = { skill: 0, ult: 0, skill3: 0, skill4: 0 };   // BITMON: two extra skills on E and R
     this.buffs = { aspd: { v: 0, t: 0 }, speed: { v: 0, t: 0 }, dmg: { v: 0, t: 0 } };
     this.dmgMul = 1; this.takenMul = null;
     // V2 hero state: Blood Rage, forced pose frame, leap, gun recoil, Steady Aim stillness, rage size
@@ -223,7 +225,8 @@ export class Player extends Entity {
     this.invuln -= dt; this.casting -= dt; this.hurtT -= dt; this.faceT -= dt; this.landT -= dt; this.readyT -= dt; this._quipT -= dt;
     if (this.whirl > 0) this.whirl -= dt;
     if (this.bashing > 0) this.bashing -= dt;
-    this.buffer.skill -= dt; this.buffer.ult -= dt;
+    this.buffer.skill -= dt; this.buffer.ult -= dt; this.buffer.skill3 -= dt; this.buffer.skill4 -= dt;
+    this.skill3Cd = Math.max(0, this.skill3Cd - dt); this.skill4Cd = Math.max(0, this.skill4Cd - dt);
     for (const k in this.buffs) { const b = this.buffs[k]; if (b.t > 0) { b.t -= dt; if (b.t <= 0) { b.t = 0; b.v = 0; } } }
     this.dmgMul = 1 + this.buffs.dmg.v;
     this.updateV2(dt);
@@ -454,6 +457,17 @@ export class Player extends Entity {
       else if (s.skillP) s = Object.assign({}, s, { skillP: false });
     }
     if (s.skillP) this.buffer.skill = 0.25;
+    // BITMON extra skills (user 2026-11-17 "ให้กด e และ r เพิ่มอีก 2 สกิล"): only heroes that HAVE them read these keys
+    if (this.hero.skill3 || this.hero.skill4) {
+      // frameHits latches a tap for the whole frame, so a quick press is never missed (isDown alone loses fast taps)
+      const hit = input.frameHits, tap3 = !this.isBot && ((hit && hit.has('KeyE')) || (input.isDown && input.isDown('KeyE'))),
+        tap4 = !this.isBot && ((hit && hit.has('KeyR')) || (input.isDown && input.isDown('KeyR')));
+      // HOLD to keep casting (user 2026-11-17 "กดให้รัวได้"): the buffer is refilled while the key is down, so as soon as the
+      // cooldown is over - none at all in the training room - the next cast goes off.
+      if (tap3) this.buffer.skill3 = 0.3;
+      if (tap4) this.buffer.skill4 = 0.3;
+      this._e3 = tap3; this._e4 = tap4;
+    }
     if (s.ultP) this.buffer.ult = 0.25;
     // V10 Ma Chao: an ult press while riding ends the ride early (the lion roar) instead of casting
     if (this.buffer.ult > 0 && this.onUltRepress && this.onUltRepress()) this.buffer.ult = 0;
@@ -467,6 +481,8 @@ export class Player extends Entity {
     const silenced = this._silenceUntil > world.time;   // C089 Zhang Liang SILENCE: no skill / ult
     if (this.buffer.ult > 0 && this.energy >= COMBAT.ultMax && !silenced) { this.buffer.ult = 0; this.startAction(world, 'ult'); }
     else if (this.buffer.skill > 0 && this.skillCd <= 0 && !silenced) { this.buffer.skill = 0; this.startAction(world, 'skill'); }
+    else if (this.buffer.skill3 > 0 && this.skill3Cd <= 0 && this.hero.skill3 && !silenced) { this.buffer.skill3 = 0; this.startAction(world, 'skill3'); }
+    else if (this.buffer.skill4 > 0 && this.skill4Cd <= 0 && this.hero.skill4 && !silenced) { this.buffer.skill4 = 0; this.startAction(world, 'skill4'); }
     else if (s.attack && this.attackCd <= 0 && (!a.on || a.fired)) this.startAction(world, 'basic');
   }
 
@@ -481,7 +497,7 @@ export class Player extends Entity {
       a.wind = Math.min(W.basic || 0.07, cd * 0.3);
       a.hold = Math.max(0.06, Math.min(0.17, cd - a.wind - 0.01));
       this.swing = -this.swing;
-    } else if (slot === 'skill') {
+    } else if (slot === 'skill' || slot === 'skill3' || slot === 'skill4') {
       a.wind = W.skill || 0.14; a.hold = 0.26; this.casting = a.wind;
       if (h.aimLaser === 'skill') sfx(world, 'shield', this.x, { vol: 0.35, pitch: 1.9 });
     } else {
@@ -537,6 +553,8 @@ export class Player extends Entity {
     if (ab) inCast(slot, () => ab.cast(world, this, aim));   // CAST.slot: basic-attack crits get the Critical badge
     if (slot !== 'basic') scoreCast(this, slot);
     if (slot === 'skill') this.skillCd = this.skillCdMax;
+    else if (slot === 'skill3') this.skill3Cd = Math.max(1, +this.hero.skill3Cd || 9);
+    else if (slot === 'skill4') this.skill4Cd = Math.max(1, +this.hero.skill4Cd || 10);
     else if (slot === 'ult') {
       this.energy = 0; this.ultReady = false;
       const F = this.hero.fx || {};
@@ -680,6 +698,16 @@ export class Player extends Entity {
   }
 
   // ================================================================== rendering
+  /** BITMON 8-DIRECTION WALK (user 2026-11-17 "ให้เดิน 8 ทิศ"): b001..b020 were drawn from 4 views, so while they move they
+   *  are drawn from their own direction set (anim/<id>/<dir>_walk_N, the mirrors give the other 4) instead of the flipped
+   *  side pose. The art already faces the right way, so such a frame is never flipped. Everything else draws as before. */
+  bodyFrame(flip) {
+    const plain = { id: `${this.hero.sprite}_${this.frame()}`, flip };
+    if (this.hero.kitId !== 'bitmon' || !this.moving || this.dashing || this.poseT > 0 || (this.act && this.act.on)) return plain;
+    const d = bitmonDirOf(Math.atan2(this.vy || 0, this.vx || 0));
+    const id = bitmonWalkFrame(this.hero.sprite.slice(7), d, Math.floor(this.walk / 14));
+    return assets.has(id) ? { id, flip: false, dir: true } : plain;
+  }
   frame() {
     const a = this.act;
     if (this.poseT > 0) return this.poseF;
@@ -774,7 +802,11 @@ export class Player extends Entity {
     drawShadow(ctx, this.x, this.y, 30 * sk * (this.scaleK || 1), 11 * sk, 0.38);
     const a = this.act;
     let sx = 1, sy = 1, rot = 0, ox = 0, oy = 0, flip = this.facing < 0;
-    const F = this.animSample();
+    let F = this.animSample();
+    // BITMON: while it walks it is drawn from its OWN 8-direction art, so the rig animation is skipped then (the rig only
+    // knows the side view, which is why it kept facing sideways in the Training Arena - user 2026-11-17).
+    const BDIR = this.bodyFrame(flip);
+    if (BDIR.dir) F = null;
     if (F) { if (this.moving && !a.on && !this.dashing) rot = this.lean; }
     else if (this.dashing) { sx = 1.14; sy = 0.9; rot = this.dashDir.x * 0.14; }
     else if (this.whirl > 0) { flip = Math.floor(this.age * 16) % 2 === 0; rot = Math.sin(this.age * 31) * 0.05; sy = 0.96; }
@@ -815,13 +847,14 @@ export class Player extends Entity {
     const van = this.vanishT > 0 ? 0.26 + 0.08 * Math.sin(this.age * 11) : this._ghostUntil > (this.world ? this.world.time : 0) ? 0.45 + 0.08 * Math.sin(this.age * 6) : 1;   // C146 Yu She: Hidden Form = see-through (still targetable)
     if (F) drawActor(ctx, this._rigSt || (this._rigSt = {}), this.hero.sprite.slice(7), this.actorQuery(F), this.x + ox, this.y + oy, { h, sx, sy, rot, flip, alpha: blink * van, flash, tint, tintAlpha, zoom, ghosts: false, smearTint: this.hero.lightColor });
     else if (this._rigSt) this._rigSt.k = 0;
-    if (!F) drawSprite(ctx, `${this.hero.sprite}_${this.frame()}`, this.x + ox, this.y + oy, { h, sx, sy, rot, flip, alpha: blink * van, flash, tint, tintAlpha, zoom });
+    const BF = F ? null : BDIR;
+    if (!F) drawSprite(ctx, BF.id, this.x + ox, this.y + oy, { h, sx, sy, rot, flip: BF.flip, alpha: blink * van, flash, tint, tintAlpha, zoom });
     if (RG) {   // additive shimmer copy + soft aura in the second hue (same treatment as the horse)
       ctx.save(); ctx.globalCompositeOperation = 'lighter';
       glow(ctx, this.x + ox, this.y + oy - h * 0.55, h * 0.75, RH[1], 0.28 * RG.k);
       const a = (RG.addA != null ? RG.addA : 0.16) * RG.k * (0.7 + 0.3 * Math.sin(RG.t * 9));
       if (F) drawActor(ctx, this._rigSt, this.hero.sprite.slice(7), this.actorQuery(F), this.x + ox, this.y + oy, { h, sx, sy, rot, flip, alpha: a, tint: RH[1], tintAlpha: 1, zoom, ghosts: false });
-      else drawSprite(ctx, `${this.hero.sprite}_${this.frame()}`, this.x + ox, this.y + oy, { h, sx, sy, rot, flip, alpha: a, tint: RH[1], tintAlpha: 1, zoom });
+      else drawSprite(ctx, BF.id, this.x + ox, this.y + oy, { h, sx, sy, rot, flip: BF.flip, alpha: a, tint: RH[1], tintAlpha: 1, zoom });
       ctx.restore();
     }
     drawStatusFx(ctx, this, world, this.y - h);

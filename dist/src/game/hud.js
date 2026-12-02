@@ -250,7 +250,7 @@ export function renderHUD(ctx, world) {
     if (!(world.objective && world.objective.hideQuest) && !(world.arena && world.arena.sideView)) safe('quest', () => drawQuestTracker(ctx, world, st, T));   // Bot Battle: no quest panel
     else st.questBottom = minimapBottom(world);
     if (usesSkillBar(world)) { safe('skillbar', () => drawSkillBar(ctx, world, T)); if (world.objective && (world.objective.type === 'botbattle' || world.objective.type === 'march' || (world.arena && world.arena.sideView)) && !duelOwnsTop(world)) safe('commands', () => drawCommandBar(ctx, world, T)); }   // orders need generals   // FORMATION prototype: bottom skill row, no left hero stack
-    else safe('panels', () => drawPlayerPanels(ctx, world, st, T));
+    else if (!world.noHeroPanels) safe('panels', () => drawPlayerPanels(ctx, world, st, T));   // nightsnow 3D test: no hero bars
     if (!fm) safe('spirits', () => drawSpiritPanels(ctx, world, T, st));   // FORMATION: summons have bottom cards
     safe('offscreen', () => drawOffscreen(ctx, world, T, st));
     ctx.globalAlpha = 1;

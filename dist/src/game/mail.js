@@ -43,6 +43,10 @@ export const GIFT_LETTERS = [
 // Letters taken back (user 2026-11-05: "เอาจดหมายที่แจกสัตว์เลี้ยงทุกตัวออก"): gone from every mailbox when the save loads. Pets already claimed stay.
 const REMOVED_LETTERS = new Set(['test_pets_20261031']);
 const num = (v) => Math.max(0, Math.floor(+v || 0));
+const TICKET_TIERS = ['SSR', 'SS', 'A'];
+/** A letter's gacha tickets, cleaned: {SS: 6} (only tiers > 0). */
+function ticketMap(v) { const o = {}; for (const k of TICKET_TIERS) { const n = Math.min(999, num(v && v[k])); if (n > 0) o[k] = n; } return o; }
+export function ticketTotal(m) { const t = m && m.tickets; let n = 0; if (t) for (const k of TICKET_TIERS) n += num(t[k]); return n; }
 /** A letter attachment: a stack {id, n} or a whole equipment piece (player mail keeps base, +level, options). */
 function fixEntry(e) {
   if (!e || typeof e !== 'object') return null;
@@ -62,6 +66,9 @@ function fixLetter(m) {
     gold: num(m.gold), stars: num(m.stars), at: +m.at || Date.now(), read: !!m.read, claimed: !!m.claimed,
     ...(m.paid ? { paid: true } : {}), ...(Array.isArray(m.left) && m.left.length ? { left: m.left.map(fixEntry).filter(Boolean) } : {}),
     ...(m.claimedAt ? { claimedAt: +m.claimedAt } : {}),
+    // GACHA PICK TICKETS (2026-11-20, the CBT -> OBT compensation): {SS: n} raw gacha tickets. The server owes them
+    // (wallet creditTickets); claiming puts them in profile.gacha.tickets and the next save gets the real number back.
+    ...(m.kind !== 'player' && m.tickets && typeof m.tickets === 'object' ? { tickets: ticketMap(m.tickets) } : {}),
     // hero attachments (game letters / server gifts only - never from a player letter)
     ...(m.kind !== 'player' && Array.isArray(m.pets) && m.pets.length ? { pets: m.pets.filter((x) => x && PETS[x.id]).map((x) => ({ id: String(x.id), n: Math.max(1, num(x.n == null ? 1 : x.n)) })) } : {}),
     ...(m.kind !== 'player' && Array.isArray(m.heroes) && m.heroes.length ? { heroes: [...new Set(m.heroes.filter((x) => typeof x === 'string' && x))].slice(0, 40) } : {}),
@@ -79,7 +86,7 @@ export function mailOf(p) {
   }
   return p.mail;
 }
-export function hasRewards(m) { return !!m && ((m.items && m.items.length) || (m.heroes && m.heroes.length) || (m.pets && m.pets.length) || m.gold > 0 || m.stars > 0); }
+export function hasRewards(m) { return !!m && ((m.items && m.items.length) || (m.heroes && m.heroes.length) || (m.pets && m.pets.length) || ticketTotal(m) > 0 || m.gold > 0 || m.stars > 0); }
 export function addMail(p, msg) {
   const list = mailOf(p), m = fixLetter(Object.assign({ id: 'm' + Date.now().toString(36) + Math.floor(Math.random() * 1e6).toString(36) }, msg));
   if (!m || list.some((x) => x.id === m.id)) return null;
@@ -114,6 +121,13 @@ export function claimMail(game, p, id) {
   }
   const pets = [];
   if (!m.paid && m.pets) for (const e of m.pets) if (addPet(game, p, e.id, e.n)) pets.push({ id: e.id, n: e.n });
+  // gacha pick tickets: the server's wallet owes them (creditTickets), this only writes the number the save sends up
+  const tickets = {};
+  if (!m.paid && ticketTotal(m) > 0) {
+    const g = p.gacha && typeof p.gacha === 'object' ? p.gacha : (p.gacha = {});
+    const T = g.tickets && typeof g.tickets === 'object' ? g.tickets : (g.tickets = { SSR: 0, SS: 0, A: 0 });
+    for (const k of TICKET_TIERS) { const n = num(m.tickets[k]); if (n > 0) { T[k] = num(T[k]) + n; tickets[k] = n; } }
+  }
   m.paid = true;
   const want = Array.isArray(m.left) ? m.left : m.items;
   const r = want.length ? grantLoot(game, p, want) : { got: [], lost: [] };
@@ -122,15 +136,16 @@ export function claimMail(game, p, id) {
   m.claimed = left.length === 0;
   m.claimedAt = Date.now();
   if (game && game.persist) game.persist();
-  return { ok: true, reason: m.claimed ? 'ok' : 'bagfull', got: r.got, lost: r.lost, gold, stars, heroes, pets };
+  return { ok: true, reason: m.claimed ? 'ok' : 'bagfull', got: r.got, lost: r.lost, gold, stars, heroes, pets, tickets };
 }
 export function claimAllMail(game, p) {
-  const out = { n: 0, got: [], lost: [], gold: 0, stars: 0, heroes: [], pets: [] };
+  const out = { n: 0, got: [], lost: [], gold: 0, stars: 0, heroes: [], pets: [], tickets: {} };
   for (const m of mailOf(p).slice()) {
     if (m.claimed || !hasRewards(m)) { m.read = true; continue; }
     const r = claimMail(game, p, m.id);
     if (!r.ok) continue;
     out.n++; out.gold += r.gold; out.stars += r.stars; out.got.push(...r.got); out.lost.push(...r.lost); out.heroes.push(...r.heroes); out.pets.push(...(r.pets || []));
+    for (const k in r.tickets || {}) out.tickets[k] = (out.tickets[k] || 0) + r.tickets[k];
   }
   return out;
 }
